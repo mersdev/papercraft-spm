@@ -1,0 +1,1036 @@
+<!doctype html>
+<html lang="ms">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Kisah papercraft bernarasi tentang perjalanan darah melalui jantung, peparu dan badan. Biologi Tingkatan 4.">
+<meta name="theme-color" content="#17151c"><title>Jejak Satu Denyut · Biologi SPM</title>
+<style>
+:root{color-scheme:dark;--bg:#17151c;--paper:#fff2dd;--muted:#dbc9c9;--rose:#ffa69d;--gold:#ffcf88;--line:#57434e;--mono:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;color:var(--paper);background:radial-gradient(ellipse at 50% -8%,#372630,var(--bg) 67%);font:16px/1.5 system-ui,sans-serif;min-height:100vh}main{max-width:1080px;margin:auto;padding:21px clamp(12px,3vw,32px) 26px}header{display:flex;justify-content:space-between;gap:10px;align-items:center;color:var(--muted);font-size:.79rem}a{color:inherit;text-underline-offset:.2em}header a{white-space:nowrap}.eyebrow,.plate,.eyeline,label{font:750 .66rem/1.4 var(--mono);letter-spacing:.13em;text-transform:uppercase}.eyebrow{padding:4px 9px;border:1px solid var(--line);border-radius:30px;text-align:center}.intro{padding:20px 0 14px}.intro h1{font:600 clamp(2.6rem,7.1vw,6.1rem)/.96 Georgia,serif;letter-spacing:-.071em;margin:0}.intro h1 i{font-weight:500;color:var(--rose)}.intro p{color:var(--muted);margin:8px 0 0;font-size:clamp(.86rem,2vw,1rem)}
+.player{background:#27202a;border:1px solid var(--line);border-radius:17px;overflow:hidden;box-shadow:0 14px 43px #100e11a0}.stage{position:relative;isolation:isolate;overflow:hidden;background:#edc5aa;color:#31242b}.stage svg{display:block;width:100%;height:auto;max-height:55vh;transition:transform .65s cubic-bezier(.2,.55,.28,1);background:#e9bba2}.stage.zoom svg{transform:scale(1.26);transform-origin:50% 57%}.plate{position:absolute;left:12px;top:12px;background:#fff5decf;color:#4d3243;border-radius:20px;padding:4px 8px;z-index:1}.key{position:absolute;right:10px;bottom:8px;display:flex;gap:9px;background:#fff5d7e8;border-radius:100px;padding:4px 8px;font-size:.65rem;font-weight:750}.key span:before{content:"";display:inline-block;margin-right:4px;width:8px;height:8px;border-radius:2px;background:#af3153}.key span:first-child:before{background:#355c95}.key[hidden]{display:none}
+#art .paper{filter:url(#paperShadow)}.ink{fill:#4d3440;font:800 16px system-ui;letter-spacing:.09em}.fold{fill:none;stroke:#fdf5d9;stroke-opacity:.45;stroke-width:2;stroke-dasharray:5 4}.rim{stroke:#ffe7cb;stroke-width:3;stroke-linejoin:round}.route,.trace{fill:none;stroke-width:10;stroke-linecap:round;stroke-linejoin:round;opacity:.08;transition:opacity .26s;pointer-events:none}.route.low{stroke:#325b93;stroke-dasharray:8 5}.route.high{stroke:#b32f50}.route.on,.trace.on{opacity:1;stroke-width:13}.trace{stroke:#a85822;stroke-dasharray:3 6;opacity:0}.conduct .trace{opacity:.55;stroke-width:7}.conduct .trace.on{opacity:1;stroke:#a75218;stroke-width:9}.conduct .route{opacity:0}.organ{transition:opacity .3s,transform .22s;transform-box:fill-box;transform-origin:center}.organ.dim{opacity:.62}.stage.atrial #heart{transform:scale(1.025,.972)}.stage.ventricular #heart{transform:scale(.97,1.015)}.gas{transition:opacity .3s}
+.caption{padding:12px clamp(12px,3vw,24px) 10px;display:grid;grid-template-columns:clamp(135px,24vw,255px) 1fr;gap:10px;border-top:1px solid #8c605c;align-items:center}.caption h2{font:650 clamp(1.04rem,2.4vw,1.62rem)/1.12 Georgia,serif;letter-spacing:-.02em;margin:3px 0}.eyeline{color:var(--gold);margin:0}.caption-text{font-size:clamp(.92rem,1.9vw,1.12rem);line-height:1.45;margin:0;color:var(--paper);min-height:3.2em;display:flex;align-items:center}
+.transport{padding:8px clamp(10px,3vw,22px) 14px;border-top:1px solid var(--line)}.buttons{display:flex;align-items:center;gap:7px}.spacer{flex:1}.clock{font:.75rem var(--mono);color:var(--muted);white-space:nowrap}button{color:var(--paper);background:#3a2d3a;border:1px solid var(--line);border-radius:8px;min-height:42px;padding:7px 12px;cursor:pointer;font:750 .84rem system-ui,sans-serif}button:hover{background:#4e3948}button:disabled{opacity:.43;cursor:default}button svg{width:17px;height:17px;vertical-align:-.24em;fill:none;stroke:currentColor;stroke-width:2}button.primary{background:var(--gold);color:#302229;border-color:var(--gold)}button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}.chapters{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin-top:9px}.chapters button{position:relative;overflow:hidden;min-height:34px;padding:5px;font-size:.72rem;text-align:center}.chapters button[aria-current="step"]{border-color:var(--rose);color:var(--rose)}.chapters button:before{content:"";position:absolute;inset:auto auto 0 0;height:2px;width:var(--played,0%);background:var(--rose)}footer{color:var(--muted);font-size:.74rem;margin:13px 0 3px}.notice{font-size:.78rem;color:var(--gold);margin:0}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:620px){main{padding-top:13px}.intro{padding:13px 0 10px}.caption{grid-template-columns:1fr;gap:4px;min-height:138px;align-content:start}.caption-text{min-height:0}.stage svg{max-height:none}.plate{font-size:.49rem;left:5px;top:5px}.key{position:static;justify-content:flex-end;background:#f1d4b4;border-radius:0;padding:3px 8px;font-size:.54rem}.buttons{gap:4px}.buttons button{padding:7px 8px}.clock{font-size:.63rem}.chapters button{font-size:.62rem;padding:3px}.transport{padding-bottom:9px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.head-tools{display:flex;align-items:center;gap:7px}.head-tools button{min-height:35px;padding:4px 8px;font:750 .65rem var(--mono);letter-spacing:.04em;white-space:nowrap}
+dialog#opening{width:min(420px,calc(100vw - 26px));padding:25px;color:var(--paper);background:#2b222d;border:1px solid #80646f;border-radius:16px;box-shadow:0 20px 55px #100a16bf}dialog#opening::backdrop{background:#151018db;backdrop-filter:blur(3px)}.gate-label{color:var(--gold);margin:0 0 6px}.gate h2{font:650 clamp(1.6rem,6vw,2.4rem)/1.06 Georgia,serif;letter-spacing:-.03em;margin:0}.gate p:not(.gate-label){color:var(--muted);margin:10px 0}.gate-langs,.gate-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.gate-langs button[aria-pressed=true]{border-color:var(--rose);color:var(--rose);background:#513540}.gate-actions{margin-top:14px}.gate-actions button{height:auto;padding:9px;min-width:0}.gate-accent{height:3px;width:34px;background:var(--rose);border-radius:3px;margin:14px 0}
+@media(max-width:460px){dialog#opening{padding:18px}.head-tools{gap:4px}.head-tools .eyebrow{font-size:.55rem;padding:4px 6px}.head-tools button{min-height:34px;padding:3px 6px}}
+
+/* Melaka-style theatre: art edge to edge, chapter header above, captions and transport below. */
+:root{--paper:#fff1cd;--muted:#eee3cd;--gold:#ffd589;--rose:#ffd589;--line:#c49e647f;--bg:#0b2033}
+body{background:#102838}
+main{max-width:none;width:100%;height:100vh;height:100dvh;min-height:470px;padding:0;position:relative;isolation:isolate;overflow:hidden}
+.player{display:contents}
+.stage{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 47%,#5f3f46 0%,#253747 64%,#0b2033 91%);border-radius:0}
+.stage:after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 min(18vw,200px) #08172560}
+.stage svg{width:min(96vw,1240px,176vh);max-height:none;background:transparent;filter:drop-shadow(0 15px 21px #0a1b31b3);transform:translateY(-3vh)}
+.stage.zoom svg{transform:translateY(-3vh) scale(1.09)}
+.stage .paper-ground{opacity:.13}
+.stage .paper-fibres{opacity:.16}
+.plate{display:none}
+.key,.key[hidden]{position:absolute;right:clamp(12px,4vw,56px);bottom:calc(163px + env(safe-area-inset-bottom));padding:4px 8px;font-size:.66rem;border-radius:6px;background:#e7d3abe6;z-index:2}
+header{position:absolute;z-index:4;left:0;right:0;top:0;padding:calc(12px + env(safe-area-inset-top)) clamp(13px,4vw,55px) 26px;background:linear-gradient(#091b2dd9,transparent);align-items:flex-start}
+header a{color:#fff1cd;margin-top:4px}.head-tools .eyebrow{display:none}.head-tools{justify-content:flex-end;flex-wrap:wrap}
+button{background:#102b43ef;border-color:#f3cb8166;color:#fff1cd;border-radius:5px 12px 5px 12px;box-shadow:0 3px 0 #05192d,0 5px 12px #03182b40}
+button:hover{background:#183550}.head-tools button{font:750 .79rem system-ui;padding:7px 9px;min-height:44px}
+.intro{position:absolute;z-index:2;left:clamp(14px,4vw,55px);top:calc(65px + env(safe-area-inset-top));padding:0;text-shadow:0 2px 5px #081a32}.intro h1{font-size:clamp(2.25rem,6vw,4.8rem)}.intro h1 i{color:#ffda94}.intro p{max-width:44ch}.is-playing .intro{display:none}
+.caption{position:absolute;z-index:3;inset:0;pointer-events:none;display:block;padding:0;border:0}
+.caption>div{position:absolute;top:calc(64px + env(safe-area-inset-top));left:clamp(14px,4vw,55px);right:14px;text-shadow:0 2px 5px #07182d}
+.caption h2{font:500 clamp(1.55rem,4.1vw,3rem)/1.07 Georgia,serif;letter-spacing:0;margin:.12em 0}
+#sceneCount{font-size:.71rem}#caption{position:absolute;left:0;right:0;bottom:calc(75px + env(safe-area-inset-bottom));display:block;text-align:center;font:500 clamp(1.05rem,2.1vw,1.65rem)/1.28 Georgia,serif;text-wrap:balance;max-width:min(760px,94vw);margin:auto;min-height:0;text-shadow:0 2px 6px #071327,0 1px 2px #071327}
+.transport{position:absolute;left:0;right:0;bottom:0;z-index:2;border:0;padding:72px 12px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(transparent,#081e32cf 41%,#081e32f5 80%)}
+.buttons{justify-content:center;gap:8px}.buttons .spacer{display:none}.buttons button{min-height:44px}.clock{font-size:.66rem;padding:0 4px}.notice{text-align:center;margin:0 auto 7px}
+main:not(.is-playing) .caption, main:not(.is-playing) .transport{visibility:hidden}
+.chapters{display:grid;grid-template-columns:1fr;gap:7px}.chapters button{min-height:44px;text-align:left;padding:7px 11px;font-size:.86rem;background:#26454a;border-color:#987b54}
+dialog#opening,dialog#chapterDrawer{color:#fff1cd;background:#15343e;width:min(540px,92vw);max-height:87dvh;overflow:auto;overscroll-behavior:contain;border:1px solid #d7b579;border-radius:5px 18px 5px 18px;box-shadow:0 5px 0 #725135,0 20px 74px #071924bf;padding:24px clamp(18px,4vw,36px) 28px}
+dialog#opening::backdrop,dialog#chapterDrawer::backdrop{background:#07182ad9;backdrop-filter:blur(6px)}
+.gate h2,#chaptersTitle{font:500 clamp(1.7rem,5vw,2.5rem)/1.1 Georgia,serif;letter-spacing:0;margin:0;color:#fff1cd}.gate p:not(.gate-label){font:400 clamp(1rem,2.5vw,1.18rem)/1.43 Georgia,serif;margin:10px 0;color:#fff1cd}
+.gate-label{font-size:.7rem;margin:0 0 7px;padding:0;border:0;border-radius:0;text-align:left;font-family:system-ui}.gate-langs,.gate-actions{gap:8px}.gate-actions{margin-top:14px}.gate-actions button{min-height:48px;padding:8px 9px}
+.gate-langs button{min-height:40px}.gate-langs button[aria-pressed=true]{border-color:#ffe1a2;color:#ffdb94;background:#2a4a4e}
+button.primary{background:#ffd589;color:#2d241a;border-color:#ffe2a2;box-shadow:0 4px 0 #9c6436,0 6px 12px #142d3f52}
+.sheet-title{display:flex;align-items:center;justify-content:space-between;gap:10px}.sheet-title button{flex-shrink:0}#chapterDrawer footer{padding-top:4px}
+@media(max-width:620px){.stage svg{width:min(100vw,960px);max-width:100vw;transform:translateY(-4vh)}.stage.zoom svg{transform:translateY(-4vh) scale(1.1)}.key{bottom:calc(160px + env(safe-area-inset-bottom))}.buttons{gap:5px}.buttons button{padding-inline:8px}#caption{bottom:calc(72px + env(safe-area-inset-bottom))}}
+@media(max-height:530px){main{min-height:385px}.stage svg{width:min(99vw,153vh);transform:translateY(-3vh)}.stage.zoom svg{transform:translateY(-3vh) scale(1.1)}.key{bottom:143px}header{padding-top:5px}.intro,.caption>div{top:52px}.caption h2{font-size:1.23rem}#caption{font-size:1rem;bottom:58px}.transport{padding:48px 10px 8px}.buttons button{min-height:42px}}
+
+/* Melaka's theatre controls, using the original Biology plum and paper palette. */
+:root{--bg:#211b29;--paper:#fff3dd;--muted:#dfcbd7;--gold:#ffdb86;--rose:#ff9e9a;--line:#8e7184}
+body{background:var(--bg)}
+.stage{background:radial-gradient(ellipse at 52% 47%,#694153,#3c293d 55%,#211b29 94%)}
+.stage:after{box-shadow:inset 0 0 min(18vw,200px) #1f14236e}
+.stage svg{filter:drop-shadow(0 15px 21px #241525a8)}
+.intro h1 i{color:var(--rose)}
+.intro .eyebrow{display:inline-block;color:var(--gold);margin:0 0 8px}
+.filmHead{display:flex;gap:10px;justify-content:space-between;align-items:flex-start;padding:calc(env(safe-area-inset-top) + clamp(14px,3.5vh,40px)) clamp(14px,4vw,65px) 55px;background:linear-gradient(#1a1422e8,#21172765,transparent);pointer-events:none;text-shadow:0 2px 5px #211724}
+.filmHead h2{font:500 clamp(1.47rem,3.4vw,3rem)/1.08 Georgia,serif;margin:5px 0 0;text-wrap:balance}
+.filmTools{flex-shrink:0;display:flex;gap:7px;align-items:center;justify-content:flex-end;pointer-events:auto}
+.filmTools button,.buttons button{min-width:44px;min-height:44px;background:#322637dc;color:#fff3dd;border:1px solid #c2a2a886;border-radius:5px 12px 5px 12px;box-shadow:0 2px 0 #180f1f7a;text-shadow:none}
+.filmTools button:hover,.buttons button:hover{background:#4b3750}
+.filmTools button{padding:8px 10px;white-space:nowrap}
+#chapterTotal{color:var(--gold);font-variant-numeric:tabular-nums}
+#sound{padding:8px;width:44px}
+#sound svg{width:17px;height:17px;vertical-align:middle;stroke:currentColor;stroke-width:2;fill:none}
+#sound .speaker{fill:currentColor;stroke:none}
+#sound[aria-pressed=false] .sound-wave,#sound[aria-pressed=true] .sound-x{display:none}
+#sound[aria-pressed=true]{color:var(--gold)}
+main:not(.is-playing) .filmHead{visibility:hidden}
+.transport{background:linear-gradient(transparent,#201727d4 48%,#211b29fa 80%)}
+#caption{text-shadow:0 2px 5px #130e19,0 1px 2px #130e19}
+#repeat{padding:7px 9px}
+#repeat svg{width:19px;height:19px}
+dialog#opening,dialog#chapterDrawer{background:#302636;border-color:#c9a376;color:var(--paper);box-shadow:0 5px 0 #74524e,0 20px 74px #130e19bf}
+dialog#opening::backdrop,dialog#chapterDrawer::backdrop{background:#211629d9}
+.gate h2,#chaptersTitle,.gate p:not(.gate-label){color:var(--paper)}
+.gate-langs button,.gate-actions button:not(.primary),.sheet-title button,#settings,.chapters button{background:#3b2d40;border-color:#9f788e;color:var(--paper);box-shadow:none}
+.gate-langs button[aria-pressed=true],.chapters button[aria-current=step]{border-color:var(--gold);color:var(--gold);background:#503744}
+.gate-actions .primary{background:var(--gold);border-color:#ffe3a2;color:#332229}
+#settings{margin-top:5px}
+@media(max-width:620px){.filmHead{gap:6px;padding-top:calc(13px + env(safe-area-inset-top));padding-bottom:29px}.filmHead h2{font-size:clamp(1.23rem,5.4vw,1.65rem);margin-top:3px}.filmTools{gap:5px}.filmTools button{font-size:.73rem;padding-inline:8px}.filmTools #sound{padding-inline:5px}.buttons{gap:7px}#caption{bottom:calc(75px + env(safe-area-inset-bottom))}}
+@media(max-height:510px){.filmHead{padding-top:8px;padding-bottom:20px}.filmHead h2{font-size:1.26rem}.transport{padding-bottom:8px}#caption{bottom:59px}}
+
+#anatomy-labels .pointer{fill:none;stroke:#f7dac0;stroke-opacity:.84;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#anatomy-labels .pin{fill:#fff0d5;stroke:#503947;stroke-width:2.5}
+#anatomy-labels .tag-paper{fill:#f6e7cc;stroke:#c7a88c;stroke-width:1.7;filter:url(#paperShadow)}
+#anatomy-labels .tag-name{fill:#372739;font:750 24px system-ui,sans-serif;letter-spacing:-.03em}
+#anatomy-labels .tag-paper.tint-low{fill:#dbe7f5;stroke:#9db4d1}
+#anatomy-labels .tag-paper.tint-high{fill:#f5d9d5;stroke:#cf9b9f}
+#anatomy-labels .active .tag-paper{stroke:#a96e3a;stroke-width:3.2;fill:#ffdea4}
+#anatomy-labels .active .pin{fill:#ffd680;stroke:#835233}
+#anatomy-labels .active .pointer{stroke:#ffda88;stroke-width:3}
+.stage.zoom svg{transform:translateY(-3vh) scale(1.03)}
+@media(max-width:620px){.stage.zoom svg{transform:translateY(-4vh) scale(1)}}
+@media(max-height:530px){.stage.zoom svg{transform:translateY(-3vh) scale(1.03)}}
+
+.buttons #next.primary{background:var(--gold);border-color:#ffe3a2;color:#332229;box-shadow:0 3px 0 #9c6436}
+#advanceHint{margin:0 auto 7px;min-height:1.1em;color:var(--gold)}
+.chapter-hold #caption{bottom:calc(101px + env(safe-area-inset-bottom))}
+@media(max-height:510px){.chapter-hold #caption{bottom:83px}}
+
+/* The names are revealed one at a time; the paper stays visible underneath. */
+#art .route{opacity:0;stroke-width:8;transition:none}
+#art .route.on{opacity:.93;stroke-width:8}
+#art.conduct .trace{opacity:.13;stroke-width:6;transition:none}
+#art.conduct .trace.on{opacity:.92;stroke-width:8}
+#flowTrail,#focusHalo{pointer-events:none;fill:none;visibility:hidden}
+#flowTrail{stroke-linecap:round;stroke-width:6;opacity:.72}
+#focusHalo{stroke:#ffda8b;stroke-width:2.3;fill:#ffe0a01b;filter:drop-shadow(0 0 5px #efb955aa)}
+#pointButtons{position:absolute;inset:0;z-index:4;pointer-events:none}
+#pointButtons .point{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;touch-action:manipulation;width:50px;height:50px;padding:0;border:none;border-radius:50%;box-shadow:none;background:transparent;color:#ffe9b7;display:grid;place-items:center;-webkit-tap-highlight-color:transparent}
+#pointButtons .point[hidden]{display:none}
+#pointButtons .point:before{content:"";width:14px;height:14px;border:2px solid currentColor;border-radius:50%;box-shadow:0 0 0 2px #492f41cc}
+#pointButtons .point[aria-pressed=true]:before{background:var(--gold);color:var(--gold)}
+#focusOpen{position:absolute;z-index:3;width:max-content;max-width:min(158px,49%);min-height:44px;min-width:44px;padding:5px 10px;display:grid;place-items:center;background:#ffe9bd;color:#35243a;border:1px solid #ffeecb;border-radius:6px 12px 6px 12px;box-shadow:0 2px 0 #885b50,0 4px 10px #2117248c;text-align:center;text-wrap:balance;font:800 clamp(.84rem,2.9vw,1rem)/1.15 system-ui;pointer-events:auto;touch-action:manipulation}
+#focusOpen[hidden],#focusLeader[hidden]{display:none}
+#focusOpen:focus-visible,#pointButtons .point:focus-visible{outline:2px solid #fff6e1;outline-offset:3px}
+#focusLeader{position:absolute;z-index:2;height:0;border-top:2px solid #ffde9e;filter:drop-shadow(0 1px 1px #432942);transform-origin:left center;pointer-events:none}
+.mobileExplore,#cameraView{display:none}
+
+#pointStory{position:absolute;z-index:3;left:0;right:0;bottom:calc(70px + env(safe-area-inset-bottom));text-align:center;max-width:min(650px,91vw);margin:auto;color:var(--paper);text-shadow:0 2px 5px #190f1d;pointer-events:none}
+#pointStory h3{font:600 clamp(1.25rem,4vw,2.1rem)/1.1 Georgia,serif;color:var(--gold);margin:0 0 5px}
+#pointStory p{font:500 clamp(.93rem,2vw,1.28rem)/1.34 Georgia,serif;margin:0;text-wrap:balance}
+main.exploring #caption,main.exploring #repeat,main.exploring #play,main.exploring #next,main.exploring #advanceHint,main.exploring .key{visibility:hidden;display:none}
+main:not(.exploring) #returnStory{display:none}
+#returnStory{margin:0 auto;background:var(--gold);color:#342436;border-color:#ffe3ab}
+@media(max-width:620px){#exploreHint{top:24%}}
+@media(max-height:530px){#exploreHint{top:22%;font-size:.61rem}#pointStory{bottom:56px}#pointStory h3{font-size:1.08rem}}
+@media(prefers-reduced-motion:reduce){.point .dotface{transform:none!important}}
+
+/* Portrait edition: a close paper stage with controls in reading order. */
+@media(max-width:620px) and (orientation:portrait){
+  main.is-playing{display:flex;flex-direction:column;height:auto;min-height:100svh;overflow:visible;padding:0 0 env(safe-area-inset-bottom)}
+  main.is-playing .filmHead{position:relative;inset:auto;padding:calc(12px + env(safe-area-inset-top)) 14px 8px;min-height:62px}
+  main.is-playing .filmHead h2{font-size:clamp(1.2rem,5.2vw,1.7rem);text-wrap:initial}
+  .mobileExplore{display:none;justify-content:space-between;align-items:center;gap:6px;padding:0 14px 5px}
+  main.is-playing .mobileExplore{display:flex;justify-content:flex-end}
+  #cameraView{display:block}
+  #cameraView{width:auto;min-width:0;min-height:44px;padding:4px 10px;font:700 .75rem system-ui;white-space:nowrap;background:#382b3d;border:1px solid #a68495;color:#fff3dd;box-shadow:none}
+  main.is-playing .stage{position:relative;inset:auto;display:block;margin-inline:8px;height:clamp(258px,51svh,440px);border-radius:14px;border:1px solid #85647780}
+  .is-playing .stage:after{box-shadow:inset 0 0 28px #23162938}
+  .is-playing .stage[data-camera=detail]:after{background:linear-gradient(90deg,#432d43aa,transparent 8%,transparent 92%,#432d43aa)}
+  main.is-playing .stage #art{position:absolute;inset:0;width:100%;max-width:none;height:calc(100% - 18px);max-height:none;transform:none;transition:none;filter:drop-shadow(0 8px 11px #24152599)}
+  main.is-playing .stage .key{bottom:4px;right:6px;font-size:.58rem;padding:2px 5px}
+  main.is-playing #exploreHint{display:none}
+  .is-playing .caption{position:relative;inset:auto;min-height:0;padding:13px 16px 4px}
+  .is-playing #caption{position:static;max-width:40ch;color:var(--paper);font-size:clamp(1rem,4.4vw,1.17rem);line-height:1.35}
+  .is-playing.chapter-hold #caption{position:static}
+  .is-playing.exploring .caption{display:none}
+  .is-playing #pointStory{position:static;max-width:42ch;margin:0 auto;padding:13px 16px 4px}
+  .is-playing #pointStory h3{font-size:1.27rem}
+  .is-playing #pointStory p{font-size:1rem}
+  .is-playing .transport{position:relative;inset:auto;padding:8px 12px 12px;background:none}
+  .is-playing .buttons button{min-height:46px}
+  @media(max-height:600px){
+    main.is-playing .stage{height:clamp(240px,48svh,288px)}
+    .is-playing .transport{padding-bottom:6px}
+  }
+}
+
+#inspectLayer{display:none}
+main.inspecting #inspectLayer{display:inline}
+#inspectLayer [role=button]{cursor:pointer;touch-action:manipulation;outline:none}
+#inspectLayer .offstage{display:none}
+#inspectLayer .part{fill:#ffe9bd0d;stroke:#ffe7b986;stroke-width:1.7;vector-effect:non-scaling-stroke}
+#inspectLayer .line{fill:none;stroke:#ffe9bd20;stroke-width:29;vector-effect:none;stroke-linecap:round;pointer-events:stroke}
+#inspectLayer [role=button]:is(:hover,:focus-visible,[aria-pressed=true]) .part{fill:#ffd26739;stroke:#ffdd97;stroke-width:2.5}
+#inspectLayer [role=button]:is(:hover,:focus-visible,[aria-pressed=true]) .line{fill:none;stroke:#ffd26777;stroke-width:29}
+main.inspecting :is(#flowTrail,#focusHalo,#activePoint){display:none}
+#inspectHint{display:none;color:var(--gold);font:700 .78rem/1.25 system-ui;margin:0}
+main.inspecting .mobileExplore{display:flex;pointer-events:none;position:absolute;z-index:5;left:0;right:0;top:calc(83px + env(safe-area-inset-top));justify-content:center}
+main.inspecting #inspectHint{display:block;background:#322638;padding:7px 10px;border:1px solid #967283;border-radius:12px;text-align:center}
+main.inspecting.exploring:not(.chapter-hold):not(.detail-from-playback) #play:not(:disabled){display:inline-block;visibility:visible}
+main.inspecting.exploring:not(.chapter-hold):not(.detail-from-playback) #returnStory{margin:0}
+@media(max-width:620px) and (orientation:portrait){
+  main.inspecting .mobileExplore{position:relative;inset:auto;justify-content:space-between;pointer-events:auto}
+  main.inspecting #inspectHint{background:none;padding:0;border:0;text-align:left}
+}
+@media(max-height:530px) and (orientation:landscape){main.inspecting .mobileExplore{top:52px}}
+
+/* Discovered callouts remain inside the diagram, anchored to anatomy. */
+#chapterLabels{position:absolute;inset:0;z-index:5;pointer-events:none}
+#chapterLabels[hidden],main:not(.is-playing) #chapterLabels{display:none}
+#chapterLabels button{position:absolute;z-index:1;pointer-events:auto;touch-action:manipulation;width:max-content;max-width:min(154px,29%);min-height:40px;padding:4px 9px;border:1px solid #cdac9d;border-radius:5px 10px 5px 10px;background:#392a40f0;color:#fff2de;box-shadow:0 2px 4px #27162488;font:750 .81rem/1.13 system-ui;text-wrap:balance}
+#chapterLabels button:is(.current,[aria-expanded=true]){background:#ffe5b6;color:#36253a;border-color:#ffefd1;z-index:3}
+#chapterLabels button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+#chapterLabels .chapterLeader{position:absolute;z-index:0;height:0;border-top:1px solid #ffdba7;transform-origin:left center;opacity:.65;pointer-events:none}
+#chapterLabels .chapterLeader.hot{border-top-width:2px;opacity:1}
+#chapterLabels .chapterLeader[hidden]{display:none}
+#chapterLabels button.off-frame{border-style:dashed}
+#chapterLabels button.off-frame::after{content:" ↗";color:inherit}
+#pointButtons.collected #focusOpen,#pointButtons.collected #focusLeader{display:none}
+@media(max-width:620px) and (orientation:portrait){
+  #chapterLabels button{max-width:30%;min-height:38px;padding:4px 5px;font-size:clamp(.65rem,2.8vw,.77rem)}
+}
+#chapterLabels.compact button{min-height:30px;padding-block:3px}
+
+.languageSwitch{display:inline-flex;align-items:center;justify-content:center;gap:1px;min-height:44px;white-space:nowrap}
+#gateLanguage{grid-column:1/-1;width:100%;min-height:44px;border:1px solid #c6a07e;background:#3a2b40;color:var(--muted)}
+#languageToggle{min-width:max-content}
+@media(max-width:460px) and (orientation:portrait){
+ main.is-playing .filmHead{display:grid;grid-template-columns:1fr;gap:7px;padding-top:calc(9px + env(safe-area-inset-top));padding-bottom:4px}
+ main.is-playing .filmHead .filmTools{width:100%;justify-content:flex-end}
+}
+</style>
+</head><body><main id="theatre">
+<header class="filmHead"><div class="scene-heading"><p class="eyeline" id="sceneCount">Babak 01 / 05</p><h2 id="sceneName">Kembali ke jantung</h2></div><div class="filmTools"><button id="languageToggle" class="languageSwitch" type="button" lang="ms">Tukar ke Bahasa Inggeris</button><button type="button" id="chapterMenu" aria-haspopup="dialog"><span id="chapterWord">Babak</span> <span id="chapterTotal">1 / 5</span></button><button id="sound" type="button" aria-pressed="false" aria-label="Hidupkan suara"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="speaker" d="M3 8h4l5-4v16l-5-4H3z"/><path class="sound-wave" d="M15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/><path class="sound-x" d="m16 9 6 6m0-6-6 6"/></svg></button></div></header>
+<section class="intro"><p class="eyebrow" id="course">Biologi SPM · Tingkatan 4</p><h1><span id="titleStart">Jejak Satu</span> <i id="titleEm">Denyut</i></h1><p id="intro">Ikuti satu sel darah merah, dari jantung ke peparu dan seluruh badan.</p></section>
+<section id="player" class="player" aria-label="Animasi papercraft">
+<div class="mobileExplore"><p id="inspectHint">Sentuh bahagian untuk tahu fungsinya</p><button id="cameraView" type="button">Lihat rajah penuh</button></div>
+<div class="stage" id="stage"><span class="plate" id="plate">Diorama kertas · model ringkas</span>
+<svg id="art" viewBox="0 0 900 440" role="img" aria-labelledby="artTitle artDesc">
+<desc id="artTitle">Diorama peredaran darah manusia</desc><desc id="artDesc">Peparu di kiri, jantung di tengah dan tisu badan di kanan. Laluan biru dan merah menunjukkan aliran darah; laluan emas ialah impuls elektrik. Warna biru digunakan sebagai kod rajah sahaja.</desc>
+<defs>
+<pattern id="fibres" width="13" height="13" patternUnits="userSpaceOnUse"><path d="M2 3l2 1m4 6 3-2m-1-7 1 1" stroke="#663f46" stroke-width=".45" opacity=".26"/></pattern>
+<linearGradient id="desk" x2="0" y2="1"><stop stop-color="#f6e2c3"/><stop offset="1" stop-color="#e3ad9f"/></linearGradient>
+<linearGradient id="plum" x2=".6" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#ce6573"/><stop offset="1" stop-color="#7d3459"/></linearGradient>
+<linearGradient id="pink" x2=".8" y2="1"><stop stop-color="#f5a191"/><stop offset="1" stop-color="#bf5e76"/></linearGradient>
+<linearGradient id="blue" x2="1" y2="1"><stop stop-color="#a5bce0"/><stop offset="1" stop-color="#55719b"/></linearGradient>
+<filter id="paperShadow" x="-.24" y="-.24" width="1.48" height="1.62"><feDropShadow dx="0" dy="7" stdDeviation="3" flood-color="#4b2640" flood-opacity=".32"/></filter>
+</defs>
+<rect class="paper-ground" width="900" height="440" rx="136" fill="url(#desk)"/><rect class="paper-fibres" width="900" height="440" rx="136" fill="url(#fibres)"/>
+<g aria-hidden="true" class="paper">
+<path d="M22 389 126 350 274 359 450 330 618 356 785 350 878 390 845 414 700 420 449 411 193 421 42 413Z" fill="#bd8b83"/>
+<path d="M22 379 126 340 274 349 450 320 618 346 785 340 878 380 845 404 700 410 449 401 193 411 42 403Z" fill="#f1d3aa" stroke="#b28b6a" stroke-width="2"/>
+<path d="m42 403 150-11 257 9 252-9 144 12M450 321l-1 80M126 340l66 52m593-52-85 52" stroke="#b68a7a" stroke-dasharray="5 5" fill="none"/>
+</g>
+<g id="lung" class="organ paper">
+<path d="m164 149-24-14-42 34-24 58-2 43 28 31 46-13 18-30Zm27 0 24-14 42 34 25 58 2 43-29 31-46-13-18-30Z" fill="url(#pink)" class="rim"/>
+<path d="m140 135-13 79-53 13 24-58zM215 135l13 79 54 13-25-58z" fill="#fbb7a2"/>
+<path d="m127 214-27 87 46-13 18-30zM228 214l27 87-46-13-18-30z" fill="#a75278"/>
+<path d="m177 110 0 69-21 26-20 5m41-31 23 26 19 5m-64-6-22 32m67-32 22 32" fill="none" stroke="#743954" stroke-width="13" stroke-linecap="round"/>
+<path d="m176 109 0 68-20 25-21 5m41-30 24 25 20 5m-65-4-21 31m66-31 22 31" fill="none" stroke="#ffd1b0" stroke-width="8" stroke-linecap="round"/>
+<path d="m127 214 13-79m88 79-13-79m13 79 27 87m-128-87-27 87" class="fold"/>
+<path d="m95 306 137 0 19 16-17 15H95l-15-15Z" fill="#faf0cf" stroke="#9b6e7a"/>
+<text x="164" y="328" text-anchor="middle" class="ink" id="artLungs">PEPARU</text>
+</g>
+<g id="bodyArt" class="organ paper">
+<path d="m626 194 66-52 106 2 52 55-3 63-58 44-107-2-54-52Z" fill="#b77676" stroke="#653754" stroke-width="2"/>
+<path d="m626 183 66-52 106 2 52 55-3 63-58 44-107-2-54-52Z" fill="#f9c787" class="rim"/>
+<path d="m626 183 93 10-37 100-54-52z" fill="#edab77"/><path d="m798 133-37 47-42 13 70 102 58-44 3-63z" fill="#dc8d76"/>
+<g fill="#f6dfb3" stroke="#a75366" stroke-width="2">
+<path d="m670 205 14-9 15 9v16l-15 9-14-9Z"/><path d="m707 235 15-9 15 9v16l-15 9-15-9Z"/><path d="m755 200 15-9 15 9v16l-15 9-15-9Z"/><path d="m789 237 14-9 15 9v16l-15 9-14-9Z"/><path d="m777 159 14-9 15 9v16l-15 9-14-9Z"/>
+</g><path d="m719 193 42-13 37-47m-79 60-37 100m37-100 70 102" class="fold"/>
+<path d="m666 305 145 0 18 17-18 15H666l-15-15Z" fill="#faf0cf" stroke="#9b6e7a"/><text x="739" y="328" text-anchor="middle" class="ink" id="artBody">TISU BADAN</text>
+</g>
+<g id="heart" class="organ paper">
+  <defs>
+    <linearGradient id="heartMuscle" x1="0" y1="0" x2=".87" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#ed998b"/><stop offset=".48" stop-color="#c66479"/><stop offset="1" stop-color="#793655"/>
+    </linearGradient>
+    <linearGradient id="heartCutWall" x1=".05" y1=".1" x2=".94" y2=".95">
+      <stop stop-color="#ffcec0"/><stop offset=".46" stop-color="#e98991"/><stop offset=".81" stop-color="#be556f"/><stop offset="1" stop-color="#923454"/>
+    </linearGradient>
+    <linearGradient id="heartCoolCavity" x1="0" y1=".06" x2=".72" y2="1">
+      <stop stop-color="#9eafd7"/><stop offset=".49" stop-color="#657fae"/><stop offset="1" stop-color="#344b7a"/>
+    </linearGradient>
+    <linearGradient id="heartWarmCavity" x1=".08" y1=".07" x2=".78" y2="1">
+      <stop stop-color="#e49692"/><stop offset=".48" stop-color="#bc536e"/><stop offset="1" stop-color="#792f56"/>
+    </linearGradient>
+    <linearGradient id="heartLamina" x1="0" y1=".08" x2=".86" y2="1">
+      <stop stop-color="#fff4dc"/><stop offset=".45" stop-color="#ffe1bf"/><stop offset="1" stop-color="#d89887"/>
+    </linearGradient>
+    <linearGradient id="heartTubeBlue" x1=".06" y1="0" x2=".85" y2=".7">
+      <stop stop-color="#bbcbef"/><stop offset=".46" stop-color="#7c96c2"/><stop offset="1" stop-color="#435b91"/>
+    </linearGradient>
+    <linearGradient id="heartTubeArtery" x1="0" y1="0" x2=".89" y2=".86">
+      <stop stop-color="#f6a896"/><stop offset=".5" stop-color="#c66b83"/><stop offset="1" stop-color="#8a3a60"/>
+    </linearGradient>
+    <pattern id="heartMuscleThreads" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(34)">
+      <path d="M1 0v7M4.6 2v3" fill="none" stroke="#7c3d58" stroke-opacity=".22" stroke-width=".8"/>
+    </pattern>
+    <pattern id="heartStockFibre" width="14" height="13" patternUnits="userSpaceOnUse">
+      <path d="m2 2 3 1m7 5-2 2m-5 2 1-2" fill="none" stroke="#ffdfc0" stroke-opacity=".21" stroke-width=".7"/>
+    </pattern>
+    <path id="heartOuterCut" d="M346 152C368 133 401 119 425 134C443 133 451 128 474 119C500 109 519 117 539 126C576 137 591 165 594 192C603 227 586 267 569 304C552 340 535 369 510 382C479 379 446 365 412 346C382 329 354 301 335 268C317 239 308 211 318 185C325 169 334 162 346 152Z"/>
+    <path id="heartRAInterior" d="M354 177C362 162 378 149 399 151C416 152 430 162 436 177C443 194 439 210 428 222C420 231 409 237 398 238C383 238 373 230 361 219C349 209 346 190 354 177Z"/>
+    <path id="heartLAInterior" d="M463 176C472 160 492 148 514 149C535 151 550 165 557 185C565 206 550 221 535 228C518 235 490 240 473 230C461 223 457 204 458 192Z"/>
+    <path id="heartRVInterior" d="M351 236C372 240 377 250 396 250C413 250 425 242 437 233C440 246 442 269 446 289C450 310 448 330 455 348C429 340 410 327 392 312C375 300 360 283 353 265C348 254 346 246 351 236Z"/>
+    <path id="heartLVInterior" d="M471 238C485 242 499 251 514 248C526 245 534 235 546 232C550 251 545 275 536 296C528 315 517 335 502 349C493 351 481 346 472 335C461 319 461 295 463 273C467 258 467 247 471 238Z"/>
+    <clipPath id="heartOutsideClip"><use href="#heartOuterCut"/></clipPath>
+    <clipPath id="heartRightAtriumClip"><use href="#heartRAInterior"/></clipPath>
+    <clipPath id="heartLeftAtriumClip"><use href="#heartLAInterior"/></clipPath>
+    <clipPath id="heartRightVentricleClip"><use href="#heartRVInterior"/></clipPath>
+    <clipPath id="heartLeftVentricleClip"><use href="#heartLVInterior"/></clipPath>
+  </defs>
+
+  <!-- Posterior vascular sheets: aortic arch, pulmonary venous inlets and caval inflows.
+       Curved paper tubes are a schematic cutaway, not an illustration of exact vessel angles. -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M519 142C551 124 571 123 593 132M530 166Q566 150 597 160M483 151Q463 122 444 120M475 169Q452 145 432 143" stroke="#7c4263" stroke-width="16"/>
+    <path d="M519 141C551 124 571 123 593 132M530 165Q566 150 597 160M483 151Q463 122 444 120M475 169Q452 145 432 143" stroke="url(#heartTubeArtery)" stroke-width="12"/>
+    <path d="M542 130Q569 121 592 129M553 153Q578 151 596 157M471 136Q456 122 445 119" stroke="#ffc1a9" stroke-opacity=".78" stroke-width="2.5"/>
+    <path d="M465 151C467 124 469 100 487 86C510 66 539 80 548 101C554 118 551 137 548 156" stroke="#7d3959" stroke-width="36"/>
+    <path d="M466 151C467 124 469 100 487 86C510 66 539 80 548 101C554 118 551 137 548 156" stroke="url(#heartTubeArtery)" stroke-width="30"/>
+    <path d="M454 143Q455 106 486 83Q517 62 538 92M475 117Q481 86 514 87Q536 85 541 104" stroke="#ffbb9c" stroke-width="2.5" stroke-opacity=".72"/>
+    <path d="M489 84 478 56M512 80 518 47M535 91 553 65" stroke="#7d3959" stroke-width="16"/>
+    <path d="M489 82 478 56M512 79 518 47M535 89 553 65" stroke="url(#heartTubeArtery)" stroke-width="12"/>
+    <path d="M465 220C445 198 429 178 425 148C421 121 402 101 379 105L337 109M425 137C444 123 456 114 475 115L513 117" stroke="#455780" stroke-width="25"/>
+    <path d="M465 219C445 198 429 178 425 148C421 121 402 101 379 105L337 109M425 137C444 123 456 114 475 115L513 117" stroke="url(#heartTubeBlue)" stroke-width="19"/>
+    <path d="M454 202Q436 180 431 143Q425 114 401 107Q383 101 339 106M431 131Q456 107 480 112L511 113" stroke="#c8dbed" stroke-opacity=".8" stroke-width="2.1"/>
+    <path d="M360 183C349 159 348 130 349 102L350 72M352 209Q320 225 322 264L329 281" stroke="#485b87" stroke-width="30"/>
+    <path d="M360 182C349 159 348 130 349 102L350 72M352 209Q320 225 322 264L329 281" stroke="url(#heartTubeBlue)" stroke-width="24"/>
+    <path d="M352 174Q342 147 342 121L343 75M341 214Q315 238 322 272" stroke="#c3d5eb" stroke-width="2.8" stroke-opacity=".81"/>
+  </g>
+  <g>
+    <ellipse cx="350" cy="71" rx="12.3" ry="5.4" transform="rotate(-4 350 71)" fill="#434c77" stroke="#dbdded" stroke-width="2.6"/>
+    <ellipse cx="331" cy="281" rx="12" ry="4.9" transform="rotate(23 331 281)" fill="#475984" stroke="#c8d4eb" stroke-width="2.4"/>
+    <ellipse cx="478" cy="55" rx="6.6" ry="3.2" transform="rotate(-22 478 55)" fill="#783854" stroke="#ffccae" stroke-width="2"/>
+    <ellipse cx="518" cy="46" rx="6.8" ry="3" transform="rotate(12 518 46)" fill="#783854" stroke="#ffccae" stroke-width="2"/>
+    <ellipse cx="553" cy="65" rx="6.5" ry="3" transform="rotate(28 553 65)" fill="#783854" stroke="#ffccae" stroke-width="2"/>
+    <ellipse cx="334" cy="110" rx="4.3" ry="9.8" transform="rotate(1 334 110)" fill="#475982" stroke="#c8d4eb" stroke-width="2.2"/>
+    <ellipse cx="594" cy="133" rx="4.1" ry="6.7" transform="rotate(17 594 133)" fill="#863c59" stroke="#ffd0b0" stroke-width="2"/>
+    <ellipse cx="597" cy="161" rx="4.1" ry="6.7" transform="rotate(15 597 161)" fill="#863c59" stroke="#ffd0b0" stroke-width="2"/>
+  </g>
+
+  <!-- Bevel, tear-free card edge and a deep layered muscular shell. -->
+  <use href="#heartOuterCut" transform="translate(5 10)" fill="#633553" stroke="#643351" stroke-width="4"/>
+  <use href="#heartOuterCut" transform="translate(3 6)" fill="#9e506f" stroke="#e3898c" stroke-width="1.6"/>
+  <use href="#heartOuterCut" fill="url(#heartMuscle)" stroke="#ffd2ac" stroke-width="2.6"/>
+  <g clip-path="url(#heartOutsideClip)">
+    <path d="M312 178Q328 154 352 150Q341 202 354 244Q375 289 415 314Q451 339 503 364L510 390C455 370 401 359 359 310Q315 272 305 221Z" fill="#9f4e72" opacity=".64"/>
+    <path d="M541 126Q577 152 590 189C607 215 579 285 557 321Q529 363 506 381L497 354Q521 328 533 299C549 265 567 220 555 181Q550 150 526 132Z" fill="url(#heartCutWall)"/>
+    <path d="M541 126Q577 152 590 189C607 215 579 285 557 321Q529 363 506 381L497 354Q521 328 533 299C549 265 567 220 555 181Q550 150 526 132Z" fill="url(#heartMuscleThreads)"/>
+    <path d="M555 282Q548 317 517 355L504 370M570 267Q560 309 537 337Q523 362 506 375M580 251Q572 300 546 334Q527 363 510 378" fill="none" stroke-linecap="round" stroke="#ffb8a1" stroke-width="2" opacity=".53"/>
+    <path d="M327 193Q333 163 367 149Q398 134 418 137M326 224Q336 273 371 301Q407 338 452 357" fill="none" stroke="#ffc19f" stroke-opacity=".54" stroke-width="3"/>
+    <path d="M320 120h284v265H320z" fill="url(#heartStockFibre)" opacity=".77"/>
+  </g>
+
+  <!-- The thin atrial rims and the two ventricular cut depths. The LV rim on
+       the viewer's right extends much farther to the epicardial edge near the apex. -->
+  <use href="#heartRAInterior" transform="translate(0 1)" fill="#5c4c74" stroke="#ad7393" stroke-width="8.7"/>
+  <use href="#heartRAInterior" fill="url(#heartCoolCavity)" stroke="#f2c5bc" stroke-width="4.2"/>
+  <use href="#heartLAInterior" transform="translate(0 1)" fill="#773654" stroke="#b97088" stroke-width="8.4"/>
+  <use href="#heartLAInterior" fill="url(#heartWarmCavity)" stroke="#fac7b3" stroke-width="4.3"/>
+  <use href="#heartRVInterior" transform="translate(-.7 1.5)" fill="#4d436b" stroke="#b66d91" stroke-width="10.8"/>
+  <use href="#heartRVInterior" fill="url(#heartCoolCavity)" stroke="#f1baa9" stroke-width="4.5"/>
+  <use href="#heartLVInterior" transform="translate(.8 1.7)" fill="#5f344f" stroke="#a75370" stroke-width="10.4"/>
+  <use href="#heartLVInterior" fill="url(#heartWarmCavity)" stroke="#f7bea5" stroke-width="5.6"/>
+
+  <!-- Atrial appendage ridges at the margins; the left atrial interior remains smoother. -->
+  <g clip-path="url(#heartRightAtriumClip)">
+    <path d="M352 173Q372 164 375 153L392 148Q382 172 355 193Z" fill="#bac4e1" opacity=".51"/>
+    <path d="M352 190Q362 184 363 174M352 199Q366 188 369 171M355 208Q371 192 373 173M359 216Q376 199 379 179M364 222Q382 201 384 187" stroke="#d0d3e8" stroke-width="2.8" stroke-linecap="round" opacity=".61" fill="none"/>
+    <ellipse cx="425" cy="194" rx="8" ry="13" transform="rotate(11 425 194)" fill="#6d7a9d" stroke="#c7bed8" stroke-width="2.1"/>
+    <path d="M351 220Q368 209 382 219T409 232" fill="none" stroke="#273d68" stroke-opacity=".63" stroke-width="4.5"/>
+  </g>
+  <g clip-path="url(#heartLeftAtriumClip)">
+    <path d="M466 177Q489 155 523 157Q551 158 557 185Q536 171 518 169Q479 171 466 182Z" fill="#f2ac9d" opacity=".75"/>
+    <path d="M476 218Q495 212 513 216T548 214Q529 234 496 237Z" fill="#933958" opacity=".7"/>
+    <path d="M541 171Q545 174 548 183M547 171Q551 178 553 189M552 181Q555 186 558 196" fill="none" stroke="#f2b3a6" stroke-width="2.1" stroke-linecap="round"/>
+    <ellipse cx="549" cy="193" rx="7.4" ry="5.1" transform="rotate(-16 549 193)" fill="#872d52" stroke="#efa292" stroke-width="1.9"/>
+    <ellipse cx="548" cy="208" rx="6.6" ry="4.5" transform="rotate(-22 548 208)" fill="#873555" stroke="#ec9586" stroke-width="1.7"/>
+  </g>
+
+  <!-- Papillary muscle folds, wall trabeculae and fine chords. -->
+  <g clip-path="url(#heartRightVentricleClip)">
+    <path d="M347 251Q363 272 382 274Q393 284 398 295T419 318L453 352Q407 337 380 308Q355 281 347 251Z" fill="#52668f" opacity=".72"/>
+    <path d="M353 256Q363 274 378 278M356 266Q371 291 393 294M362 279Q378 301 406 306M376 300Q392 321 419 326M429 319l12 20" fill="none" stroke="#aab4cf" stroke-width="2.4" stroke-linecap="round" opacity=".67"/>
+    <path d="M378 295Q380 286 385 277Q393 277 391 295L399 311Q388 308 378 295Z" fill="#8e91b8" stroke="#c0c6de" stroke-width="1.6"/>
+    <path d="M422 310Q421 293 428 278Q434 278 436 287L437 322Z" fill="#858bb1" stroke="#bcc5dc" stroke-width="1.4"/>
+    <path d="M378 249 385 278M391 253l-6 25m24-27 19 28m-8-30 8 30" fill="none" stroke="#ffe4bf" stroke-width="1.5" stroke-opacity=".86"/>
+  </g>
+  <g clip-path="url(#heartLeftVentricleClip)">
+    <path d="M532 245Q536 270 518 302Q510 328 495 348Q528 332 545 298Q554 266 549 239Z" fill="#933859" opacity=".7"/>
+    <path d="M537 256Q538 269 526 281M541 267Q538 289 521 305M535 285Q531 311 514 323M531 300Q522 329 506 341" fill="none" stroke="#efa39a" stroke-width="2.35" stroke-linecap="round" opacity=".72"/>
+    <path d="M467 318Q477 302 480 288Q485 279 489 284Q493 298 489 322L481 339Z" fill="#b96982" stroke="#f2a69b" stroke-width="1.7"/>
+    <path d="M510 327Q507 308 513 290Q519 284 522 290Q526 301 519 317Z" fill="#b86078" stroke="#f1a194" stroke-width="1.65"/>
+    <path d="M479 248l9 38m-1-33 1 33m37-41-8 45m1-38-1 38" fill="none" stroke="#ffe1bb" stroke-width="1.55" stroke-opacity=".94"/>
+  </g>
+  <path d="M437 170Q443 180 448 213Q452 229 455 236C459 242 464 248 464 260C462 294 460 319 472 339L488 357Q469 359 451 350C445 331 447 314 443 291Q438 265 440 244L436 222Q442 195 437 170Z" fill="url(#heartCutWall)" stroke="#f2b497" stroke-width="1.8"/>
+  <path d="M447 231Q451 249 452 278Q456 307 456 326L466 348" fill="none" stroke="#ac5674" stroke-width="2.8" opacity=".88"/>
+  <path d="M454 247Q457 258 455 274m4 8-1 15m2 7 3 17m3 6 3 11" fill="none" stroke="#ffc2a4" stroke-linecap="round" stroke-width="1.8"/>
+  <path d="M436 231Q440 228 444 229M449 232q3 1 5 5" fill="none" stroke="#f8d2ae" stroke-width="2.4"/>
+
+  <!-- Snapshot of partially open AV leaflets: three slim tricuspid folds, two
+       broader mitral folds. The semilunar cusps are shown above as root scallops. -->
+  <g stroke="#4e3a53" stroke-width="4.5" fill="none" opacity=".55">
+    <path d="M355 227Q377 245 397 242Q417 242 436 228M471 231Q490 246 509 245Q532 243 548 225"/>
+  </g>
+  <g fill="url(#heartLamina)" stroke="#ffecc8" stroke-width="1.1" stroke-linejoin="round">
+    <path d="M355 227Q369 231 378 240L385 254Q377 254 373 247L365 240Z"/>
+    <path d="M377 237Q391 242 405 237L400 247Q396 251 391 253L387 245Z"/>
+    <path d="M433 228Q424 236 411 239L407 253Q415 255 419 249L427 243Z"/>
+    <path d="M471 231Q484 230 494 243L499 260Q487 258 482 248L477 242Z"/>
+    <path d="M548 225Q538 235 527 236Q515 240 513 247L508 258Q521 258 532 243L541 238Z"/>
+  </g>
+  <g stroke="#996477" stroke-width="1.1" fill="none" stroke-linecap="round" opacity=".84">
+    <path d="M359 229Q375 238 380 249M382 239Q395 247 399 243M429 232Q416 243 414 249M475 233Q486 241 494 254M541 231Q526 238 517 252"/>
+  </g>
+  <g stroke-linejoin="round">
+    <path d="M418 141Q423 136 432 139Q442 142 441 150Q435 158 426 156Q419 154 418 141Z" fill="#56719f" stroke="#d9d9e9" stroke-width="1.7"/>
+    <path d="M420 142Q425 146 429 141Q433 147 439 144Q436 151 430 153Q423 152 420 142Z" fill="url(#heartLamina)" stroke="#f5ddb9" stroke-width=".9"/>
+    <path d="M462 137Q472 131 486 137Q493 141 490 146Q484 154 474 152Q464 152 462 137Z" fill="#8a3e5f" stroke="#f9c5a6" stroke-width="1.7"/>
+    <path d="M464 138Q470 144 477 137Q481 143 489 140Q484 150 475 150Q468 148 464 138Z" fill="url(#heartLamina)" stroke="#fee4be" stroke-width=".9"/>
+  </g>
+
+  <path d="m392 384 114 0 14 13-14 15H392l-14-15Z" fill="#faf0cf" stroke="#9b6e7a"/>
+  <text x="449" y="403" text-anchor="middle" class="ink" id="artHeart">JANTUNG</text>
+</g>
+<g id="routes" aria-hidden="true">
+<path id="back" class="route low" d="M746 264C769 355 701 400 600 405C471 414 301 420 293 341C282 273 297 226 328 191Q342 167 349 126Q350 163 372 184L390 198"/>
+<path id="right" class="route low" d="M390 198Q388 231 405 286"/>
+<path id="toLungs" class="route low" d="M405 286C371 269 421 183 438 146Q455 115 424 108Q399 102 379 106C301 114 270 161 221 204Q197 231 177 243"/>
+<path id="fromLungs" class="route high" d="M177 243C203 222 205 186 221 153C278 57 451 46 565 111Q595 129 585 155Q568 177 542 186L509 197"/>
+<path id="left" class="route high" d="M509 197Q505 233 499 285"/>
+<path id="toBody" class="route high" d="M499 285C538 248 459 196 475 144Q478 95 528 88C657 69 738 131 746 264"/>
+<path id="sa" class="trace" d="M375 174Q396 169 410 179Q433 190 444 226"/>
+<path id="av" class="trace" d="M444 226q3 6 4 12"/>
+<path id="his" class="trace" d="M448 238Q452 273 455 301L456 339"/>
+<path id="pur" class="trace" d="M456 339Q471 346 493 321Q512 298 529 271"/>
+<path id="purRight" class="trace" d="M456 339Q425 334 400 307L383 280"/>
+<path id="lungs" class="route high" d="M171 244q6-14 10 0q-5 12-10 0"/>
+<circle id="saMark" cx="375" cy="174" r="9" fill="#ffdb86" stroke="#80471a" stroke-width="3" opacity="0"/>
+<circle id="avMark" cx="446" cy="229" r="9" fill="#ffdb86" stroke="#80471a" stroke-width="3" opacity="0"/>
+<ellipse id="gas" class="gas" cx="176" cy="244" rx="50" ry="32" fill="none" stroke="#fdecbd" stroke-width="4" stroke-dasharray="4 6" opacity="0"/>
+</g>
+<path id="flowTrail"/><ellipse id="focusHalo" rx="16" ry="11"/>
+<g id="moving" aria-hidden="true" opacity="0"><ellipse rx="13" ry="10" fill="#38274a" opacity=".35" cy="5"/><path d="M-13-2 -7-10 6-10 13-2 10 8 0 11-10 8Z" id="cell" fill="#a93957" stroke="#fff1cb" stroke-width="2"/><path d="M-6-2 0-5 6-2 4 3-4 3Z" fill="#fff1cb" opacity=".55"/></g>
+
+<g id="inspectLayer" role="group" aria-label="Explore the anatomy"></g></svg>
+<div id="pointButtons">
+<span id="focusLeader" aria-hidden="true" hidden></span>
+<button type="button" class="point" id="activePoint" tabindex="-1" aria-controls="pointStory" aria-pressed="false" hidden></button>
+<button id="focusOpen" type="button" aria-controls="pointStory" aria-expanded="false" hidden><span id="focusName"></span></button>
+</div>
+<div class="key" id="key"><span id="artLow">Kurang oksigen</span><span id="artHigh">Kaya oksigen</span></div>
+<div id="chapterLabels" role="group" aria-label="Parts shown in this chapter" hidden></div>
+</div>
+<div id="pointStory" role="status" hidden><h3 id="pointName"></h3><p id="pointFact"></p></div>
+<div class="caption"><p class="caption-text" id="caption">Tekan Main untuk mengikuti cerita dengan narasi Bahasa Melayu.</p></div>
+<div class="transport">
+<p id="notice" class="notice" role="status" hidden></p><p id="advanceHint" class="notice" role="status" hidden></p>
+<div class="buttons">
+<button id="repeat" type="button" aria-label="Ulang babak" title="Ulang babak"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 11a7.5 7.5 0 1 1 1.8 5.4M4.5 5v6h6"/></svg></button>
+<button id="play" type="button">Main</button>
+<button id="next" type="button">Babak seterusnya</button>
+<button id="returnStory" type="button">Kembali ke cerita</button>
+<span id="clock" class="sr" aria-hidden="true"></span>
+</div>
+
+</div></section>
+<dialog id="chapterDrawer" aria-labelledby="chaptersTitle"><div class="sheet-title"><h2 id="chaptersTitle">Babak</h2><button id="closeChapters" type="button">Tutup</button></div><nav id="chapters" class="chapters" aria-label="Pilih babak"></nav><footer><span id="footerText">Bab 10 · Di dalam diorama, biru ialah kod untuk darah kurang oksigen, bukan warna sebenar darah. </span><a id="reference" href="https://ilmustudio.com/wp-content/uploads/2025/08/11.08.2025-F4-BIOLOGI-BUKU-TEKS-BAB-10-SIR-ASHRAAF.pdf#page=8">Rujukan: Buku teks KPM</a> · <a id="gallery" href="../">Papercraft SPM</a></footer></dialog>
+<audio id="narration" preload="none" muted></audio>
+<dialog id="opening" aria-labelledby="gateTitle" aria-describedby="gateDesc">
+<div class="gate"><p class="eyebrow gate-label" id="gateLabel">SPM BIOLOGI · JEJAK SATU DENYUT</p>
+<h2 id="gateTitle">Dengar kisah jantung</h2><p id="gateDesc">Pilih bahasa narasi dan sari kata.</p>
+<div class="gate-langs"><button id="gateLanguage" class="languageSwitch" type="button" lang="ms">Tukar ke Bahasa Inggeris</button></div>
+<div class="gate-actions"><button id="withSound" class="primary" type="button" autofocus>Main dengan suara</button><button id="withoutSound" type="button">Terus tanpa suara</button></div>
+</div></dialog>
+</main><script>
+const SCENES_MS = [{"title":"Kembali ke jantung","short":"Jantung kanan"},{"title":"Ambil oksigen di peparu","short":"Peparu"},{"title":"Hantar oksigen ke badan","short":"Seluruh badan"},{"title":"Isyarat yang mencetuskan denyutan","short":"Denyutan"},{"title":"Dua litar, satu perjalanan","short":"Dua litar"}];
+const CUES_MS = [{"scene":0,"text":"Kita ikut satu sel darah merah. Selepas melepaskan oksigen kepada tisu, ia kembali ke jantung melalui vena kava.","rails":["back"],"id":"c00","start":0,"end":9.68},{"scene":0,"text":"Ia tiba di atrium kanan, lalu melalui injap trikuspid untuk masuk ke ventrikel kanan.","rails":["right"],"id":"c01","start":9.68,"end":16.03},{"scene":1,"text":"Ventrikel kanan mengepam darah ke peparu melalui arteri pulmonari.","rails":["toLungs"],"id":"c10","start":16.03,"end":20.7},{"scene":1,"text":"Di peparu, darah mengambil oksigen dan melepaskan karbon dioksida.","rails":["lungs"],"id":"c11","start":20.7,"end":26.04},{"scene":1,"text":"Vena pulmonari membawa darah kaya oksigen kembali ke atrium kiri.","rails":["fromLungs"],"id":"c12","start":26.04,"end":30.72},{"scene":2,"text":"Darah dari atrium kiri melalui injap bikuspid, lalu masuk ke ventrikel kiri.","rails":["left"],"id":"c20","start":30.72,"end":36.66},{"scene":2,"text":"Ventrikel kiri mengepam darah melalui aorta ke seluruh badan. Dindingnya lebih tebal kerana perlu menghasilkan tekanan yang lebih tinggi.","rails":["toBody"],"id":"c21","start":36.66,"end":46.71},{"scene":2,"text":"Di tisu badan, darah melepaskan oksigen dan kembali ke jantung melalui vena kava.","rails":["back"],"id":"c22","start":46.71,"end":52.84},{"scene":3,"text":"Apa yang membuatkan jantung berdenyut? Nodus sinoatrium, perentak semula jadi jantung, memulakan impuls. Kedua-dua atrium mengecut.","rails":["sa"],"id":"c30","start":52.84,"end":64.83},{"scene":3,"text":"Impuls diperlahankan seketika di nodus atrioventrikel, memberi masa untuk ventrikel diisi.","rails":["av"],"id":"c31","start":64.83,"end":71.8},{"scene":3,"text":"Impuls kemudian melalui berkas His dan gentian Purkinje. Kedua-dua ventrikel mengecut dan mengepam darah keluar.","rails":["his","pur"],"id":"c32","start":71.8,"end":80.86},{"scene":4,"text":"Itulah peredaran berganda. Litar pulmonari membawa darah dari jantung ke peparu, kemudian kembali ke jantung.","rails":["right","toLungs","fromLungs"],"id":"c40","start":80.86,"end":89.51},{"scene":4,"text":"Litar sistemik membawa darah dari jantung ke seluruh badan, kemudian kembali semula. Kedua-dua litar bekerja setiap kali jantung berdenyut.","rails":["left","toBody","back"],"id":"c41","start":89.51,"end":99.96}];
+const SCENES_EN=[{"title":"Back to the heart","short":"Right heart"},{"title":"Picking up oxygen","short":"Lungs"},{"title":"Delivering oxygen","short":"Body"},{"title":"The signal that starts a heartbeat","short":"Heartbeat"},{"title":"Two circuits, one journey","short":"Two circuits"}];
+const CUES_EN=[{"scene":0,"text":"Follow one red blood cell. After delivering oxygen to the tissues, it returns to the heart through the vena cava.","rails":["back"],"id":"c00","start":0,"end":8.34},{"scene":0,"text":"It arrives in the right atrium, then passes through the tricuspid valve into the right ventricle.","rails":["right"],"id":"c01","start":8.34,"end":14.34},{"scene":1,"text":"The right ventricle pumps blood to the lungs through the pulmonary artery.","rails":["toLungs"],"id":"c10","start":14.34,"end":18.75},{"scene":1,"text":"In the lungs, the blood picks up oxygen and releases carbon dioxide.","rails":["lungs"],"id":"c11","start":18.75,"end":23.55},{"scene":1,"text":"The pulmonary veins carry oxygen-rich blood back to the left atrium.","rails":["fromLungs"],"id":"c12","start":23.55,"end":28.13},{"scene":2,"text":"Blood flows from the left atrium through the bicuspid valve into the left ventricle.","rails":["left"],"id":"c20","start":28.13,"end":33.49},{"scene":2,"text":"The left ventricle pumps blood through the aorta to the whole body. Its wall is thicker because it must generate more pressure.","rails":["toBody"],"id":"c21","start":33.49,"end":41.8},{"scene":2,"text":"In the body tissues, the blood releases oxygen and returns to the heart through the vena cava.","rails":["back"],"id":"c22","start":41.8,"end":47.7},{"scene":3,"text":"What makes the heart beat? The sinoatrial node, the heart's natural pacemaker, starts an electrical signal. Both atria contract.","rails":["sa"],"id":"c30","start":47.7,"end":58.46},{"scene":3,"text":"The signal slows briefly at the atrioventricular node. This gives the ventricles time to fill.","rails":["av"],"id":"c31","start":58.46,"end":65.65},{"scene":3,"text":"The signal travels through the bundle of His and the Purkinje fibres. Both ventricles contract and pump blood out.","rails":["his","pur"],"id":"c32","start":65.65,"end":73.69},{"scene":4,"text":"That's double circulation. The pulmonary circuit carries blood from the heart to the lungs and back.","rails":["right","toLungs","fromLungs"],"id":"c40","start":73.69,"end":80.6},{"scene":4,"text":"The systemic circuit takes blood from the heart to the body and back. Both circuits work with every heartbeat.","rails":["left","toBody","back"],"id":"c41","start":80.6,"end":88.13}];
+const LABELS={"ms":{"title":"Jejak Satu","em":"Denyut","course":"Biologi SPM · Tingkatan 4","intro":"Ikuti satu sel darah merah, dari jantung ke peparu dan seluruh badan.","caption":"Pilih bahasa dan cara menonton.","play":"Main","pause":"Berhenti sekejap","resume":"Sambung","replay":"Main semula","prev":"Babak sebelumnya","next":"Babak seterusnya","scene":"Babak","chapters":"Pilih babak","paper":"Diorama kertas · model ringkas","electric":"Emas · impuls elektrik","lungs":"PEPARU","heart":"JANTUNG","body":"TISU BADAN","low":"Kurang oksigen","high":"Kaya oksigen","footer":"Bab 10 · Biru ialah kod untuk darah kurang oksigen, bukan warna sebenar darah. ","reference":"Rujukan: Buku teks KPM","player":"Animasi papercraft","artTitle":"Diorama peredaran darah manusia","artDesc":"Peparu di kiri, jantung di tengah dan tisu badan di kanan. Garisan emas ialah impuls elektrik. Bahagian kanan jantung berada di kiri rajah.","soundOn":"Suara: hidup","soundOff":"Suara: mati","audioError":"Narasi tidak dapat dimuatkan. Tekan Main untuk menonton dengan sari kata.","gateTitle":"Dengar kisah jantung","gateDesc":"Ikuti lima babak tentang cara jantung berfungsi. Pilih bahasa narasi. Sari kata tetap dipaparkan walaupun tanpa suara.","withSound":"Main dengan suara","without":"Terus tanpa suara"},"en":{"title":"One","em":"Heartbeat","course":"SPM Biology · Form 4","intro":"Follow a single red blood cell through the heart, lungs and body.","caption":"Choose a language and how to watch.","play":"Play","pause":"Pause","resume":"Resume","replay":"Play again","prev":"Previous chapter","next":"Next chapter","scene":"Chapter","chapters":"Choose a chapter","paper":"Paper diorama · simplified model","electric":"Gold · electrical signal","lungs":"LUNGS","heart":"HEART","body":"BODY TISSUES","low":"Low oxygen","high":"Oxygen-rich","footer":"Chapter 10 · Blue marks blood low in oxygen. It isn’t the actual colour of blood. ","reference":"Source: KPM textbook","player":"Papercraft animation","artTitle":"Human circulation diorama","artDesc":"Lungs on the left, heart in the centre and body tissues on the right. Gold lines represent electrical signals. The right heart is on the viewer’s left.","soundOn":"Sound: on","soundOff":"Sound: off","audioError":"Narration could not load. Press Play to watch with captions.","gateTitle":"Listen to the heart","gateDesc":"Follow five scenes about how the heart works. Choose your narration language. Captions stay on even without sound.","withSound":"Play with sound","without":"Continue without sound"}};
+const $=id=>document.getElementById(id);
+const track=$("narration"), stage=$("stage"), art=$("art"), cell=$("moving"), play=$("play");
+const reduced=matchMedia("(prefers-reduced-motion: reduce)");
+let language="ms", chosen="ms", L=LABELS.ms, SCENES=SCENES_MS, CUES=CUES_MS;
+let duration=CUES.at(-1).end, sceneStarts=SCENES.map((_,i)=>CUES.find(x=>x.scene===i).start);
+let pending=null, gateTime=0, chapterLock=0, chapterDone=false, chapterGateDone=false;
+const limit=()=>chapterLock<SCENES.length-1?sceneStarts[chapterLock+1]-.15:duration;
+function resetHold(){
+  chapterDone=false;play.disabled=false;$("theatre").classList.remove("chapter-hold");
+  $("next").classList.remove("primary");$("advanceHint").hidden=true;
+}
+const gate=$("opening"), sources={ms:"narasi-jantung-ms-v1.mp3",en:"heart-narration-en-v1.mp3"};
+const tracks=new Map([...art.querySelectorAll(".route,.trace")].map(e=>[e.id,{e,len:e.getTotalLength()}]));
+const organGroups=[["heart"],["heart","lung"],["heart","bodyArt"],["heart"],["heart","lung","bodyArt"]];
+let scene=-1, cue=-1, tick=0, started=false, end=false, silentFallback=false, silentPlaying=false, silentTime=0, silentAnchor=0;
+const position=()=>silentFallback?(silentPlaying?Math.min(duration,silentTime+(performance.now()-silentAnchor)/1000):silentTime):(pending??(Number.isFinite(track.currentTime)?track.currentTime:0));
+const timefmt=t=>Math.floor(t/60)+":"+String(Math.floor(t%60)).padStart(2,"0");
+function setPlayerLanguage(lang){
+  language=lang; L=LABELS[lang]; SCENES=lang==="ms"?SCENES_MS:SCENES_EN; CUES=lang==="ms"?CUES_MS:CUES_EN;
+  duration=CUES.at(-1).end; sceneStarts=SCENES.map((_,i)=>CUES.find(x=>x.scene===i).start);
+  document.documentElement.lang=lang;
+  document.title=L.title+" "+L.em+" · "+L.course;
+  for(const [id,key] of Object.entries({titleStart:"title",titleEm:"em",course:"course",intro:"intro",artTitle:"artTitle",artDesc:"artDesc",artLungs:"lungs",artHeart:"heart",artBody:"body",artLow:"low",artHigh:"high",footerText:"footer",reference:"reference"}))$(id).textContent=L[key];
+  for(const id of ["next","chapters","player"])$(id).setAttribute("aria-label",L[id]);
+  $("repeat").title=language==="ms"?"Ulang babak":"Replay chapter";
+  $("repeat").setAttribute("aria-label",$("repeat").title);
+  $("next").textContent=L.next;
+  showLanguageSwitch("languageToggle",lang);
+  $("chapters").replaceChildren(...SCENES.map((x,i)=>{
+    const b=document.createElement("button");b.type="button";b.textContent=x.short;
+    b.setAttribute("aria-label",L.scene+" "+(i+1)+": "+x.title);b.onclick=()=>{jump(i);resumeAfterChapters=true;$("chapterDrawer").close();};return b;
+  }));
+  if(!started)$("caption").textContent=L.caption;
+  play.textContent=L.play;
+  scene=-1;cue=-1;
+}
+function setGateLanguage(lang){
+  chosen=lang; const c=LABELS[lang]; gate.lang=lang; $("gateLabel").textContent=lang==="ms"?"SPM BIOLOGI · JEJAK SATU DENYUT":"SPM BIOLOGY · ONE HEARTBEAT";
+  for(const k of ["gateTitle","gateDesc","withSound"])$(k).textContent=c[k];
+  $("withoutSound").textContent=c.without;
+  showLanguageSwitch("gateLanguage",lang);
+}
+function showLanguageSwitch(id,lang){
+  const b=$(id);
+  b.lang=lang;
+  b.textContent=lang==="en"?"Switch to Malay":"Tukar ke Bahasa Inggeris";
+}
+const otherLanguage=lang=>lang==="ms"?"en":"ms";
+function updateSoundLabel(){
+  const s=$("sound");s.setAttribute("aria-pressed",String(!track.muted));
+  const label=language==="ms"?(track.muted?"Hidupkan suara":"Senyapkan suara"):(track.muted?"Turn sound on":"Mute sound");
+  s.setAttribute("aria-label",label);s.title=label;
+}
+
+const POI_DATA={"cave":[349,126,349,77,"Vena kava","Vena cava","Membawa darah kurang oksigen dari badan ke atrium kanan.","Carries blood low in oxygen from the body to the right atrium.","back"],"ra":[385,191,377,190,"Atrium kanan","Right atrium","Ruang atas kanan menerima darah dari badan. Darah seterusnya melalui injap trikuspid.","This upper chamber receives blood from the body. Blood then flows through the tricuspid valve.","right"],"tri":[396,246,277,241,"Injap trikuspid","Tricuspid valve","Membuka laluan dari atrium kanan ke ventrikel kanan dan menghalang aliran balik.","Lets blood travel from the right atrium to the right ventricle and prevents backflow.","right"],"rv":[404,281,395,314,"Ventrikel kanan","Right ventricle","Mengepam darah kurang oksigen ke peparu melalui arteri pulmonari.","Pumps blood low in oxygen to the lungs through the pulmonary artery.","toLungs"],"pulmA":[379,106,301,205,"Arteri pulmonari","Pulmonary artery","Arteri ini membawa darah keluar dari jantung ke peparu, walaupun darah itu kurang oksigen.","This artery carries blood away from the heart to the lungs, even though the blood is low in oxygen.","toLungs"],"lungs":[174,233,163,240,"Peparu","Lungs","Di peparu, oksigen masuk ke dalam darah dan karbon dioksida keluar daripada darah.","In the lungs, oxygen enters the blood and carbon dioxide leaves it.","lungs"],"pvein":[585,155,380,86,"Vena pulmonari","Pulmonary veins","Membawa darah kaya oksigen dari peparu ke atrium kiri.","Carry oxygen-rich blood from the lungs to the left atrium.","fromLungs"],"la":[508,187,519,184,"Atrium kiri","Left atrium","Ruang atas kiri menerima darah kaya oksigen dari peparu.","This upper chamber receives oxygen-rich blood from the lungs.","left"],"bic":[495,246,614,219,"Injap bikuspid","Bicuspid valve","Membuka laluan dari atrium kiri ke ventrikel kiri dan menghalang aliran balik.","Lets blood travel from the left atrium to the left ventricle and prevents backflow.","left"],"lv":[501,279,510,309,"Ventrikel kiri","Left ventricle","Dinding ototnya lebih tebal kerana ia mengepam darah ke seluruh badan pada tekanan lebih tinggi.","Its muscle wall is thicker because it pumps blood around the body at higher pressure.","toBody"],"aorta":[528,88,524,101,"Aorta","Aorta","Arteri utama yang membawa darah kaya oksigen dari ventrikel kiri ke badan.","The main artery carrying oxygen-rich blood from the left ventricle to the body.","toBody"],"body":[746,264,753,248,"Tisu badan","Body tissues","Oksigen bergerak dari kapilari ke sel badan. Darah kembali ke jantung melalui vena.","Oxygen moves from capillaries to body cells. Blood returns to the heart through veins.","toBody"],"sa":[375,174,367,157,"Nodus SA","SA node","Perentak semula jadi jantung. Nodus SA memulakan impuls yang membuatkan atrium mengecut.","The heart’s natural pacemaker starts the signal that makes the atria contract.","sa"],"av":[446,229,515,207,"Nodus AV","AV node","Melambatkan impuls seketika supaya ventrikel sempat diisi dengan darah.","Briefly delays the signal to give the ventricles time to fill with blood.","av"],"his":[454,299,354,305,"Berkas His","Bundle of His","Menyalurkan impuls ke arah bahagian bawah jantung melalui cabang berkas.","Carries the electrical signal down towards the tip of the heart through its branches.","his"],"pur":[508,300,545,328,"Gentian Purkinje","Purkinje fibres","Menyebarkan impuls pada dinding ventrikel supaya ventrikel boleh mengecut dan mengepam.","Spread the signal through the ventricular walls so the ventricles contract and pump.","pur"],"sep":[451,286,657,250,"Septum","Septum","Dinding ini memisahkan bahagian kanan dan kiri jantung.","This wall separates the right and left sides of the heart.",null]};
+
+const poi=POI_DATA;
+// Positions are tied to distance along each drawn route, not to chapter numbers.
+const routeFocus={
+  back:[[0,"body"],[.19,"cave"],[.96,"ra"]],
+  right:[[0,"ra"],[.36,"tri"],[.69,"rv"]],
+  toLungs:[[0,"rv"],[.16,"pulmA"],[.945,"lungs"]],
+  lungs:[[0,"lungs"]],
+  fromLungs:[[0,"lungs"],[.17,"pvein"],[.90,"la"]],
+  left:[[0,"la"],[.39,"bic"],[.69,"lv"]],
+  toBody:[[0,"lv"],[.19,"aorta"],[.86,"body"]],
+  sa:[[0,"sa"]],av:[[0,"av"]],his:[[0,"his"]],pur:[[0,"pur"]]
+};
+let activeId=null,selectedPoint=null,pointWasPlaying=false,activeSpot=null;
+// A vessel name belongs to its drawn vessel, not to the approaching cell.
+const vesselPassages={back:["cave",.49,.83],toLungs:["pulmA",.30,.65],fromLungs:["pvein",.52,.87],toBody:["aorta",.35,.70]};
+const vesselWindows=new Map(Object.entries(vesselPassages).map(([route,[id,t0,t1]])=>{
+  const {e,len}=tracks.get(route),[x,y]=poi[id];
+  let center=0,best=Infinity;
+  for(let d=0;d<len;d+=2){
+    const p=e.getPointAtLength(d),offset=Math.hypot(p.x-x,p.y-y);
+    if(offset<best){center=d;best=offset;}
+  }
+  return [route,{id,t0,t1,start:Math.max(0,center-22),end:Math.min(len,center+22)}];
+}));
+function vesselDistance(f,len,v){
+  if(!v)return f*len;
+  if(f<v.t0)return v.start*f/v.t0;
+  if(f<=v.t1)return v.start+(v.end-v.start)*(f-v.t0)/(v.t1-v.t0);
+  return v.end+(len-v.end)*(f-v.t1)/(1-v.t1);
+}
+let inspectMode=false,inspectScene=-1,inspectLanguage="";
+const areaParts={
+  lungs:"M77 220L100 172 141 135 163 147 178 145 210 135 260 176 280 225 283 270 251 301 207 291 177 260 148 289 101 300 72 274Z",
+  body:"M625 189L679 129H819L869 186 870 271 822 301H680L626 269Z",
+  ra:"M347 167Q377 150 403 172Q435 192 427 219Q420 239 391 237Q357 231 347 207Z",
+  la:"M470 168Q510 149 537 163Q575 177 563 224Q551 239 519 238Q481 237 468 215Z",
+  rv:"M349 263Q368 266 389 270Q413 265 427 261L444 353Q404 345 381 321Q353 297 349 263Z",
+  lv:"M472 264Q495 267 519 267Q541 265 554 259Q552 299 524 324Q493 358 474 350L464 322Z"
+};
+const lineParts={cave:"M349 91L350 136",pulmA:"M379 106Q399 108 414 122",pvein:"M578 143L600 154 594 175",
+  aorta:"M506 92Q525 72 550 88",tri:"M366 241Q396 249 424 239",bic:"M470 240Q495 250 541 241",
+  sep:"M446 248Q445 267 452 286Q457 317 460 343",sa:"M370 170Q377 175 384 174",
+  av:"M441 218L448 231 453 240",his:"M452 268L454 319",pur:"M488 318Q516 298 525 276"};
+const isRunning=()=>silentFallback?silentPlaying:!track.paused&&!track.ended;
+let labelChapter=-1;
+const discovered=new Map(), labelLeaders=new Map();
+let labelFrame=0;
+function keepLabel(id){
+  if(!id)return;
+  const rail=$("chapterLabels"),name=poi[id][language==="ms"?4:5];
+  if(!discovered.has(id)){
+    const b=document.createElement("button");
+    b.type="button";b.dataset.label=id;
+    b.setAttribute("aria-controls","pointStory");
+    b.onclick=()=>{
+      if(b.classList.contains("off-frame")&&portrait.matches)cameraWide=true;
+      openPoint(id);
+    };
+    const line=document.createElement("span");
+    line.className="chapterLeader";line.setAttribute("aria-hidden","true");line.hidden=true;
+    discovered.set(id,b);labelLeaders.set(id,line);rail.append(line,b);
+    scheduleLabelLayout();
+  }
+  const b=discovered.get(id);
+  if(b.textContent!==name)b.textContent=name;
+  rail.hidden=false;
+  markLabels(id);
+}
+function markLabels(id){
+  for(const [known,b] of discovered){
+    b.classList.toggle("current",known===id);
+    b.setAttribute("aria-expanded",String(known===selectedPoint));
+    labelLeaders.get(known).classList.toggle("hot",known===(selectedPoint||id));
+  }
+  $("pointButtons").classList.toggle("collected",discovered.has(selectedPoint||id));
+}
+function scheduleLabelLayout(){
+  if(!labelFrame&&discovered.size)labelFrame=requestAnimationFrame(layoutChapterLabels);
+}
+function layoutChapterLabels(){
+  labelFrame=0;
+  const rail=$("chapterLabels"),ctm=art.getScreenCTM(),box=stage.getBoundingClientRect();
+  const w=stage.clientWidth,h=stage.clientHeight;
+  if(!ctm||!w||!h||!discovered.size||rail.hidden)return;
+  const innerX=box.left+stage.clientLeft,innerY=box.top+stage.clientTop;
+  const project=(x,y)=>{const p=new DOMPoint(x,y).matrixTransform(ctm);return [p.x-innerX,p.y-innerY]};
+  const [leftLimit]=project(29,0),[rightLimit]=project(870,0);
+  const minY=portrait.matches?8:(h<550?56:84),maxY=h-(portrait.matches?24:(h<550?92:158));
+  const gap=4,pad=7,fit=(v,l,r)=>Math.max(l,Math.min(v,r));
+  const cols=[[],[]];
+  for(const [id,btn] of discovered){
+    const [x,y]=project(...poi[id].slice(0,2));
+    const side=leftLabelIds.has(id)?0:1;
+    const item={x,y,id,btn,side};
+    btn.classList.toggle("off-frame",x<2||x>w-2||y<2||y>h-2);
+    cols[side].push(item);
+  }
+  rail.classList.remove("compact");
+  const needed=col=>col.reduce((sum,t)=>sum+t.btn.offsetHeight+gap,0)-gap;
+  if(cols.some(c=>needed(c)>maxY-minY))rail.classList.add("compact");
+  for(const col of cols){
+    col.sort((a,b)=>a.y-b.y||a.x-b.x);
+    let top=minY;
+    for(const it of col){
+      const bw=it.btn.offsetWidth,bh=it.btn.offsetHeight;
+      const edge=it.side===0?fit(leftLimit,pad,Math.max(pad,w*.19-bw)):fit(rightLimit-bw,Math.min(w-bw-pad,w*.81),w-bw-pad);
+      const outer=it.id==="lungs"||it.id==="body"||portrait.matches||w<800;
+      const x=outer?edge:it.side===0?fit(Math.min(it.x-56,w/2-65)-bw,pad,w/2-bw-14):fit(Math.max(it.x+56,w/2+65),w/2+14,w-bw-pad);
+      it.left=x;it.w=bw;it.h=bh;
+      // Offset labels vertically if their anchor would otherwise sit under the paper tag.
+      let wanted=it.y-bh/2;
+      if(it.x>x-10&&it.x<x+bw+10)wanted=it.y<=(minY+maxY)/2?it.y+17:it.y-bh-17;
+      it.top=Math.max(top,wanted);
+      top=it.top+bh+gap;
+    }
+    let bottom=maxY;
+    for(let i=col.length-1;i>=0;i--){
+      const it=col[i];it.top=Math.min(it.top,bottom-it.h);bottom=it.top-gap;
+    }
+    top=minY;
+    for(const it of col){
+      const {btn,left,w:bw,h:bh,x,y,id}=it;
+      it.top=Math.max(top,it.top);top=it.top+bh+gap;
+      btn.style.left=left+"px";btn.style.top=it.top+"px";
+      const line=labelLeaders.get(id);
+      const sx=fit(x,left,left+bw),sy=fit(y,it.top,it.top+bh);
+      const dx=x-sx,dy=y-sy,len=Math.hypot(dx,dy);
+      line.hidden=btn.classList.contains("off-frame")||len<7;
+      line.style.left=sx+"px";line.style.top=sy+"px";
+      line.style.width=Math.max(0,len-4)+"px";line.style.transform="rotate("+Math.atan2(dy,dx)+"rad)";
+    }
+  }
+}
+const leftLabelIds=new Set(["lungs","cave","ra","tri","rv","pulmA","sa","his","sep"]);
+function resetChapterLabels(id){
+  const rail=$("chapterLabels");
+  rail.setAttribute("aria-label",language==="ms"?"Bahagian dalam babak ini":"Parts shown in this chapter");
+  if(labelChapter!==id){labelChapter=id;discovered.clear();labelLeaders.clear();rail.replaceChildren();rail.hidden=true;$("pointButtons").classList.remove("collected");}
+  for(const [known,b] of discovered)b.textContent=poi[known][language==="ms"?4:5];
+  scheduleLabelLayout();
+}
+function rebuildInspect(){
+  const ns="http://www.w3.org/2000/svg",layer=$("inspectLayer");
+  layer.setAttribute("aria-label",language==="ms"?"Terokai bahagian anatomi":"Explore the anatomy");
+  const parts=scene===3?["sa","av","his","pur"]:[...Object.keys(areaParts),"cave","pulmA","pvein","aorta","tri","bic","sep"];
+  layer.replaceChildren(...parts.map(id=>{
+    const g=document.createElementNS(ns,"g"),shape=document.createElementNS(ns,"path");
+    g.dataset.part=id;g.setAttribute("role","button");g.setAttribute("tabindex","0");
+    g.setAttribute("aria-label",poi[id][language==="ms"?4:5]);g.setAttribute("aria-controls","pointStory");
+    shape.setAttribute("d",areaParts[id]||lineParts[id]);shape.setAttribute("class",areaParts[id]?"part":"part line");
+    g.append(shape);
+    g.addEventListener("click",()=>{if(inspectMode)openPoint(id);});
+    g.addEventListener("keydown",e=>{if(inspectMode&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openPoint(id);}});
+    return g;
+  }));
+}
+function updateInspect(){
+  const enabled=started&&!isRunning()&&scene>=0,changed=enabled!==inspectMode;
+  inspectMode=enabled;
+  $("theatre").classList.toggle("inspecting",enabled);
+  art.setAttribute("role",enabled?"group":"img");
+  if(enabled&&(inspectScene!==scene||inspectLanguage!==language)){
+    inspectScene=scene;inspectLanguage=language;rebuildInspect();
+  }
+  if(enabled){
+    $("inspectHint").textContent=language==="ms"?"Sentuh bahagian untuk tahu fungsinya":"Tap a part to see what it does";
+    const chosen=selectedPoint?poi[selectedPoint]:null,opener=$("focusOpen");
+    opener.hidden=!chosen;
+    if(chosen){
+      const name=chosen[language==="ms"?4:5];
+      $("focusName").textContent=name;opener.setAttribute("aria-label",name);
+    }
+    for(const b of $("inspectLayer").children)b.setAttribute("aria-pressed",String(b.dataset.part===selectedPoint));
+  }
+  if(changed||enabled)updateCamera();
+}
+const portrait=matchMedia("(max-width:620px) and (orientation:portrait)");
+const fullBox="0 0 900 440";
+const closeBoxes=[
+  "238 16 416 396", // Heart: just the chambers, with the incoming route visible at the edge.
+  "41 8 570 412",  // Heart and lungs.
+  "290 8 586 414", // Heart and body tissues.
+  "287 18 352 390",// Electrical conduction.
+  "275 16 423 396" // Optional heart detail from the circulation overview.
+];
+let cameraWide=null;
+function updateCamera(){
+  const mobile=portrait.matches&&started&&scene>=0;
+  const wide=cameraWide??(inspectMode?(selectedPoint==="lungs"||selectedPoint==="body"):(scene===4 || (scene===0&&activeId==="body")));
+  $("cameraView").textContent=wide
+    ?(language==="ms"?"Dekatkan":"Zoom in")
+    :(language==="ms"?"Lihat rajah penuh":"Full diagram");
+
+  stage.dataset.camera=mobile&&!wide?"detail":"wide";
+  const box=mobile&&!wide?(inspectMode?"288 10 333 406":closeBoxes[scene]):fullBox;
+  if(art.getAttribute("viewBox")!==box)art.setAttribute("viewBox",box);
+  if(inspectMode){
+    const [x,y,w,h]=box.split(" ").map(Number);
+    for(const b of $("inspectLayer").children){
+      const [bx,by]=poi[b.dataset.part];
+      b.classList.toggle("offstage",bx<x+5||bx>x+w-5||by<y+5||by>y+h-5);
+    }
+  }
+  syncPoints();scheduleLabelLayout();
+}
+$("cameraView").onclick=()=>{cameraWide=stage.dataset.camera!=="wide";updateCamera();};
+portrait.addEventListener("change",updateCamera);
+function syncPoints(){
+  const b=$("activePoint"), label=$("focusOpen"), leader=$("focusLeader"), matrix=art.getScreenCTM();
+  const spot=inspectMode?(selectedPoint?poi[selectedPoint].slice(0,2):null):activeSpot;
+  if(!matrix||!spot||!started||label.hidden){b.hidden=leader.hidden=true;return;}
+  const r=stage.getBoundingClientRect();
+  const q=new DOMPoint(...spot).matrixTransform(matrix);
+  const sw=stage.clientWidth,sh=stage.clientHeight;
+  const x=q.x-r.left-stage.clientLeft,y=q.y-r.top-stage.clientTop;
+  b.hidden=x<12||x>sw-12||y<12||y>sh-12;
+  b.style.left=x+"px";b.style.top=y+"px";
+  if(label.hidden||!sw||!sh)return;
+  const w=label.offsetWidth,h=label.offsetHeight,pad=8,gap=28;
+  const clamp=(n,min,max)=>Math.max(min,Math.min(n,max));
+  const tx=clamp(x,3,sw-3),ty=clamp(y,3,sh-3);
+  const side=tx<sw/2?-1:1,vertical=ty<sh/2?-1:1;
+  const at=(axis,dir)=>{
+    if(axis==="x"){
+      const left=dir<0?tx-gap-w:tx+gap;
+      return left>=pad&&left+w<=sw-pad?[left,clamp(ty-h/2,pad,sh-pad-h)]:null;
+    }
+    const top=dir<0?ty-gap-h:ty+gap;
+    return top>=pad&&top+h<=sh-pad?[clamp(tx-w/2,pad,sw-pad-w),top]:null;
+  };
+  const [left,top]=at("x",side)??at("y",vertical)??at("x",-side)??at("y",-vertical)??[pad,pad];
+  label.style.left=left+"px";label.style.top=top+"px";
+  // Draw the leader from the label edge to the selected anatomy, never across the name.
+  const sx=clamp(tx,left,left+w),sy=clamp(ty,top,top+h),dx=tx-sx,dy=ty-sy,len=Math.hypot(dx,dy);
+  leader.hidden=len<=9;
+  leader.style.left=sx+"px";leader.style.top=sy+"px";leader.style.width=Math.max(0,len-7)+"px";
+  leader.style.transform="rotate("+Math.atan2(dy,dx)+"rad)";
+}
+function setFocus(id,spot,path,d){
+  const isNew=activeId!==id;
+  activeId=id;
+  const p=id?poi[id]:null,name=p?p[language==="ms"?4:5]:"";
+  const b=$("activePoint"), opener=$("focusOpen");
+  if(isNew||$("focusName").textContent!==name||opener.hidden){
+    $("focusName").textContent=name;
+    const action=(language==="ms"?"Terokai ":"Explore ")+name;
+    b.setAttribute("aria-label",action);opener.setAttribute("aria-label",action);
+    opener.hidden=!id;
+    if(isNew&&cameraWide===null)updateCamera();
+  }
+  const halo=$("focusHalo"),trail=$("flowTrail");
+  const vessel=["cave","pulmA","pvein","aorta"].includes(id),electric=path.classList.contains("trace");
+  const c=p?(electric?[spot.x,spot.y]:p.slice(0,2)):null;
+  activeSpot=c;
+  if(c){
+    halo.setAttribute("cx",c[0]);halo.setAttribute("cy",c[1]);
+    halo.setAttribute("rx",vessel||electric?15:(id==="tri"||id==="bic"?21:28));
+    halo.setAttribute("ry",vessel||electric?12:(id==="tri"||id==="bic"?11:21));
+  }
+  halo.style.visibility=c?"visible":"hidden";
+  const start=Math.max(0,d-24),mid=path.getPointAtLength((start+d)/2),a=path.getPointAtLength(start);
+  trail.setAttribute("d","M"+a.x+" "+a.y+" L"+mid.x+" "+mid.y+" "+spot.x+" "+spot.y);
+  trail.setAttribute("stroke",electric?"#ffdd89":path.classList.contains("low")?"#a4c9f9":"#ffa2a9");
+  trail.style.visibility="visible";
+  syncPoints();
+}
+function showPoint(id){
+  const p=poi[id];if(!p)return;
+  $("pointName").textContent=p[language==="ms"?4:5];
+  $("pointFact").textContent=p[language==="ms"?6:7];
+  $("pointStory").hidden=false;
+  $("activePoint").setAttribute("aria-pressed","true");
+  $("focusOpen").setAttribute("aria-expanded","true");
+}
+function openPoint(id){
+  if(selectedPoint===id){closePoint(true,true);return;}
+  if(!selectedPoint)pointWasPlaying=isRunning();
+  selectedPoint=id;
+  $("theatre").classList.add("exploring");
+  $("theatre").classList.toggle("detail-from-playback",pointWasPlaying);
+  if(silentFallback&&silentPlaying){silentTime=position();silentPlaying=false;cancelAnimationFrame(tick);}
+  if(!silentFallback&&!track.paused)track.pause();
+  showPoint(id);updateInspect();markLabels(id);
+  $("returnStory").focus({preventScroll:true});
+}
+function closePoint(resume=false,focus=false){
+  if(!selectedPoint)return;
+  const previous=selectedPoint,start=pointWasPlaying&&resume;
+  selectedPoint=null;pointWasPlaying=false;
+  $("theatre").classList.remove("exploring","detail-from-playback");$("pointStory").hidden=true;
+  $("activePoint").setAttribute("aria-pressed","false");
+  $("focusOpen").setAttribute("aria-expanded","false");
+  cue=-1;render(position());markLabels(inspectMode?null:activeId);
+  if(focus&&!start)([...$("inspectLayer").children].find(el=>el.dataset.part===previous&&!el.classList.contains("offstage"))||discovered.get(previous)||play).focus({preventScroll:true});
+  if(start&&!chapterDone&&!end)play.click();
+}
+$("returnStory").onclick=()=>closePoint(true,true);
+$("focusOpen").onclick=$("activePoint").onclick=()=>{const id=inspectMode?selectedPoint:activeId;if(id)openPoint(id);};
+document.addEventListener("keydown",ev=>{if(ev.key==="Escape"&&selectedPoint){ev.preventDefault();closePoint(true,true);}});
+const pointResize=new ResizeObserver(()=>{syncPoints();scheduleLabelLayout();});
+pointResize.observe(stage);pointResize.observe(art);
+art.addEventListener("transitionend",()=>{syncPoints();scheduleLabelLayout();});
+function render(t){
+
+  t=Math.max(sceneStarts[chapterLock]??0,Math.min(t,limit()));
+  const nextCue=Math.max(0,CUES.findLastIndex(x=>x.start<=t+0.001));
+  const line=CUES[nextCue];
+  if(scene!==line.scene){
+    scene=line.scene;cameraWide=null;resetChapterLabels(scene);
+    $("sceneCount").textContent=L.scene+" "+String(scene+1).padStart(2,"0")+" / 05";
+    $("sceneName").textContent=SCENES[scene].title;
+    $("next").disabled=scene===SCENES.length-1;
+    stage.classList.toggle("zoom",scene===3);
+    $("chapterWord").textContent=L.scene;$("chapterTotal").textContent=(scene+1)+" / "+SCENES.length;
+    $("chaptersTitle").textContent=L.chapters;
+    $("closeChapters").textContent=language==="ms"?"Tutup":"Close";
+    art.classList.toggle("conduct",scene===3); $("key").hidden=scene===3;
+    $("plate").textContent=scene===3?L.electric:L.paper;
+    activeId=null;activeSpot=null;updateCamera();
+    for(const id of ["heart","lung","bodyArt"])$(id).classList.toggle("dim",!organGroups[scene].includes(id));
+    [...$("chapters").children].forEach((b,i)=>{if(i===scene)b.setAttribute("aria-current","step");else b.removeAttribute("aria-current");});
+  }
+  if(cue!==nextCue){
+    cue=nextCue;
+    if(started)$("caption").textContent=line.text;
+    const hot=line.rails;
+    $("saMark").setAttribute("opacity",hot.includes("sa")?"1":"0");
+    $("avMark").setAttribute("opacity",hot.includes("av")?"1":"0");
+    $("gas").setAttribute("opacity",hot.includes("lungs")?"1":"0");
+  }
+  [...$("chapters").children].forEach((b,i)=>{
+    const start=sceneStarts[i],last=sceneStarts[i+1]??duration;
+    b.style.setProperty("--played",Math.min(100,Math.max(0,(t-start)/(last-start)*100))+"%");
+  });
+  $("clock").textContent=timefmt(end?Math.round(duration):t)+" / "+timefmt(Math.round(duration));
+  $("returnStory").textContent=pointWasPlaying?(language==="ms"?"Sambung cerita":"Resume story"):(language==="ms"?"Tutup maklumat":"Close details");
+  if(!started){
+    cell.setAttribute("opacity","0");$("focusOpen").hidden=true;$("activePoint").hidden=true;$("focusLeader").hidden=true;
+    $("focusHalo").style.visibility=$("flowTrail").style.visibility="hidden";return;
+  }
+  updateInspect();
+  if(selectedPoint||inspectMode)return;
+  const pct=Math.min(1,Math.max(0,(t-line.start)/Math.max(.1,line.end-line.start-.12)));
+  const rails=line.rails.map(id=>tracks.get(id));
+  const lengths=rails.map(({len})=>len);
+  let d=pct*lengths.reduce((s,v)=>s+v,0),j=0;
+  while(j<rails.length-1&&d>lengths[j])d-=lengths[j++];
+  const current=rails[j], path=current.e;
+  const fraction=Math.min(1,d/current.len),v=vesselWindows.get(path.id);
+  const distance=vesselDistance(fraction,current.len,v);
+  let focus=routeFocus[path.id].findLast(([p])=>p<=distance/current.len)[1];
+  const isAtVessel=v&&fraction>=v.t0&&fraction<=v.t1;
+  if(isAtVessel)focus=v.id;
+  else if(v&&focus===v.id)focus=null; // This is transit, not a labelled structure.
+  const at=reduced.matches&&!isAtVessel?Math.floor(distance/32)*32:distance;
+  const spot=path.getPointAtLength(at);
+  setFocus(focus,spot,path,at);
+  const electrical=path.classList.contains("trace");
+  const phase=Math.sin(Math.PI*pct);
+  stage.classList.toggle("atrial",!reduced.matches&&scene===3&&line.rails[0]==="sa"&&pct>.53);
+  stage.classList.toggle("ventricular",!reduced.matches&&scene===3&&line.rails.includes("pur")&&pct>.65);
+  const pigment=electrical?"#ffcc69":"#b32f50";
+  $("cell").setAttribute("fill",pigment);
+  cell.setAttribute("opacity",String(.83+phase*.17));
+  cell.setAttribute("transform","translate("+spot.x+" "+spot.y+")"+(electrical?" scale(.76)":""));
+  if(focus)keepLabel(focus);else markLabels(null);
+}
+function protectBoundary(){
+  if(chapterDone||chapterLock>=SCENES.length-1||pending!==null)return chapterDone;
+  const running=silentFallback?silentPlaying:(!track.paused&&!track.ended);
+  if(!running||position()<limit())return false;
+  chapterDone=true;$("theatre").classList.add("chapter-hold");const stopAt=limit();
+  cancelAnimationFrame(tick);
+  if(silentFallback){silentTime=stopAt;silentPlaying=false;}
+  else{track.pause();track.currentTime=stopAt;}
+  play.disabled=true;play.textContent=language==="ms"?"Babak selesai":"Chapter complete";
+  $("next").classList.add("primary");
+  $("advanceHint").textContent=language==="ms"?"Tekan Babak seterusnya untuk sambung.":"Press Next chapter to continue.";
+  $("advanceHint").hidden=false;render(stopAt);
+  return true;
+}
+function loop(){
+  cancelAnimationFrame(tick);
+  if(protectBoundary())return;
+  render(position());
+  if(silentFallback){
+    if(silentPlaying&&position()>=duration){silentPlaying=false;silentTime=duration;completed();}
+    else if(silentPlaying)tick=requestAnimationFrame(loop);
+  }else if(!track.paused&&!track.ended)tick=requestAnimationFrame(loop);
+}
+function completed(){end=true;play.textContent=L.replay;render(duration);}
+function seek(t,i=chapterLock){
+  chapterLock=i;resetHold();end=false;
+  if(silentFallback){silentTime=t;silentAnchor=performance.now();}
+  else if(track.readyState===0){pending=t;try{track.currentTime=t;}catch{}}
+  else{pending=null;track.currentTime=t;}
+  cue=-1;render(t);
+}
+function jump(i){
+  closePoint();
+  if(i<0||i>=SCENES.length)return;
+  started=true;seek(sceneStarts[i],i);
+  if(track.paused&&!silentPlaying)play.textContent=L.play;
+}
+function failAudio(){
+  if(silentFallback)return;
+  silentTime=position();silentFallback=true;silentPlaying=false;track.pause();
+  $("notice").hidden=false;
+  $("notice").textContent=L.audioError;
+  $("sound").disabled=true;
+  play.textContent=L.play;
+}
+play.onclick=()=>{
+  if(selectedPoint)closePoint();
+  if(silentFallback){
+    if(silentPlaying){silentTime=position();silentPlaying=false;play.textContent=L.resume;render(silentTime);return;}
+    if(end)seek(0,0);
+    started=true;cue=-1;silentAnchor=performance.now();silentPlaying=true;play.textContent=L.pause;loop();
+    return;
+  }
+  if(!track.paused&&!track.ended){track.pause();return;}
+  if(end||track.ended)seek(0,0);
+  started=true;cue=-1;render(position());
+  track.play().catch(e=>{if(e.name!=="AbortError"){if(track.error||e.name==="NotSupportedError")failAudio();else play.textContent=L.play;}});
+};
+$("repeat").onclick=()=>{
+  jump(scene);
+  if(!isRunning())play.click();
+};
+$("next").onclick=()=>{
+  if(scene>=SCENES.length-1)return;
+  jump(scene+1);
+  if(!isRunning())play.click();
+};
+$("sound").onclick=()=>{track.muted=!track.muted;updateSoundLabel();};
+track.addEventListener("playing",()=>{if(!silentFallback){play.textContent=L.pause;loop();}});
+track.addEventListener("pause",()=>{if(!silentFallback){cancelAnimationFrame(tick);if(!chapterDone&&!end&&!track.ended)play.textContent=started?L.resume:L.play;render(position());}});
+track.addEventListener("loadedmetadata",()=>{
+  if(pending!==null){const at=pending;pending=null;track.currentTime=Math.min(at,Math.max(0,track.duration-.05));render(at);}
+});
+track.addEventListener("seeked",()=>{if(!silentFallback)render(position());});
+track.addEventListener("timeupdate",protectBoundary);
+track.addEventListener("ended",completed);
+document.addEventListener("visibilitychange",()=>{
+  if(document.hidden&&isRunning())play.click();
+});
+track.addEventListener("error",failAudio);
+function openGate(){
+  closePoint();
+  gateTime=position();chapterGateDone=chapterDone;
+  if(silentPlaying){silentTime=gateTime;silentPlaying=false;cancelAnimationFrame(tick);}
+  track.pause();
+  setGateLanguage(language);gate.showModal();
+}
+function begin(withSound){
+  const from=language, to=chosen, former=scene<0?0:scene, wasEnded=end;
+  const start=wasEnded?0:chapterGateDone?sceneStarts[former]:gateTime;
+  const span=(sceneStarts[former+1]??duration)-sceneStarts[former];
+  const progress=Math.min(.985,Math.max(0,(start-sceneStarts[former])/Math.max(.1,span)));
+  setPlayerLanguage(to);
+  const chosenTime=wasEnded?0:from===to?start:sceneStarts[former]+progress*((sceneStarts[former+1]??duration)-sceneStarts[former]);
+  if(track.dataset.lang!==to||silentFallback){
+    silentFallback=false;silentPlaying=false;silentTime=0;
+    $("notice").hidden=true;$("sound").disabled=false;
+    track.dataset.lang=to;track.src=sources[to];track.load();
+  }
+  track.muted=!withSound;updateSoundLabel();started=true;seek(chosenTime,wasEnded?0:former);
+  $("theatre").classList.add("is-playing");gate.close();play.focus({preventScroll:true});play.click();
+}
+$("gateLanguage").onclick=()=>setGateLanguage(otherLanguage(chosen));
+function switchStoryLanguage(){
+  const to=otherLanguage(language),index=chapterLock;
+  const playing=isRunning(),wasDone=chapterDone,wasEnd=end,detail=selectedPoint,wasPointPlaying=pointWasPlaying,zoom=cameraWide;
+  const wasAt=position(),oldCue=CUES.findLast(c=>c.scene===index&&c.start<=wasAt)??CUES.find(c=>c.scene===index);
+  const fraction=Math.max(0,Math.min(.995,(wasAt-oldCue.start)/(oldCue.end-oldCue.start)));
+  closePoint();cancelAnimationFrame(tick);track.pause();
+  silentFallback=false;silentPlaying=false;silentTime=0;
+  setPlayerLanguage(to);setGateLanguage(to);
+  $("notice").hidden=true;$("sound").disabled=false;
+  track.dataset.lang=to;track.src=sources[to];track.load();
+  const sameCue=CUES.find(c=>c.id===oldCue.id);
+  const t=wasEnd?duration-.001:wasDone?sceneStarts[index+1]-.15:sameCue.start+fraction*(sameCue.end-sameCue.start);
+  seek(t,index);cameraWide=zoom;updateCamera();updateSoundLabel();
+  if(wasDone){
+    chapterDone=true;$("theatre").classList.add("chapter-hold");play.disabled=true;
+    play.textContent=language==="ms"?"Babak selesai":"Chapter complete";
+    $("next").classList.add("primary");$("advanceHint").hidden=false;
+    $("advanceHint").textContent=language==="ms"?"Tekan Babak seterusnya untuk sambung.":"Press Next chapter to continue.";
+  }else if(wasEnd){end=true;play.textContent=L.replay;}
+  else if(playing)play.click();
+  else play.textContent=L.resume;
+  if(detail){
+    openPoint(detail);pointWasPlaying=wasPointPlaying;render(t);
+    $("languageToggle").focus({preventScroll:true});
+  }
+}
+$("languageToggle").onclick=switchStoryLanguage;
+$("withSound").onclick=()=>begin(true);
+$("withoutSound").onclick=()=>begin(false);
+const chapterDrawer=$("chapterDrawer");
+let resumeAfterChapters=false;
+$("chapterMenu").onclick=()=>{
+  closePoint();
+  resumeAfterChapters=isRunning();
+  if(resumeAfterChapters)play.click();
+  chapterDrawer.showModal();
+};
+$("closeChapters").onclick=()=>chapterDrawer.close();
+chapterDrawer.addEventListener("close",()=>{
+  if(gate.open)return;
+  $("chapterMenu").focus({preventScroll:true});
+  if(resumeAfterChapters){resumeAfterChapters=false;play.click();}
+});
+gate.addEventListener("cancel",e=>{e.preventDefault();if(!started)begin(false);else{gate.close();$("chapterMenu").focus();}});
+setPlayerLanguage("ms");updateSoundLabel();render(0);openGate();
+
+</script></body></html>
