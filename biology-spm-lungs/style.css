@@ -12,4 +12,5 @@ dialog{background:#29423d;border:1px solid #bed9bf77;border-radius:9px 21px 7px 
 @media(max-height:535px) and (min-width:620px){#app{min-height:385px;grid-template-rows:auto minmax(155px,1fr) auto auto;gap:6px}header{padding:5px 0}.brand h1{font-size:20px}.mast{padding:9px 16px 18px}.mast h2{font-size:27px}.story{min-height:0;padding:2px 0;grid-template-columns:1fr auto;text-align:left}.story #caption{min-height:0;font-size:17px}.slip,.legend{bottom:8px}footer{padding:5px 0}}
 @media(prefers-reduced-motion:reduce){*,*::after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
 .lang{width:auto;padding-inline:8px;max-width:143px;white-space:normal}
-@media(max-width:480px){.toolbar .lang{width:auto;max-width:103px;text-wrap:balance}.toolbar .lang:focus-visible{outline-offset:2px}}
+@media(max-width:480px){.toolbar .lang{width:auto;max-width:103px;text-wrap:balance}.toolbar .lang:focus-visible{outline-offset:2px}.toolbar .icon:not(.lang){width:34px}.brand h1{font-size:19px;white-space:nowrap}}
+@media(max-width:365px){header{display:grid;gap:7px}.brand p{max-width:none}.toolbar{justify-content:flex-start}.toolbar .lang{max-width:none;white-space:nowrap}.toolbar #chapters{margin-left:auto}}
