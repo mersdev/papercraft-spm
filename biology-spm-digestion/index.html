@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="ms"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#172c28"><meta name="description" content="Follow a bite through the human digestive system. Interactive bilingual papercraft for KSSM Form 4 Biology."><title>Jejak Satu Suapan | Biologi SPM</title>
+<style>
+:root{color-scheme:dark;--ink:#eaf3dd;--muted:#b9c7aa;--gold:#ffda8b;--line:#8da17d;--forest:#172c28;--card:#263d34;--paper:#efca8b}
+*{box-sizing:border-box}body{margin:0;background:#111f1d;color:var(--ink);font:15px/1.45 system-ui,sans-serif}button,a{font:inherit}button{cursor:pointer;color:var(--ink);background:#243b33;border:1px solid #819877;border-radius:5px 12px 5px 12px;min-height:44px;padding:7px 13px;font-weight:730;touch-action:manipulation}button:hover{border-color:var(--gold)}button:focus-visible,a:focus-visible{outline:3px solid #fff0ad;outline-offset:2px}button:disabled{opacity:.45;cursor:default}[hidden]{display:none!important}a{color:inherit}p{margin:0}#story{min-height:100svh;display:flex;flex-direction:column;align-items:center;background:radial-gradient(ellipse at 50% 37%,#405746,#203d33 52%,#152b27 78%,#141f1c);padding:0 0 env(safe-area-inset-bottom)}
+header{width:min(1180px,100%);display:flex;justify-content:space-between;gap:10px;align-items:center;padding:calc(15px + env(safe-area-inset-top)) 17px 9px}
+.kicker{color:var(--gold);font:800 .68rem/1.3 system-ui;letter-spacing:.13em;text-transform:uppercase}#sceneTitle{margin:4px 0 0;font:500 clamp(1.35rem,4vw,2.75rem)/1.04 Georgia,serif}#tools{display:flex;align-items:center;gap:6px;flex-shrink:0}#sound{width:45px;padding:0;font-size:1.12rem}#sound svg,#replay svg{display:block;margin:auto;width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}#replay{min-width:44px}#sound[aria-pressed=true]{color:var(--gold)}#chapterBtn{color:var(--gold)}
+#stage{position:relative;isolation:isolate;width:clamp(360px,calc(134.7svh - 315px),1000px);max-width:100%;min-width:0;margin:4px auto 0;border:1px solid #a5bb8370;border-radius:8px 22px 8px 22px;overflow:hidden;background:radial-gradient(ellipse at 50% 33%,#567354,#2b4438 66%,#203c34);box-shadow:0 14px 32px #101e1a99}
+#art{display:block;width:100%;height:auto;aspect-ratio:640 / 475}.scene{display:none}.scene.on{display:inline}.grain{mix-blend-mode:screen;opacity:.23;pointer-events:none}.paper{filter:url(#paperShadow)}.crease{fill:none;stroke:#f8dcc3;stroke-opacity:.48;stroke-width:2;stroke-dasharray:4 5}.rim{stroke:#f7d6ad;stroke-width:2.2;stroke-linejoin:round}.stage-note{font:700 12px system-ui;fill:#ffdfa3;letter-spacing:.2em}
+#marks{position:absolute;inset:0;pointer-events:none}.mark{position:absolute;transform:translate(-50%,-50%);z-index:3;pointer-events:auto;min-height:44px;width:max-content;max-width:29%;padding:5px 7px;text-wrap:balance;line-height:1.15;font-size:clamp(.68rem,2.4vw,.95rem);background:#22372fee;border-color:#d8c398;color:#fff1c7;box-shadow:0 3px 0 #162820}.mark.active,.mark[aria-expanded=true]{background:var(--gold);color:#293226;border-color:#ffdf9d}.mark.preview:not(.active){border-style:dashed;opacity:.87}.leader{stroke:#ebd697;stroke-width:1.5;stroke-linecap:round;opacity:.6;pointer-events:none}.leader.active{stroke-width:2.5;opacity:1}
+#motion{filter:url(#paperShadow)}#routeDisplay{fill:none;stroke:#ffd987;stroke-width:5;stroke-linecap:round;opacity:.60}.chunk{fill:#facf79;stroke:#674633;stroke-width:2}.chunk-detail{fill:#c17d50}.scatter{fill:#ffefb4}
+#falseScene{font-size:.8rem;color:var(--muted);text-align:center;margin:9px 15px 2px}#caption,#fact{width:min(660px,100%);padding:10px 17px 0;text-align:center;color:#fff5df;font:500 clamp(.98rem,2.4vw,1.27rem)/1.37 Georgia,serif;min-height:4em}#fact h2{color:var(--gold);margin:0 0 3px;font:630 1.25rem Georgia,serif}#fact p{font:500 1.02rem/1.37 system-ui}
+#controls{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;padding:8px 9px 6px}#notice{margin:2px 12px;text-align:center;color:var(--gold);font-size:.77rem}.primary{background:var(--gold);color:#283326;border-color:#ffebba;box-shadow:0 3px 0 #a87942}footer{margin:4px 10px 8px;text-align:center;font-size:.73rem;color:var(--muted)}
+dialog{width:min(93vw,440px);max-height:85svh;overflow:auto;border:1px solid #c7ab7b;border-radius:8px 23px 8px 23px;background:#253a30;color:#fff1d1;padding:20px;box-shadow:0 5px 0 #705a3b,0 25px 78px #0a1713c9}
+dialog::backdrop{background:#10241dd3;backdrop-filter:blur(9px)}dialog h1{font:500 clamp(1.95rem,6vw,3rem)/1.08 Georgia,serif;margin:7px 0 10px}dialog p{margin-bottom:10px}#gateLang{display:block;width:100%;color:var(--gold);margin:10px 0}#choice{display:flex;gap:7px;flex-wrap:wrap}#choice button{flex:1;min-width:120px}#chapterOptions{display:grid;gap:6px;margin:12px 0}#chapterOptions button{text-align:left}.current{color:var(--gold)}
+@media(max-width:620px){header{display:grid;gap:7px;padding:calc(9px + env(safe-area-inset-top)) 12px 5px}#tools{justify-content:flex-end}#tools button{padding-inline:8px;font-size:.73rem}#sound{padding:0;font-size:1.05rem}#stage{width:calc(100% - 12px);margin-top:3px}#caption,#fact{padding-top:9px}#controls button{font-size:.79rem;padding-inline:9px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important}}
+</style></head><body>
+<main id="story">
+<header><div><p class="kicker" id="chapterMeta">BIOLOGI SPM · BAB 9</p><h2 id="sceneTitle">Jejak Satu Suapan</h2></div><div id="tools" hidden><button id="lang" type="button" lang="ms">Tukar ke Bahasa Inggeris</button><button id="chapterBtn" type="button" aria-haspopup="dialog">Babak 1 / 5</button><button id="sound" type="button" aria-label="Hidupkan suara">♪</button></div></header>
+<div id="stage">
+<svg id="art" viewBox="0 0 640 475" role="img" aria-label="Keratan rentas papercraft sistem pencernaan">
+<defs>
+ <filter id="paperShadow" x="-.18" y="-.18" width="1.36" height="1.42"><feDropShadow dx="1" dy="6" stdDeviation="3.8" flood-color="#122721" flood-opacity=".69"/></filter>
+ <pattern id="fibres" width="13" height="11" patternUnits="userSpaceOnUse"><path d="m2 3 2 1m5 2 2-1m-7 4 3-1" stroke="#e4e6b9" stroke-width=".4" fill="none"/></pattern>
+ <linearGradient id="paper" x2="0" y2="1"><stop stop-color="#f0d59b"/><stop offset="1" stop-color="#bc835e"/></linearGradient>
+ <linearGradient id="flesh" x2=".8" y2="1"><stop stop-color="#d99e7c"/><stop offset="1" stop-color="#a85956"/></linearGradient>
+ <linearGradient id="red" x2="1" y2="1"><stop stop-color="#bd715f"/><stop offset="1" stop-color="#7f424b"/></linearGradient>
+ <linearGradient id="olive" x2="1" y2="1"><stop stop-color="#b7bc74"/><stop offset="1" stop-color="#5b7751"/></linearGradient>
+</defs>
+<rect x="13" y="14" width="614" height="432" rx="58" fill="#c0c789" opacity=".09"/>
+<rect class="grain" width="640" height="475" fill="url(#fibres)"/>
+<path d="M0 420Q161 386 319 409Q494 392 640 421L640 475H0Z" fill="#4e6147"/>
+<path d="M15 427 158 411 301 432 464 412 623 428 611 446 464 457 297 453 153 458 28 448Z" fill="#465441" stroke="#8e9b6d" stroke-width="2"/>
+<path d="m28 448 125 10 144-5 167 4 147-11M158 411l-5 47m148-26 -4 21m167-41 0 45" class="crease"/>
+<!-- 01 Mouth and oesophagus: profile cutaway, food travels posteriorly. -->
+<g class="scene on" id="s0">
+<path class="paper rim" fill="url(#paper)" d="M265 54Q342 24 407 74Q448 114 437 198Q424 231 449 259L473 377 455 404 346 405 343 260Q335 213 300 204L271 200Q252 196 262 174L252 160 265 145 251 135 272 122Z"/>
+<path class="paper" d="M286 110Q318 75 366 77L405 104 404 180Q394 207 371 198L346 180 303 185 275 167 282 149Z" fill="#b87663"/>
+<path d="M271 148Q313 133 351 143L382 160Q394 167 389 184L366 183 348 171Q308 183 276 165Z" fill="#683e42" stroke="#f5bf8f" stroke-width="3"/>
+<path class="rim" d="m282 150 16-4 8 16-16 1Zm16-4 13-2 8 14-13 4Zm13-2 14 0 7 12-13 2Z" fill="#fff0c9"/>
+<path d="M273 172Q316 151 349 159Q373 166 383 178Q365 190 342 178Q296 190 273 172Z" class="paper rim" fill="#d98e77"/>
+<path d="M343 132Q360 109 385 123L399 141 382 151 357 149Z" class="paper rim" fill="#b39760"/>
+<path d="M366 137l-19 15" stroke="#edc68c" stroke-width="3" stroke-dasharray="3 3"/>
+<path d="M384 174C403 220 392 260 397 315L402 398" fill="none" stroke="#79514b" stroke-width="44" stroke-linecap="round" class="paper"/>
+<path d="M384 174C403 220 392 260 397 315L402 398" fill="none" stroke="#ba7c66" stroke-width="34" stroke-linecap="round"/>
+<path d="M384 174C403 220 392 260 397 315L402 398" fill="none" stroke="#f2bc89" stroke-width="9" stroke-linecap="round" stroke-dasharray="5 11" opacity=".65"/>
+<path d="M278 130Q292 106 324 101M402 218Q424 239 433 277L454 369" class="crease"/>
+</g>
+<!-- 02 Stomach and outlet. -->
+<g class="scene" id="s1">
+<path d="M352 73Q345 119 368 155" stroke="#80504c" stroke-width="51" fill="none" class="paper"/>
+<path d="M352 73Q345 119 368 155" stroke="#d38e73" stroke-width="39" fill="none"/>
+<path d="M356 147Q398 107 449 126Q506 156 495 235Q491 287 430 318Q387 332 336 325Q304 318 283 340Q261 363 229 354Q178 347 177 371L156 395 140 383Q148 325 198 314Q221 310 250 304Q292 287 303 260Q313 233 311 206Q310 168 356 147Z" class="paper rim" fill="url(#flesh)"/>
+<path d="M358 168Q399 136 436 145Q483 164 478 226Q475 271 419 296Q376 312 337 303Q313 301 294 314Q311 285 322 269Q335 240 330 216Q326 182 358 168Z" fill="#884951" stroke="#f1b88f" stroke-width="5"/>
+<path d="M345 188Q379 153 424 158M332 220Q365 180 402 186M336 254Q369 217 404 215M349 282Q386 249 418 246M378 295Q412 275 434 261" fill="none" stroke="#c57764" stroke-width="5" stroke-linecap="round"/>
+<path d="M461 183q13 12 8 34m-13-32q10 18 3 38m-12-31q9 16-1 33m-13-30q9 13 1 29" fill="none" stroke="#ffca95" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+<ellipse cx="223" cy="329" rx="14" ry="24" fill="#d39477" stroke="#ffe0ad" stroke-width="3" transform="rotate(67 223 329)"/>
+<path d="m366 137-16 28m73-33 15 18m36 14 13 12m-199 118-7 18" class="crease"/>
+</g>
+<!-- 03 Duodenum and accessory organs. -->
+<g class="scene" id="s2">
+<path d="M177 111Q220 66 295 87Q358 92 417 125L386 178 337 182 283 214 239 184 186 173Z" fill="url(#red)" class="paper rim"/>
+<path d="m295 87-12 127-50-31 23-81 39-15Z" fill="#ce8c6b" opacity=".7"/><path d="m188 133 72-15 19 29 86-17 36 5" class="crease"/>
+<path d="M242 184Q228 194 232 217Q234 239 252 236Q272 234 264 215L254 196Z" class="paper rim" fill="url(#olive)"/>
+<path d="M253 217Q246 247 261 271L272 326" fill="none" stroke="#bec288" stroke-width="10" class="paper"/>
+<path d="M252 337Q221 328 225 294Q229 267 260 260Q299 250 308 273" fill="none" stroke="#8b5151" stroke-width="49" class="paper"/>
+<path d="M305 271Q322 303 302 319Q265 342 267 365Q275 403 385 391" fill="none" stroke="#8b5151" stroke-width="52" class="paper" stroke-linecap="round"/>
+<path d="M305 271Q322 303 302 319Q265 342 267 365Q275 403 385 391" fill="none" stroke="#da9a79" stroke-width="44" stroke-linecap="round"/>
+<path d="M305 271Q322 303 302 319Q265 342 267 365Q275 403 385 391" fill="none" stroke="#ffd6a6" stroke-width="2" stroke-dasharray="5 7"/>
+<path d="M293 291 345 260 391 265 448 240 473 249 450 278 410 286 382 312 326 316 295 308Z" class="paper rim" fill="url(#paper)"/>
+<path d="m321 301 44-17 42 3 37-24m-54 4-9 42m48-52 10 17" class="crease"/>
+<path d="M421 279Q373 283 344 296Q308 300 291 321" stroke="#af7457" stroke-width="5" stroke-dasharray="3 3" fill="none"/>
+</g>
+<!-- 04 Small intestine lining and villus, with liver and cells. -->
+<g class="scene" id="s3">
+<path d="M160 365Q191 354 219 375Q243 324 234 278Q225 250 227 229Q229 204 242 173Q250 132 278 117Q313 106 332 134Q349 150 355 182Q365 203 364 234Q357 274 371 307Q384 342 406 365L427 418 167 419Z" class="paper rim" fill="url(#flesh)"/>
+<path d="M236 256Q243 227 247 199Q254 153 278 136Q313 126 334 158Q345 182 345 209Q341 243 356 279L367 355 249 357 251 308Z" fill="#dba17a"/>
+<path d="M226 353Q246 337 244 300Q236 248 241 218Q243 177 269 144Q290 120 318 131Q336 139 344 167Q356 198 350 231Q348 269 367 305Q372 342 397 366" fill="none" stroke="#ffdf9f" stroke-width="4"/>
+<path d="M257 361Q240 323 266 286Q287 262 269 218Q250 187 280 166Q304 152 317 170Q331 189 320 212Q300 244 300 266Q301 298 281 321L271 360" fill="none" stroke="#9d404f" stroke-width="9" stroke-linecap="round"/>
+<path d="M261 361Q244 320 268 291Q288 266 274 239" fill="none" stroke="#e88972" stroke-width="2" stroke-linecap="round"/>
+<path d="M318 365Q325 331 318 299Q306 266 316 237Q326 212 322 194" fill="none" stroke="#a4bf70" stroke-width="12" stroke-linecap="round"/>
+<path d="M318 365Q325 331 318 299Q306 266 316 237Q326 212 322 194" fill="none" stroke="#e0e5a4" stroke-width="3" stroke-linecap="round"/>
+<path d="M425 199Q460 162 508 187L516 215 493 238 462 243 430 228Z" fill="url(#red)" class="paper rim"/>
+<path d="M455 201l8 34m14-48 14 46m-36-28 35 11" class="crease"/>
+<path d="M467 295 484 282 503 289 508 308 493 322 471 318ZM509 289 527 275 546 283 548 300 534 313 512 308ZM516 319 535 312 552 322 554 341 536 352 516 342Z" fill="#bd9970" class="paper rim"/>
+<path d="M145 233h31m-16-12 14 12-14 11m213-19 36-3m-17-8 18 8-15 11" stroke="#efcb8d" stroke-width="2" fill="none" opacity=".7"/>
+</g>
+<!-- 05 Large intestine and rectum. -->
+<g class="scene" id="s4">
+<path d="M205 356 209 204Q208 135 261 135H396Q448 135 449 197L451 276Q457 332 412 351Q346 352 342 411L342 438" fill="none" stroke="#75474a" stroke-width="66" stroke-linecap="round" class="paper"/>
+<path d="M205 356 209 204Q208 135 261 135H396Q448 135 449 197L451 276Q457 332 412 351Q346 352 342 411L342 438" fill="none" stroke="#cc866c" stroke-width="53" stroke-linecap="round"/>
+<path d="M205 356 209 204Q208 135 261 135H396Q448 135 449 197L451 276Q457 332 412 351Q346 352 342 411L342 438" fill="none" stroke="#e8a17b" stroke-width="37" stroke-linecap="round" stroke-dasharray="13 6"/>
+<path d="M212 373q-6 18 6 31" stroke="#c4846a" stroke-width="12" fill="none" stroke-linecap="round"/>
+<path d="M310 200Q263 204 271 236Q294 263 383 225Q411 245 377 273Q339 283 278 276Q259 298 294 320Q314 336 363 308" class="paper" stroke="#9c645d" stroke-width="22" fill="none" stroke-linecap="round" opacity=".50"/>
+<path d="M317 418Q337 428 365 419" fill="none" stroke="#ffd2a0" stroke-width="2" class="crease"/>
+<ellipse cx="342" cy="438" rx="18" ry="8" fill="#955951" stroke="#ffd2a0" stroke-width="2"/>
+</g>
+<path id="routeDisplay" d="" aria-hidden="true"/>
+<g id="motion" aria-hidden="true"><path class="chunk" d="M-13 -7-3-13 9-10 14-1 9 9-2 12-13 7-16-2Z"/><path class="chunk-detail" d="m-8-3 5-4 8 1 2 3-7 6-6-1Zm6 9 7-3 2 4-5 3Z"/><circle class="scatter" cx="15" cy="-8" r="2.2"/><circle class="scatter" cx="18" cy="3" r="2.2"/></g>
+<g id="leaders" aria-hidden="true"></g>
+</svg>
+<div id="marks" role="group"></div></div>
+<p id="falseScene" hidden></p>
+<p id="caption" aria-live="off"></p>
+<section id="fact" role="status" hidden><h2 id="partName"></h2><p id="partFact"></p></section>
+<div id="controls" hidden><button id="replay" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8a8 8 0 1 1-.8 8m.8-8V3m0 5h5"/></svg></button><button id="play" type="button">Jeda</button><button id="return" type="button" hidden>Kembali</button><button id="next" type="button">Babak seterusnya</button></div>
+<p id="notice" role="status" hidden></p>
+<footer id="foot" hidden><span id="coverage"></span> · <a id="reference" href="https://ilmustudio.com/wp-content/uploads/2025/07/21.07.2025-F4-BIOLOGY-BUKU-TEKS-BAB-9-SIR-ASHRAAF.pdf#page=2">Buku teks KPM</a> · <a id="home" href="../">Koleksi SPM</a></footer>
+</main>
+<dialog id="opening" aria-labelledby="lessonTitle"><p class="kicker" id="gateKicker">BIOLOGI SPM · BAB 9</p><h1 id="lessonTitle">Jejak Satu Suapan</h1><p id="openingDescription">Ikuti perjalanan makanan melalui sistem pencernaan.</p><button id="gateLang" type="button" lang="ms">Tukar ke Bahasa Inggeris</button><div id="choice"><button id="withSound" class="primary" type="button">Main dengan suara</button><button id="withoutSound" type="button">Terus tanpa suara</button></div></dialog>
+<dialog id="chapters" aria-labelledby="chaptersTitle"><h2 id="chaptersTitle">Pilih babak</h2><div id="chapterOptions"></div><button id="closeChapter" type="button">Tutup</button></dialog>
+<audio id="audio" preload="none"></audio>
+<script>
+const story=[{"en": "From bite to bolus", "ms": "Daripada suapan kepada bolus", "steps": [{"en": "Your teeth break food into smaller pieces. In saliva, amylase starts breaking starch into maltose.", "ms": "Gigi memecahkan makanan kepada cebisan kecil. Amilase dalam air liur mula menguraikan kanji kepada maltosa.", "targets": ["mouth", "saliva"], "path": "M352 139Q320 154 350 166T381 180", "ten": [0.0, 8.68], "tms": [0.0, 9.928]}, {"en": "The tongue gathers the chewed food into a bolus. Waves of muscle contraction called peristalsis push it down the oesophagus.", "ms": "Lidah mengumpulkan makanan yang dikunyah menjadi bolus. Gelombang pengecutan otot yang dipanggil peristalsis menolaknya ke bawah esofagus.", "targets": ["oesophagus"], "path": "M381 180C406 228 390 263 398 317L402 394", "ten": [8.68, 18.224], "tms": [9.928, 21.344]}]}, {"en": "Inside the stomach", "ms": "Di dalam perut", "steps": [{"en": "The stomach muscles churn the bolus. Gastric juice contains acid that activates pepsin, an enzyme that starts breaking proteins into shorter chains.", "ms": "Otot perut menggaul bolus. Jus gaster mengandungi asid yang mengaktifkan pepsin, iaitu enzim yang mula menguraikan protein kepada rantai yang lebih pendek.", "targets": ["stomach", "gastric"], "path": "M355 92C360 163 465 165 449 244C439 322 341 330 317 302", "ten": [18.224, 29.928], "tms": [21.344, 34.032]}, {"en": "Churning mixes the food and gastric juice into a thick liquid called chyme. It leaves in small amounts and enters the duodenum.", "ms": "Gaulan makanan dan jus gaster menghasilkan cecair pekat yang dipanggil kim. Kim keluar sedikit demi sedikit ke dalam duodenum.", "targets": ["pylorus"], "path": "M317 302C274 306 252 332 219 327Q183 325 186 375", "ten": [29.928, 39.592], "tms": [34.032, 44.464]}]}, {"en": "Digestion in the small intestine", "ms": "Pencernaan dalam usus kecil", "steps": [{"en": "The liver makes bile and the gallbladder stores it. Bile enters the duodenum and breaks fat into tiny droplets. Bile is not an enzyme.", "ms": "Hati menghasilkan hempedu dan pundi hempedu menyimpannya. Hempedu masuk ke dalam duodenum dan memecahkan lemak kepada titisan kecil. Hempedu bukan enzim.", "targets": ["liver", "gall"], "path": "M244 185Q256 240 263 264Q266 290 273 328", "ten": [39.592, 50.888], "tms": [44.464, 57.704]}, {"en": "Pancreatic enzymes enter the duodenum. Enzymes in the small intestine finish producing small molecules such as glucose and amino acids. Lipase produces fatty acids and glycerol.", "ms": "Enzim pankreas memasuki duodenum. Enzim dalam usus kecil melengkapkan pembentukan molekul kecil seperti glukosa dan asid amino. Lipase menghasilkan asid lemak dan gliserol.", "targets": ["pancreas", "duodenum"], "path": "M421 283Q337 287 291 314Q242 362 289 390L391 391", "ten": [50.888, 65.592], "tms": [57.704, 73.44]}]}, {"en": "Absorb, then use", "ms": "Serap, kemudian guna", "steps": [{"en": "The small intestine is lined with villi. Each villus has a thin surface, blood capillaries and a lacteal. Many villi give a large surface area for absorption.", "ms": "Usus kecil dilapisi vilus. Setiap vilus mempunyai permukaan yang nipis, kapilari darah dan satu lakteal. Vilus yang banyak memberikan luas permukaan penyerapan yang besar.", "targets": ["villus"], "path": "M144 232Q180 217 226 232", "ten": [65.592, 78.784], "tms": [73.44, 89.104]}, {"en": "Glucose and amino acids enter the blood capillaries. Most absorbed fats enter the lacteal and travel through the lymph before reaching the bloodstream.", "ms": "Glukosa dan asid amino masuk ke dalam kapilari darah. Kebanyakan lemak yang diserap masuk ke dalam lakteal dan bergerak melalui limfa sebelum tiba dalam aliran darah.", "targets": ["blood", "lacteal"], "path": "M226 232Q263 228 270 178Q285 141 309 192L322 353", "ten": [78.784, 89.36], "tms": [89.104, 102.176]}, {"en": "Blood carries glucose and amino acids first to the liver. Assimilation happens when cells take up and use the nutrients, for example when they use glucose for energy.", "ms": "Darah membawa glukosa dan asid amino ke hati terlebih dahulu. Asimilasi berlaku apabila sel mengambil dan menggunakan nutrien, contohnya apabila sel menggunakan glukosa untuk tenaga.", "targets": ["livercells", "bodycells"], "path": "M322 353C392 341 413 230 460 215Q504 240 510 300", "ten": [89.36, 101.64], "tms": [102.176, 116.904]}]}, {"en": "What remains leaves", "ms": "Sisa dikeluarkan", "steps": [{"en": "Undigested material enters the large intestine. Water and some vitamins are absorbed. The remaining material forms faeces.", "ms": "Bahan yang tidak tercerna memasuki usus besar. Air dan sebahagian vitamin diserap. Bahan yang tinggal membentuk tinja.", "targets": ["colon"], "path": "M214 379L213 191Q208 149 249 138L408 139Q450 142 448 182L450 292", "ten": [101.64, 112.6], "tms": [116.904, 127.912]}, {"en": "Faeces are kept in the rectum and leave through the anus. This removal of undigested material is called defaecation.", "ms": "Tinja disimpan di dalam rektum dan keluar melalui dubur. Penyingkiran bahan yang tidak tercerna ini dipanggil penyahtinjaan.", "targets": ["rectum", "anus"], "path": "M450 292Q453 346 403 353Q346 354 342 399L342 438", "ten": [112.6, 121.712], "tms": [127.912, 137.84]}]}];
+const parts={
+ "mouth":[350,159,93,124,"Mouth","Mulut","Teeth break food into smaller pieces. The tongue forms a bolus.","Gigi memecahkan makanan kepada cebisan. Lidah membentuk bolus."],
+ "saliva":[380,139,537,110,"Salivary glands","Kelenjar air liur","Saliva moistens food. Its amylase begins starch digestion.","Air liur melembapkan makanan. Amilase di dalamnya memulakan pencernaan kanji."],
+ "oesophagus":[399,294,535,283,"Oesophagus","Esofagus","Muscle waves move the bolus to the stomach.","Gelombang pengecutan otot menggerakkan bolus ke perut."],
+ "stomach":[375,261,96,227,"Stomach","Perut","The muscular wall churns food and mixes it with gastric juice.","Dinding berotot menggaul makanan dengan jus gaster."],
+ "gastric":[468,213,543,130,"Gastric glands","Kelenjar gaster","Gastric glands release acid, mucus and pepsinogen. Acid activates pepsin; mucus protects the wall.","Kelenjar gaster merembeskan asid, mukus dan pepsinogen. Asid mengaktifkan pepsin; mukus melindungi dinding perut."],
+ "pylorus":[223,322,99,362,"Pyloric sphincter","Sfinkter pilorus","This muscular ring controls the release of chyme into the duodenum.","Gelang otot ini mengawal aliran kim ke dalam duodenum."],
+ "liver":[297,142,92,123,"Liver","Hati","The liver makes bile, which helps break up fat droplets.","Hati menghasilkan hempedu yang membantu memecahkan titisan lemak."],
+ "gall":[251,209,94,232,"Gallbladder","Pundi hempedu","It stores bile and releases it into the duodenum.","Pundi hempedu menyimpan hempedu dan melepaskannya ke dalam duodenum."],
+ "pancreas":[388,278,540,211,"Pancreas","Pankreas","The pancreas supplies digestive enzymes to the duodenum.","Pankreas membekalkan enzim pencernaan ke dalam duodenum."],
+ "duodenum":[280,353,537,374,"Duodenum","Duodenum","The first part of the small intestine receives chyme, bile and pancreatic juice.","Bahagian pertama usus kecil menerima kim, hempedu dan jus pankreas."],
+ "villus":[259,172,97,135,"Villus","Vilus","Many tiny projections give the small intestine more surface for absorption.","Unjuran kecil yang banyak menambah luas permukaan usus kecil untuk penyerapan."],
+ "blood":[256,269,97,257,"Blood capillaries","Kapilari darah","Glucose and amino acids enter the capillaries and travel to the liver.","Glukosa dan asid amino masuk ke kapilari dan bergerak ke hati."],
+ "lacteal":[319,261,96,365,"Lacteal","Lakteal","This lymph capillary carries most absorbed fats away from the villus.","Kapilari limfa ini membawa kebanyakan lemak yang diserap keluar dari vilus."],
+ "livercells":[470,211,544,132,"Liver","Hati","The liver processes absorbed nutrients, and can store excess glucose as glycogen.","Hati memproses nutrien yang diserap dan boleh menyimpan glukosa berlebihan sebagai glikogen."],
+ "bodycells":[511,303,544,381,"Body cells","Sel badan","Cells take up and use nutrients. For example, they can use glucose for respiration.","Sel mengambil dan menggunakan nutrien. Sebagai contoh, sel menggunakan glukosa untuk respirasi."],
+ "colon":[443,186,553,144,"Large intestine","Usus besar","The large intestine absorbs water and some vitamins, and forms faeces.","Usus besar menyerap air dan sebahagian vitamin, serta membentuk tinja."],
+ "rectum":[344,397,99,354,"Rectum","Rektum","The rectum stores faeces until they are expelled.","Rektum menyimpan tinja sebelum dikeluarkan."],
+ "anus":[342,438,549,411,"Anus","Dubur","Faeces leave the body through the anus during defaecation.","Tinja keluar dari badan melalui dubur semasa penyahtinjaan."]
+};
+const $=id=>document.getElementById(id), audio=$("audio"), gate=$("opening"), chapters=$("chapters"), ns="http://www.w3.org/2000/svg";
+const words={
+ ms:{title:"Jejak Satu Suapan",kicker:"BIOLOGI SPM · BAB 9",intro:"Ikuti makanan dari mulut hingga ke usus. Lihat bagaimana nutrien dipecahkan, diserap dan digunakan oleh badan.",switch:"Tukar ke Bahasa Inggeris",with:"Main dengan suara",without:"Terus tanpa suara",chapter:"Babak",menu:"Pilih babak",close:"Tutup",next:"Babak seterusnya",again:"Ulang babak",pause:"Berhenti sekejap",resume:"Sambung",return:"Tutup maklumat",on:"Hidupkan suara",off:"Senyapkan suara",parts:"Terokai bahagian pencernaan",paused:"Sentuh bahagian untuk tahu fungsinya.",done:"Babak selesai. Tekan Babak seterusnya untuk meneruskan.",finished:"Kisah selesai. Sentuh mana-mana label untuk mengulang kaji.",coverage:"Tingkatan 4 · Bahagian 9.1–9.5",source:"Buku teks KPM",home:"Koleksi SPM",art:"Rajah papercraft sistem pencernaan manusia",fallback:"Audio tidak dapat dimainkan. Sari kata masih dipaparkan."},
+ en:{title:"A Bite’s Journey",kicker:"SPM BIOLOGY · CHAPTER 9",intro:"Follow food from the mouth to the gut. See how nutrients are broken down, absorbed and used by the body.",switch:"Switch to Malay",with:"Play with sound",without:"Continue without sound",chapter:"Chapter",menu:"Choose a chapter",close:"Close",next:"Next chapter",again:"Replay chapter",pause:"Pause",resume:"Resume",return:"Close details",on:"Turn sound on",off:"Mute sound",parts:"Explore the digestive system",paused:"Tap a part to see what it does.",done:"Chapter complete. Tap Next chapter to continue.",finished:"Story complete. Tap any label to review it.",coverage:"Form 4 · Sections 9.1–9.5",source:"KPM textbook",home:"SPM collection",art:"Papercraft diagram of the human digestive system",fallback:"Audio could not play. Captions are still available."}
+};
+const state={lang:"ms",chapter:0,step:0,p:0,started:false,playing:false,sound:false,done:false,detail:null,returnRunning:false,seen:new Set(),raf:0,base:0,epoch:0,audioStart:0,audioReady:false,drawerPlaying:false};
+const reduce=matchMedia("(prefers-reduced-motion: reduce)");
+const step=()=>story[state.chapter].steps[state.step];
+const times=()=>step()["t"+state.lang];
+const dur=()=>times()[1]-times()[0];
+const language=()=>words[state.lang];
+const labelButton=new Map(), leaderPaths=new Map();
+function syncText(){
+ const l=language();document.documentElement.lang=state.lang;document.title=l.title+" | "+l.kicker;
+ for(const [id,k] of Object.entries({lessonTitle:"title",gateKicker:"kicker",chapterMeta:"kicker",openingDescription:"intro",gateLang:"switch",lang:"switch",withSound:"with",withoutSound:"without",next:"next",return:"return",chaptersTitle:"menu",closeChapter:"close",coverage:"coverage",reference:"source",home:"home"}))$(id).textContent=l[k];
+ for(const id of ["lang","gateLang"])$(id).lang=state.lang;
+ $("reference").href="https://ilmustudio.com/wp-content/uploads/2025/07/21.07.2025-F4-BIOLOGY-"+(state.lang==="ms"?"BUKU-TEKS-BAB":"TEXT-BOOK-CHAPTER")+"-9-SIR-ASHRAAF.pdf#page=2";
+ $("art").setAttribute("aria-label",l.art);$("marks").setAttribute("aria-label",l.parts);
+ $("replay").setAttribute("aria-label",l.again);$("replay").title=l.again;
+ $("sceneTitle").textContent=state.started?story[state.chapter][state.lang]:l.title;
+ $("chapterBtn").textContent=l.chapter+" "+(state.chapter+1)+" / "+story.length;
+ $("sound").setAttribute("aria-pressed",String(state.sound));$("sound").setAttribute("aria-label",state.sound?l.off:l.on);
+ $("sound").innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3Z"/>'+ (state.sound?'<path d="M16 8q4 4 0 8m3-11q7 7 0 14"/>':'<path d="m16 9 6 6m0-6-6 6"/>')+'</svg>';
+ $("chapterOptions").replaceChildren(...story.map((s,i)=>{
+   const b=document.createElement("button");b.type="button";b.textContent=(i+1)+". "+s[state.lang];if(i===state.chapter)b.setAttribute("aria-current","step");
+   b.onclick=()=>{chapters.close();startChapter(i);};return b;
+ }));
+ if(state.started)$("caption").textContent=step()[state.lang];
+ syncControls();labels();
+}
+function syncControls(){
+ const l=language();
+ $("play").textContent=state.playing?l.pause:l.resume;
+ $("play").hidden=!!state.detail;$("play").disabled=state.done;
+ $("return").hidden=!state.detail;
+ $("caption").hidden=!!state.detail;
+ $("fact").hidden=!state.detail;
+ $("next").disabled=state.chapter===story.length-1;
+ $("next").classList.toggle("primary",state.done&&state.chapter<story.length-1);
+ $("notice").hidden=!state.done;
+ if(state.done)$("notice").textContent=state.chapter===story.length-1?l.finished:l.done;
+ $("falseScene").hidden=!state.started||state.playing||state.done||!!state.detail;
+ $("falseScene").textContent=l.paused;
+}
+function setDetail(id,focus=true){
+ if(state.detail===id){closeDetail();return;}
+ if(!state.detail)state.returnRunning=state.playing;
+ pause();
+ state.detail=id;const d=parts[id];
+ $("partName").textContent=d[state.lang==="en"?4:5];
+ $("partFact").textContent=d[state.lang==="en"?6:7];
+ labels();syncControls();
+ if(focus)$("return").focus({preventScroll:true});
+}
+function closeDetail(allowResume=true){
+ if(!state.detail)return;
+ const previous=state.detail,start=state.returnRunning&&allowResume;
+ state.detail=null;state.returnRunning=false;
+ labels();syncControls();
+ labelButton.get(previous)?.focus({preventScroll:true});
+ if(start)resume();
+}
+function labels(){
+ if(!state.started)return;
+ const active=state.detail||state.active, prefix=state.lang==="en"?4:5;
+ const known=state.playing?state.seen:new Set(story[state.chapter].steps.flatMap(s=>s.targets));
+ for(const [id,b] of labelButton){
+   const part=parts[id], line=leaderPaths.get(id), off=!known.has(id);
+   b.hidden=off;line.setAttribute("visibility",off?"hidden":"visible");
+   if(off)continue;
+   b.textContent=part[prefix];b.classList.toggle("active",id===active);b.classList.toggle("preview",!state.seen.has(id));
+   b.setAttribute("aria-expanded",String(state.detail===id));
+   line.classList.toggle("active",id===active);
+ }
+}
+function mountLabels(){
+ $("marks").replaceChildren();$("leaders").replaceChildren();labelButton.clear();leaderPaths.clear();
+ for(const id of new Set(story[state.chapter].steps.flatMap(s=>s.targets))){
+   const [x,y,bx,by]=parts[id],b=document.createElement("button"),line=document.createElementNS(ns,"line");
+   b.type="button";b.className="mark";b.dataset.part=id;b.hidden=true;b.style.left=100*bx/640+"%";b.style.top=100*by/475+"%";
+   b.setAttribute("aria-controls","fact");b.onclick=()=>setDetail(id);
+   line.setAttribute("class","leader");line.setAttribute("x1",bx);line.setAttribute("y1",by);line.setAttribute("x2",x);line.setAttribute("y2",y);line.setAttribute("visibility","hidden");
+   $("marks").append(b);$("leaders").append(line);labelButton.set(id,b);leaderPaths.set(id,line);
+ }
+}
+function frame(p,reveal=true){
+ const path=$("routeDisplay"),motion=$("motion"),s=step();
+ if(path.getAttribute("d")!==s.path)path.setAttribute("d",s.path);
+ const len=path.getTotalLength();
+ const progress=reduce.matches?(p<.5?0:1):Math.max(0,Math.min(1,p));
+ const xy=path.getPointAtLength(len*progress);
+ motion.setAttribute("transform","translate("+xy.x+" "+xy.y+") rotate("+((state.chapter===0&&state.step===0?1:0)*30+progress*24)+") scale("+(state.chapter===3?.65:1)+")");
+ const d=Math.max(0,len*progress-19), dash=Math.min(19,len*progress);
+ path.setAttribute("stroke-dasharray","0 "+d+" "+dash+" "+Math.max(1,len));
+ if(reveal){
+   const list=s.targets, i=Math.min(list.length-1,Math.floor(p*list.length*1.18));
+   let changed=state.active!==list[i];
+   for(let k=0;k<=i;k++)if(!state.seen.has(list[k])){state.seen.add(list[k]);changed=true;}
+   state.active=list[i];
+   if(changed)labels();
+ }
+}
+function clipTime(){
+ if(state.sound&&state.audioReady&&!audio.paused)return Math.max(0,audio.currentTime-times()[0]);
+ return state.base+(performance.now()-state.epoch)/1000;
+}
+function tick(){
+ if(!state.playing)return;
+ if(state.sound&&!state.audioReady&&!audio.error&&performance.now()-state.epoch<3500){state.raf=requestAnimationFrame(tick);return;}
+ const elapsed=clipTime();state.p=Math.min(1,elapsed/dur());
+ frame(state.p);
+ if(state.p>=.999){
+   if(state.step+1<story[state.chapter].steps.length){
+     state.step++;state.p=0;state.base=0;state.epoch=performance.now();
+     // Contiguous sections use the same decoded track; use its clock if audible.
+     $("caption").textContent=step()[state.lang];frame(0);
+   }else{
+     cancelAnimationFrame(state.raf);state.playing=false;audio.pause();state.done=true;state.p=1;
+     syncControls();labels();return;
+   }
+ }
+ state.raf=requestAnimationFrame(tick);
+}
+function pause(){
+ if(state.playing){
+   if(!state.sound||state.audioReady)state.p=Math.max(0,Math.min(1,clipTime()/dur()));
+   cancelAnimationFrame(state.raf);state.playing=false;audio.pause();
+ }
+ labels();syncControls();
+}
+function audible(){
+ state.audioReady=false;
+ const lang=state.lang,target=times()[0]+state.p*dur();
+ if(audio.dataset.lang!==lang){audio.dataset.lang=lang;audio.src="narration-"+lang+".mp3";}
+ try{audio.currentTime=target;}catch{}
+ audio.play().then(()=>{
+   if(!state.playing||!state.sound||state.lang!==lang)return;
+   state.audioReady=true;
+ }).catch(e=>{
+   if(e.name==="AbortError"||!state.playing||!state.sound||state.lang!==lang)return;
+   state.sound=false;state.audioReady=false;state.epoch=performance.now();syncText();
+   $("notice").hidden=false;$("notice").textContent=language().fallback;
+ });
+}
+function resume(){
+ if(state.done||state.playing)return;
+ state.playing=true;state.base=state.p*dur();state.epoch=performance.now();
+ if(state.sound)audible();
+ labels();syncControls();
+ cancelAnimationFrame(state.raf);state.raf=requestAnimationFrame(tick);
+}
+function startChapter(i){
+ pause();state.chapter=i;state.step=0;state.p=0;state.active=null;state.done=false;state.detail=null;state.returnRunning=false;state.seen.clear();
+ for(let j=0;j<story.length;j++)$("s"+j).classList.toggle("on",i===j);
+ mountLabels();syncText();frame(0);resume();
+}
+function changeLanguage(){
+ const running=state.playing;if(running)pause();
+ state.lang=state.lang==="ms"?"en":"ms";
+ syncText();
+ if(state.detail){const d=parts[state.detail];$("partName").textContent=d[state.lang==="en"?4:5];$("partFact").textContent=d[state.lang==="en"?6:7];}
+ if(running)resume();
+}
+function begin(sound){
+ state.started=true;state.sound=sound;
+ for(const id of ["tools","controls","foot"])$(id).hidden=false;
+ gate.close();startChapter(0);$("play").focus({preventScroll:true});
+}
+$("gateLang").onclick=$("lang").onclick=changeLanguage;
+$("withSound").onclick=()=>begin(true);$("withoutSound").onclick=()=>begin(false);
+$("play").onclick=()=>state.playing?pause():resume();
+$("return").onclick=()=>closeDetail();
+$("replay").onclick=()=>startChapter(state.chapter);
+$("next").onclick=()=>{if(state.chapter+1<story.length)startChapter(state.chapter+1);};
+$("sound").onclick=()=>{const running=state.playing;if(running)pause();state.sound=!state.sound;syncText();if(running)resume();};
+$("chapterBtn").onclick=()=>{state.drawerPlaying=state.playing;pause();chapters.showModal();};
+$("closeChapter").onclick=()=>chapters.close();
+chapters.addEventListener("close",()=>{if(state.drawerPlaying&&!state.playing&&!state.detail)resume();state.drawerPlaying=false;});
+gate.addEventListener("cancel",e=>e.preventDefault());
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&state.detail&&!chapters.open)closeDetail();});
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&state.playing)pause();});
+syncText();gate.showModal();
+</script></body></html>
