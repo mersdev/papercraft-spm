@@ -1,0 +1,151 @@
+import {story,ui,labels,animals} from './story.js?v=breath-1';
+import {markup} from './scene.js?v=breath-1';
+import {voicePlayer} from './sound.js?v=breath-1';
+const $=s=>document.getElementById(s),app=$('app'),stage=$('stage'),art=$('art'),gate=$('opening'),menu=$('menu'),note=$('note');
+const narrow=matchMedia('(max-width:640px)'),reduce=matchMedia('(prefers-reduced-motion:reduce)');
+const cues={},done=new Set(),key='spm-lungs-v1';
+let lang='ms',index=0,state='before',elapsed=0,last=-1,spoken=false,paused=false,animal=null,breath=null,freeze=false;
+try{
+ if(localStorage.getItem(key+'-lang')==='en')lang='en';
+ const a=JSON.parse(localStorage.getItem(key+'-done')||'[]');if(Array.isArray(a))a.filter(x=>Number.isInteger(x)&&x>=0&&x<story.length).forEach(x=>done.add(x));
+}catch{}
+const sound=voicePlayer(cues,e=>{const s=e?ui[lang].missing:'';if($('tip').textContent!==s)$('tip').textContent=s});
+const U=()=>ui[lang],C=()=>story[index][lang];
+const set=(id,s)=>{const n=$(id);if(n.textContent!==s)n.textContent=s};
+function progress(){
+ set('progress',done.size+' / '+story.length);
+ $('chapters').setAttribute('aria-label',U().chapters+' · '+done.size+' / '+story.length)
+}
+function localize(){
+ document.documentElement.lang=lang;document.title=U().name+' · '+U().tag;
+ for(const [node,label] of Object.entries({brand:'name',tag:'tag',chapterLabel:'chapters',diagram:'diagram',legendO:'oxygen',legendC:'carbon',sources:'reference',gateTitle:'name',gateLead:'lead',gateHint:'pick',soundOn:'voice',soundOff:'silent',menuTitle:'chapterMenu'}))set(node,U()[label]);
+ for(const id of ['language','gateLanguage']){
+  const label=lang==='ms'?'Tukar ke Bahasa Inggeris':'Switch to Malay';set(id,label);$(id).setAttribute('aria-label',label);
+ }
+ set('gateTag',U().tag.toUpperCase());set('menuTag',U().tag);
+ $('audio').setAttribute('aria-label',U().sound);$('replay').setAttribute('aria-label',U().replay);$('replay').title=U().replay;
+ document.querySelectorAll('[data-close]').forEach(x=>x.textContent=U().close);
+ progress()
+}
+function chooseSound(v){
+ spoken=sound.enable(v,lang);$('audio').setAttribute('aria-pressed',String(spoken))
+}
+function begin(i,focus=true){
+ sound.stop();set('tip','');
+ index=i;elapsed=0;last=-1;state='before';paused=false;animal=null;breath=null;freeze=false;
+ sound.prepare(lang);
+ set('title',C().title);set('sub',(lang==='ms'?'Babak ':'Chapter ')+String(i+1).padStart(2,'0')+' / 05 · '+C().sub);
+ set('caption',C().before[0]);
+ $('steps').replaceChildren(...story.map((_,j)=>{const span=document.createElement('i');if(j<=i)span.className='on';return span}));
+ syncUI();paint();if(focus)$('replay').focus({preventScroll:true})
+}
+function toggleLanguage(){
+ lang=lang==='ms'?'en':'ms';
+ try{localStorage.setItem(key+'-lang',lang)}catch{}
+ sound.stop();localize();if(spoken)chooseSound(true);
+ begin(index,false)
+}
+function paint(){
+ art.innerHTML=markup({index,language:lang,phase:state,animal,breath,quiet:reduce.matches,narrow:narrow.matches});
+ stage.classList.toggle('inhaling',breath==='in');
+ if(freeze)art.querySelector('svg')?.pauseAnimations?.()
+}
+function syncUI(){
+ app.dataset.phase=state;
+ const action=state==='action',finished=state==='done',payoff=state==='after';
+ $('legend').hidden=index!==2&&index!==3;
+ $('action').hidden=!action;
+ set('action',C().action);
+ $('skip').hidden=action||finished;$('pause').hidden=action||finished;
+ $('next').hidden=!finished;$('notes').hidden=!finished;
+ set('pause',paused?U().resume:U().pause);set('skip',payoff?U().finish:U().skip);
+ set('next',index===story.length-1?U().end:U().next+' →');set('notes',U().notes);
+ $('prompt').hidden=!action&&!(index===4&&animal);
+ set('prompt',index===4&&animal?animals[animal][lang][1]:U().how);
+ const options=$('animal-options');options.hidden=index!==4||(!action&&!payoff&&!finished);
+ if(!options.hidden){
+  options.replaceChildren(...Object.keys(animals).map(id=>{
+   const b=document.createElement('button');b.type='button';b.dataset.animal=id;
+   b.textContent=animals[id][lang][0];b.setAttribute('aria-pressed',String(id===animal));
+   b.onclick=()=>{if(state==='action')perform(id);else{animal=id;syncUI();paint();options.querySelector('[data-animal="'+id+'"]').focus({preventScroll:true})}};
+   return b
+  }))
+ }
+}
+function phase(s,focus){
+ sound.stop();state=s;elapsed=0;last=-1;paused=false;
+ syncUI();paint();
+ if(focus&&s==='action')$('action').focus({preventScroll:true});
+ if(focus&&s==='done')$('next').focus({preventScroll:true});
+}
+function perform(sel=null){
+ if(state!=='action')return;
+ if(index===1)breath='in';
+ if(index===4)animal=typeof sel==='string'?sel:'insect';
+ set('caption',C().after[0]);phase('after',false)
+}
+function finish(){
+ if(index===1)breath='out';
+ set('caption',C().after[1]);done.add(index);
+ try{localStorage.setItem(key+'-done',JSON.stringify([...done]))}catch{}
+ progress();phase('done',true);
+}
+function skip(){
+ if(state==='before'){set('caption',C().before[1]);phase('action',true);return}
+ if(state==='after')finish();
+}
+function next(){if(index<story.length-1)begin(index+1);else showMenu()}
+function showMenu(){
+ sound.stop(true);const l=$('chapterList');
+ l.replaceChildren(...story.map((c,i)=>{
+  const b=document.createElement('button'),t=document.createElement('span'),s=document.createElement('small');b.type='button';
+  t.textContent=(i+1)+'. '+c[lang].title;s.textContent=done.has(i)?U().done+' ✓':U().open+' →';
+  if(i===index)b.setAttribute('aria-current','step');b.append(t,s);b.onclick=()=>{menu.close();begin(i)};return b
+ }));
+ menu.showModal()
+}
+function showNote(label=null){
+ sound.stop(true);
+ const info=label?labels[label]?.[lang]:null;
+ set('noteTag',U().notes);set('noteTitle',info?.[0]||C().title);set('noteBody',info?.[1]||C().note);
+ note.showModal()
+}
+function startAudio(on){chooseSound(on);gate.close();last=-1;$('replay').focus({preventScroll:true})}
+$('language').onclick=$('gateLanguage').onclick=toggleLanguage;
+$('soundOn').onclick=()=>startAudio(true);$('soundOff').onclick=()=>startAudio(false);
+gate.oncancel=e=>{e.preventDefault();startAudio(false)};
+$('audio').onclick=()=>chooseSound(!spoken);
+$('chapters').onclick=showMenu;$('notes').onclick=()=>showNote();
+$('next').onclick=next;$('action').onclick=()=>perform();$('skip').onclick=skip;$('replay').onclick=()=>begin(index);
+$('pause').onclick=()=>{paused=!paused;if(paused)sound.stop(true);last=-1;syncUI()};
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+function svgInput(e){
+ const p=e.target.closest('[data-tag],[data-action]');
+ if(!p)return;if(p.hasAttribute('data-action'))perform();else showNote(p.dataset.tag)
+}
+art.addEventListener('click',svgInput);art.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();svgInput(e)}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)sound.stop(true);else sound.refocus();last=-1});
+window.addEventListener('pagehide',()=>sound.stop(true));window.addEventListener('pageshow',sound.refocus);
+narrow.addEventListener('change',paint);reduce.addEventListener('change',paint);
+function tick(ms){
+ requestAnimationFrame(tick);
+ const held=paused||gate.open||menu.open||note.open||document.hidden;
+ if(held!==freeze){
+  freeze=held;stage.classList.toggle('frozen',freeze);
+  if(freeze)art.querySelector('svg')?.pauseAnimations?.();else art.querySelector('svg')?.unpauseAnimations?.()
+ }
+ const delta=last<0?0:Math.max(0,Math.min(.15,(ms-last)/1000));last=ms;
+ if(held||!(state==='before'||state==='after'))return;
+ const cue=sound.timing(lang,index,state);elapsed=sound.advance(lang,index,state,elapsed,delta);
+ if(elapsed>=cue.mark){
+  set('caption',C()[state][1]);
+  if(index===1&&state==='after'&&breath==='in'){breath='out';paint()}
+ }
+ if(elapsed>=cue.end){if(state==='before')phase('action',true);else finish()}
+}
+async function launch(){
+ const m=await Promise.race([import('./cues.js?v=breath-1').catch(()=>null),new Promise(ok=>setTimeout(()=>ok(null),1250))]);
+ if(m?.cues)Object.assign(cues,m.cues);
+ localize();begin(0,false);gate.showModal();requestAnimationFrame(tick)
+}
+launch().catch(e=>{set('caption','Cerita tidak dapat dibuka. Reload to try again.');console.error(e)});

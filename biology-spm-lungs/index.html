@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ms"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Satu Nafas · Biologi Tingkatan 4</title>
+<meta name="description" content="An interactive papercraft journey through breathing and the exchange of gases, for KSSM Form 4 Biology Chapter 8.">
+<meta name="theme-color" content="#142528"><link rel="stylesheet" href="style.css?v=breath-1">
+</head><body>
+<main id="app" data-phase="opening">
+ <header>
+  <div class="brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 30 30"><path d="M14 6v9L10 18M16 6v9l4 3M13 12l-3-2-4 4-3 8 2 4 6-1 2-4Zm4 0 3-2 4 4 3 8-2 4-6-1-2-4Z"/></svg></span><div><h1 id="brand">Satu Nafas</h1><p id="tag">Biologi Tingkatan 4 · Bab 8</p></div></div>
+  <nav aria-label="Story settings" class="toolbar">
+   <button id="language" type="button" class="icon lang" aria-label="Switch to English">EN</button>
+   <button id="audio" class="icon" type="button" aria-label="Bunyi" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h4l5-4v16l-5-4H3z"/><path class="wave" d="M15 8a6 6 0 0 1 0 8l1.5 1.3a8 8 0 0 0 0-10.6zm3-3a10 10 0 0 1 0 14l1.5 1.4a12 12 0 0 0 0-16.8z"/><path class="off" d="m16 8 7 7-1.4 1.4-7-7zm5.6 0 1.4 1.4-7 7-1.4-1.4z"/></svg></button>
+   <button id="chapters" type="button" aria-haspopup="dialog"><span id="chapterLabel">Babak</span> <span id="progress">0 / 5</span></button>
+  </nav>
+ </header>
+ <section id="stage" class="stage" aria-labelledby="title">
+  <div class="mast"><div class="kicker" id="sub">8.1 · Struktur respirasi</div><h2 id="title">Ikut laluan udara</h2><div id="steps" aria-hidden="true"></div></div>
+  <div id="art"></div>
+  <div class="slip" id="diagram">Model kertas ringkas · bukan mengikut skala</div>
+  <div class="legend" id="legend" hidden><span class="is-o" id="legendO">Oksigen</span><span class="is-c" id="legendC">Karbon dioksida</span></div>
+ </section>
+ <section class="story" aria-label="Story instructions and captions">
+  <div id="animal-options" class="animal-options" hidden></div>
+  <div class="reading"><p id="prompt" hidden></p><p id="caption" aria-live="polite"></p><p id="tip" role="status"></p></div>
+  <div class="controls">
+   <button id="replay" class="icon retry" title="Ulang babak" aria-label="Ulang babak" type="button">↻</button>
+   <button id="pause" type="button">Jeda</button><button id="skip" type="button">Terus ke aksi</button>
+   <button id="action" class="primary" type="button" hidden></button><button id="notes" type="button" aria-haspopup="dialog" hidden>Catatan babak</button>
+   <button id="next" class="primary" type="button" hidden>Babak seterusnya →</button>
+  </div>
+ </section>
+ <footer><span>SPM · KSSM BIOLOGI</span><span><a id="sources" href="README.md">Sumber pembelajaran</a> · <a href="../">Papercraft SPM</a></span></footer>
+</main>
+<dialog id="opening" aria-labelledby="gateTitle">
+ <div class="opening-head"><p class="kicker" id="gateTag">BIOLOGI TINGKATAN 4 · BAB 8</p><button id="gateLanguage" class="icon lang" type="button" aria-label="Switch to English">EN</button></div>
+ <h2 id="gateTitle">Satu Nafas</h2><p id="gateLead"></p><p id="gateHint" class="subtle"></p>
+ <div class="gate-controls"><button id="soundOn" class="primary" type="button"></button><button id="soundOff" type="button"></button></div>
+</dialog>
+<dialog id="menu" aria-labelledby="menuTitle"><div class="dialog-head"><div><p class="kicker" id="menuTag"></p><h2 id="menuTitle"></h2></div><button type="button" data-close></button></div><div id="chapterList"></div></dialog>
+<dialog id="note" aria-labelledby="noteTitle"><div class="dialog-head"><div><p class="kicker" id="noteTag"></p><h2 id="noteTitle"></h2></div><button type="button" data-close></button></div><p id="noteBody"></p></dialog>
+<noscript>Hidupkan JavaScript untuk memainkan cerita. Enable JavaScript to use the interactive lesson.</noscript>
+<script type="module" src="app.js?v=breath-1"></script>
+</body></html>
