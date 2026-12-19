@@ -2,7 +2,7 @@
 <html lang="ms">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Kisah papercraft bernarasi tentang perjalanan darah melalui jantung, peparu dan badan. Biologi Tingkatan 4.">
-<meta name="theme-color" content="#17151c"><title>Jejak Satu Denyut · Biologi SPM</title>
+<meta name="theme-color" content="#142923"><title>Jejak Satu Denyut · Biologi SPM</title>
 <style>
 :root{color-scheme:dark;--bg:#17151c;--paper:#fff2dd;--muted:#dbc9c9;--rose:#ffa69d;--gold:#ffcf88;--line:#57434e;--mono:ui-monospace,Consolas,monospace}
 *{box-sizing:border-box}body{margin:0;color:var(--paper);background:radial-gradient(ellipse at 50% -8%,#372630,var(--bg) 67%);font:16px/1.5 system-ui,sans-serif;min-height:100vh}main{max-width:1080px;margin:auto;padding:21px clamp(12px,3vw,32px) 26px}header{display:flex;justify-content:space-between;gap:10px;align-items:center;color:var(--muted);font-size:.79rem}a{color:inherit;text-underline-offset:.2em}header a{white-space:nowrap}.eyebrow,.plate,.eyeline,label{font:750 .66rem/1.4 var(--mono);letter-spacing:.13em;text-transform:uppercase}.eyebrow{padding:4px 9px;border:1px solid var(--line);border-radius:30px;text-align:center}.intro{padding:20px 0 14px}.intro h1{font:600 clamp(2.6rem,7.1vw,6.1rem)/.96 Georgia,serif;letter-spacing:-.071em;margin:0}.intro h1 i{font-weight:500;color:var(--rose)}.intro p{color:var(--muted);margin:8px 0 0;font-size:clamp(.86rem,2vw,1rem)}
@@ -235,6 +235,47 @@ main.inspecting.exploring:not(.chapter-hold):not(.detail-from-playback) #returnS
   outline: 3px solid #ffda8b;
   outline-offset: 2px;
 }
+
+/* Layered stock and the shared forest-green SPM player. */
+:root{--bg:#142923;--paper:#f9eed6;--muted:#e0daca;--line:#9aa18a;--gold:#ffda8b}
+body{background:var(--bg);color:var(--paper)}
+.filmHead{background:linear-gradient(#142923 7%,#142923c7 66%,transparent);text-shadow:0 2px 4px #10251b}
+.filmTools button,.buttons button{background:#233a31;color:var(--paper);border-color:#a4ac8ca6;box-shadow:0 2px 0 #12261d}
+.filmTools button:hover,.buttons button:hover,#cameraView:hover{background:#344b40}
+#cameraView{background:#233a31;border:1px solid #a4ac8ca6;color:var(--paper)}
+.transport{background:linear-gradient(transparent,#142923e8 48%,#142923 79%)}
+#caption,#pointStory{text-shadow:0 2px 5px #112219}
+dialog#opening,dialog#chapterDrawer{background:#1c342b;border-color:#cab480;box-shadow:0 5px 0 #0e201a,0 20px 74px #101e19be}
+dialog#opening::backdrop,dialog#chapterDrawer::backdrop{background:#0f211bba;backdrop-filter:blur(7px)}
+.gate-langs button,.gate-actions button:not(.primary),.sheet-title button,.chapters button{background:#273e33;color:var(--paper);border-color:#9a9f82}
+.chapters button[aria-current=step]{background:#344b40;color:var(--gold);border-color:var(--gold)}
+main.inspecting #inspectHint{background:#233a31;color:var(--gold);border-color:#a4ac8ca6}
+.stage{background:radial-gradient(ellipse at 51% 44%,#c5867c 0%,#995c64 47%,#633d4b 84%,#432c3b 100%)}
+.stage:after{box-shadow:inset 0 0 min(15vw,130px) #41273470}
+.stage .paper-ground{opacity:.10}
+.stage .paper-fibres,.stage .mat-fibres{opacity:.4}
+.stage .mat-fibres{mix-blend-mode:multiply}
+#chapterLabels button{background:#fff0ce;color:#2b2830;border-color:#e0bf8f;border-radius:8px;box-shadow:0 2px 0 #7e514c,0 4px 8px #32233064;min-width:44px;min-height:44px;text-align:center;font-weight:800}
+#chapterLabels button:is(.current,[aria-expanded=true]){background:#ffda8b;color:#292328;border-color:#fff0c9}
+#chapterLabels button.off-frame{background:#f8e7c2;color:#3b333b;border-color:#74505c;box-shadow:0 2px 0 #5a3d49}
+#chapterLabels .chapterLeader{border-top:2px solid #fff0ce;opacity:.96;filter:drop-shadow(0 1px 1px #472e42)}
+#chapterLabels .chapterLeader.hot{border-color:#ffda8b;border-top-width:3px}
+#chapterLabels .chapterLeader:not([hidden]):after{content:"";position:absolute;right:-2px;top:-4px;width:6px;height:6px;border:1px solid #846558;border-radius:50%;background:#fff0ce}
+#flowTrail{stroke-width:7.5;opacity:.96;filter:drop-shadow(0 1px 2px #1e243a)}
+#flowArrow{pointer-events:none;stroke:#f9eed6;stroke-width:.85;stroke-linejoin:round;visibility:hidden;filter:drop-shadow(0 1px 2px #1e243a)}
+main.inspecting #flowArrow{display:none}
+@media(max-width:620px) and (orientation:portrait){
+ main.is-playing .stage{flex:1 0 auto;height:clamp(278px,56svh,520px);border-color:#e5b0a2;margin-inline:7px;border-radius:14px}
+ .is-playing .stage[data-camera=detail]:after{background:none}
+ main.is-playing .stage #art{filter:drop-shadow(0 8px 11px #3f233955)}
+ main.is-playing #inspectHint{background:none}
+ #chapterLabels button{max-width:29%;font-size:clamp(.68rem,2.9vw,.83rem);padding:4px 6px}
+ #chapterLabels.compact button{min-height:44px}
+ .is-playing #caption{color:var(--paper);font-size:clamp(1rem,4.2vw,1.14rem)}
+}
+@media(max-width:620px) and (orientation:portrait) and (max-height:630px){
+ main.is-playing .stage{height:clamp(234px,47svh,295px)}
+}
 </style>
 </head><body><main id="theatre">
 <header class="filmHead"><div class="scene-heading"><p class="eyeline" id="sceneCount">Babak 01 / 05</p><h2 id="sceneName">Kembali ke jantung</h2></div><div class="filmTools"><button id="languageToggle" aria-label="Tukar ke Bahasa Inggeris" class="languageSwitch" type="button" lang="ms"><span class="lang-full">Tukar ke Bahasa Inggeris</span><span class="lang-code" aria-hidden="true">EN</span></button><button type="button" id="chapterMenu" aria-haspopup="dialog"><span id="chapterWord">Babak</span> <span id="chapterTotal">1 / 5</span></button><button id="sound" type="button" aria-pressed="false" aria-label="Hidupkan suara"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="speaker" d="M3 8h4l5-4v16l-5-4H3z"/><path class="sound-wave" d="M15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/><path class="sound-x" d="m16 9 6 6m0-6-6 6"/></svg></button></div></header>
@@ -252,7 +293,7 @@ main.inspecting.exploring:not(.chapter-hold):not(.detail-from-playback) #returnS
 <linearGradient id="blue" x2="1" y2="1"><stop stop-color="#a5bce0"/><stop offset="1" stop-color="#55719b"/></linearGradient>
 <filter id="paperShadow" x="-.24" y="-.24" width="1.48" height="1.62"><feDropShadow dx="0" dy="7" stdDeviation="3" flood-color="#4b2640" flood-opacity=".32"/></filter>
 </defs>
-<rect class="paper-ground" width="900" height="440" rx="136" fill="url(#desk)"/><rect class="paper-fibres" width="900" height="440" rx="136" fill="url(#fibres)"/>
+<rect class="mat-fibres" aria-hidden="true" width="900" height="440" fill="url(#fibres)"/><rect class="paper-ground" width="900" height="440" rx="136" fill="url(#desk)"/><rect class="paper-fibres" width="900" height="440" rx="136" fill="url(#fibres)"/>
 <g aria-hidden="true" class="paper">
 <path d="M22 389 126 350 274 359 450 330 618 356 785 350 878 390 845 414 700 420 449 411 193 421 42 413Z" fill="#bd8b83"/>
 <path d="M22 379 126 340 274 349 450 320 618 346 785 340 878 380 845 404 700 410 449 401 193 411 42 403Z" fill="#f1d3aa" stroke="#b28b6a" stroke-width="2"/>
@@ -280,16 +321,16 @@ main.inspecting.exploring:not(.chapter-hold):not(.detail-from-playback) #returnS
 <g id="heart" class="organ paper">
   <defs>
     <linearGradient id="heartMuscle" x1="0" y1="0" x2=".87" y2="1" gradientUnits="objectBoundingBox">
-      <stop stop-color="#ed998b"/><stop offset=".48" stop-color="#c66479"/><stop offset="1" stop-color="#793655"/>
+      <stop stop-color="#f2a99b"/><stop offset=".48" stop-color="#c87585"/><stop offset="1" stop-color="#873c5b"/>
     </linearGradient>
     <linearGradient id="heartCutWall" x1=".05" y1=".1" x2=".94" y2=".95">
       <stop stop-color="#ffcec0"/><stop offset=".46" stop-color="#e98991"/><stop offset=".81" stop-color="#be556f"/><stop offset="1" stop-color="#923454"/>
     </linearGradient>
     <linearGradient id="heartCoolCavity" x1="0" y1=".06" x2=".72" y2="1">
-      <stop stop-color="#9eafd7"/><stop offset=".49" stop-color="#657fae"/><stop offset="1" stop-color="#344b7a"/>
+      <stop stop-color="#a6b5da"/><stop offset=".49" stop-color="#657fac"/><stop offset="1" stop-color="#263b62"/>
     </linearGradient>
     <linearGradient id="heartWarmCavity" x1=".08" y1=".07" x2=".78" y2="1">
-      <stop stop-color="#e49692"/><stop offset=".48" stop-color="#bc536e"/><stop offset="1" stop-color="#792f56"/>
+      <stop stop-color="#eaa29a"/><stop offset=".48" stop-color="#b95670"/><stop offset="1" stop-color="#722d50"/>
     </linearGradient>
     <linearGradient id="heartLamina" x1="0" y1=".08" x2=".86" y2="1">
       <stop stop-color="#fff4dc"/><stop offset=".45" stop-color="#ffe1bf"/><stop offset="1" stop-color="#d89887"/>
@@ -371,6 +412,15 @@ main.inspecting.exploring:not(.chapter-hold):not(.detail-from-playback) #returnS
   <use href="#heartLVInterior" transform="translate(.8 1.7)" fill="#5f344f" stroke="#a75370" stroke-width="10.4"/>
   <use href="#heartLVInterior" fill="url(#heartWarmCavity)" stroke="#f7bea5" stroke-width="5.6"/>
 
+
+  <!-- Dry paper fibres follow the chamber boundaries, not the flow layer. -->
+  <g aria-hidden="true" fill="url(#heartStockFibre)" opacity=".95">
+    <use href="#heartRAInterior"/><use href="#heartLAInterior"/><use href="#heartRVInterior"/><use href="#heartLVInterior"/>
+  </g>
+  <g aria-hidden="true" fill="none" stroke-linecap="round" stroke-width="1.4">
+    <path d="M357 176Q379 151 407 157Q430 160 435 183M354 203Q366 225 392 232M469 178Q487 152 523 157Q544 162 551 176" stroke="#fff2d0" opacity=".57"/>
+    <path d="M354 250Q369 278 387 288M379 303Q398 322 419 334M470 286Q470 310 483 329M511 336Q530 305 540 270" stroke="#ffd7bb" opacity=".55"/>
+  </g>
   <!-- Atrial appendage ridges at the margins; the left atrial interior remains smoother. -->
   <g clip-path="url(#heartRightAtriumClip)">
     <path d="M352 173Q372 164 375 153L392 148Q382 172 355 193Z" fill="#bac4e1" opacity=".51"/>
@@ -432,7 +482,7 @@ main.inspecting.exploring:not(.chapter-hold):not(.detail-from-playback) #returnS
   <text x="449" y="403" text-anchor="middle" class="ink" id="artHeart">JANTUNG</text>
 </g>
 <g id="routes" aria-hidden="true">
-<path id="back" class="route low" d="M746 264C769 355 701 400 600 405C471 414 301 420 293 341C282 273 297 226 328 191Q342 167 349 126Q350 163 372 184L390 198"/>
+<path id="back" class="route low" d="M746 264C769 355 701 400 600 405C471 414 301 420 293 341C280 284 281 151 296 103C303 76 322 57 341 67Q352 69 350 83L349 126C350 161 371 184 390 198"/>
 <path id="right" class="route low" d="M390 198Q388 231 405 286"/>
 <path id="toLungs" class="route low" d="M405 286C371 269 421 183 438 146Q455 115 424 108Q399 102 379 106C301 114 270 161 221 204Q197 231 177 243"/>
 <path id="fromLungs" class="route high" d="M177 243C203 222 205 186 221 153C278 57 451 46 565 111Q595 129 585 155Q568 177 542 186L509 197"/>
@@ -448,7 +498,7 @@ main.inspecting.exploring:not(.chapter-hold):not(.detail-from-playback) #returnS
 <circle id="avMark" cx="446" cy="229" r="9" fill="#ffdb86" stroke="#80471a" stroke-width="3" opacity="0"/>
 <ellipse id="gas" class="gas" cx="176" cy="244" rx="50" ry="32" fill="none" stroke="#fdecbd" stroke-width="4" stroke-dasharray="4 6" opacity="0"/>
 </g>
-<path id="flowTrail"/><ellipse id="focusHalo" rx="16" ry="11"/>
+<path id="flowTrail"/><path id="flowArrow" d="M-5-6 9 0-5 6-2 0Z" aria-hidden="true"/><ellipse id="focusHalo" rx="16" ry="11"/>
 <g id="moving" aria-hidden="true" opacity="0"><ellipse rx="13" ry="10" fill="#38274a" opacity=".35" cy="5"/><path d="M-13-2 -7-10 6-10 13-2 10 8 0 11-10 8Z" id="cell" fill="#a93957" stroke="#fff1cb" stroke-width="2"/><path d="M-6-2 0-5 6-2 4 3-4 3Z" fill="#fff1cb" opacity=".55"/></g>
 
 <g id="inspectLayer" role="group" aria-label="Explore the anatomy"></g></svg>
@@ -636,7 +686,7 @@ function layoutChapterLabels(){
   const project=(x,y)=>{const p=new DOMPoint(x,y).matrixTransform(ctm);return [p.x-innerX,p.y-innerY]};
   const [leftLimit]=project(29,0),[rightLimit]=project(870,0);
   const minY=portrait.matches?8:(h<550?56:84),maxY=h-(portrait.matches?24:(h<550?92:158));
-  const gap=4,pad=7,fit=(v,l,r)=>Math.max(l,Math.min(v,r));
+  const gap=4,pad=8,fit=(v,l,r)=>Math.max(l,Math.min(v,r));
   const cols=[[],[]];
   for(const [id,btn] of discovered){
     const [x,y]=project(...poi[id].slice(0,2));
@@ -727,7 +777,7 @@ function updateInspect(){
 const portrait=matchMedia("(max-width:620px) and (orientation:portrait)");
 const fullBox="0 0 900 440";
 const closeBoxes=[
-  "238 16 416 396", // Heart: just the chambers, with the incoming route visible at the edge.
+  "255 18 374 396", // Close heart crop; labels remain in edge gutters.
   "41 8 570 412",  // Heart and lungs.
   "290 8 586 414", // Heart and body tissues.
   "287 18 352 390",// Electrical conduction.
@@ -742,7 +792,7 @@ function updateCamera(){
     :(language==="ms"?"Lihat rajah penuh":"Full diagram");
 
   stage.dataset.camera=mobile&&!wide?"detail":"wide";
-  const box=mobile&&!wide?(inspectMode?"288 10 333 406":closeBoxes[scene]):fullBox;
+  const box=mobile&&!wide?(inspectMode&&scene===0?"270 16 357 406":closeBoxes[scene]):fullBox;
   if(art.getAttribute("viewBox")!==box)art.setAttribute("viewBox",box);
   if(inspectMode){
     const [x,y,w,h]=box.split(" ").map(Number);
@@ -808,10 +858,16 @@ function setFocus(id,spot,path,d){
     halo.setAttribute("ry",vessel||electric?12:(id==="tri"||id==="bic"?11:21));
   }
   halo.style.visibility=c?"visible":"hidden";
-  const start=Math.max(0,d-24),mid=path.getPointAtLength((start+d)/2),a=path.getPointAtLength(start);
-  trail.setAttribute("d","M"+a.x+" "+a.y+" L"+mid.x+" "+mid.y+" "+spot.x+" "+spot.y);
-  trail.setAttribute("stroke",electric?"#ffdd89":path.classList.contains("low")?"#a4c9f9":"#ffa2a9");
+  const start=Math.max(0,d-(electric?26:56)); 
+  const points=Array.from({length:9},(_,i)=>path.getPointAtLength(start+(d-start)*i/8));
+  const col=electric?"#ffdd89":path.classList.contains("low")?"#bce5ff":"#ffc2c4";
+  trail.setAttribute("d",points.map((p,i)=>(i?"L":"M")+p.x+" "+p.y).join(" "));
+  trail.setAttribute("stroke",col);
   trail.style.visibility="visible";
+  const arrow=$("flowArrow"), tipAt=Math.max(0,d-20), tip=path.getPointAtLength(tipAt), a=path.getPointAtLength(Math.max(0,tipAt-1.5)), bck=path.getPointAtLength(tipAt+1.5);
+  arrow.setAttribute("fill",col);
+  arrow.setAttribute("transform","translate("+tip.x+" "+tip.y+") rotate("+(Math.atan2(bck.y-a.y,bck.x-a.x)*180/Math.PI)+")");
+  arrow.style.visibility=!electric&&d>29&&!reduced.matches?"visible":"hidden";
   syncPoints();
 }
 function showPoint(id){
@@ -886,7 +942,7 @@ function render(t){
   $("returnStory").textContent=pointWasPlaying?(language==="ms"?"Sambung cerita":"Resume story"):(language==="ms"?"Tutup maklumat":"Close details");
   if(!started){
     cell.setAttribute("opacity","0");$("focusOpen").hidden=true;$("activePoint").hidden=true;$("focusLeader").hidden=true;
-    $("focusHalo").style.visibility=$("flowTrail").style.visibility="hidden";return;
+    $("flowArrow").style.visibility=$("focusHalo").style.visibility=$("flowTrail").style.visibility="hidden";return;
   }
   updateInspect();
   if(selectedPoint||inspectMode)return;

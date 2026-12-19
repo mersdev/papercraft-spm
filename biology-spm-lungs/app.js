@@ -1,5 +1,5 @@
 import {story,ui,labels,animals} from './story.js?v=breath-1';
-import {markup} from './scene.js?v=breath-1';
+import {markup} from './scene.js?v=breath-paper-5';
 import {voicePlayer} from './sound.js?v=breath-1';
 const $=s=>document.getElementById(s),app=$('app'),stage=$('stage'),art=$('art'),gate=$('opening'),menu=$('menu'),note=$('note');
 const narrow=matchMedia('(max-width:640px)'),reduce=matchMedia('(prefers-reduced-motion:reduce)');
@@ -13,8 +13,8 @@ const sound=voicePlayer(cues,e=>{const s=e?ui[lang].missing:'';if($('tip').textC
 const U=()=>ui[lang],C=()=>story[index][lang];
 const set=(id,s)=>{const n=$(id);if(n.textContent!==s)n.textContent=s};
 function progress(){
- set('progress',done.size+' / '+story.length);
- $('chapters').setAttribute('aria-label',U().chapters+' · '+done.size+' / '+story.length)
+ set('progress',(index+1)+' / '+story.length);
+ $('chapters').setAttribute('aria-label',U().chapters+' · '+(index+1)+' / '+story.length)
 }
 function localize(){
  document.documentElement.lang=lang;document.title=U().name+' · '+U().tag;
@@ -37,7 +37,7 @@ function begin(i,focus=true){
  sound.stop();set('tip','');
  index=i;elapsed=0;last=-1;state='before';paused=false;animal=null;breath=null;freeze=false;
  sound.prepare(lang);
- set('title',C().title);set('sub',(lang==='ms'?'Babak ':'Chapter ')+String(i+1).padStart(2,'0')+' / 05 · '+C().sub);
+ progress();set('title',C().title);set('sub',(lang==='ms'?'Babak ':'Chapter ')+String(i+1).padStart(2,'0')+' / 05 · '+C().sub);
  set('caption',C().before[0]);
  $('steps').replaceChildren(...story.map((_,j)=>{const span=document.createElement('i');if(j<=i)span.className='on';return span}));
  syncUI();paint();if(focus)$('replay').focus({preventScroll:true})
@@ -55,6 +55,7 @@ function paint(){
 }
 function syncUI(){
  app.dataset.phase=state;
+ app.dataset.chapter=String(index+1);
  const action=state==='action',finished=state==='done',payoff=state==='after';
  $('legend').hidden=index!==2&&index!==3;
  $('action').hidden=!action;
