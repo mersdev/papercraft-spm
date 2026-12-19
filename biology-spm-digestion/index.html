@@ -55,6 +55,23 @@ dialog::backdrop{background:#10241dd3;backdrop-filter:blur(9px)}dialog h1{font:5
 .flow-trail{fill:none;stroke-width:4;stroke-linecap:round;opacity:.75}
 .flow-particle{stroke:#3b332d;stroke-width:1.6;stroke-linejoin:round;filter:url(#paperShadow)}
 .flow-contraction{fill:none;stroke:#ffe0ad;stroke-width:2.7}
+
+/* The diorama gets the spare vertical space, not the page background. */
+@media(max-width:620px) and (orientation:portrait){
+  #story{min-height:100svh;min-height:100dvh}
+  #stage{flex:1 0 255px;min-height:255px;width:calc(100% - 12px);
+    background:radial-gradient(ellipse at 50% 48%,#567354 12%,#30483a 64%,#21382f);
+  }
+  #art{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto}
+  #flowKey{padding-top:7px}
+  #caption,#fact{min-height:0;padding-top:7px}
+  #controls{padding-top:6px}
+  #foot{margin-bottom:8px}
+  @media(max-height:660px){
+    #stage{flex-basis:205px;min-height:205px}
+    #caption,#fact{font-size:.94rem}
+  }
+}
 </style></head><body>
 <main id="story">
 <header><div><p class="kicker" id="chapterMeta">BIOLOGI SPM · BAB 9</p><h2 id="sceneTitle">Jejak Satu Suapan</h2></div><div id="tools" hidden><button id="lang" aria-label="Tukar ke Bahasa Inggeris" type="button" lang="ms"><span class="lang-full">Tukar ke Bahasa Inggeris</span><span class="lang-code" aria-hidden="true">EN</span></button><button id="chapterBtn" type="button" aria-haspopup="dialog">Babak 1 / 5</button><button id="sound" type="button" aria-label="Hidupkan suara">♪</button></div></header>
@@ -69,7 +86,7 @@ dialog::backdrop{background:#10241dd3;backdrop-filter:blur(9px)}dialog h1{font:5
  <linearGradient id="olive" x2="1" y2="1"><stop stop-color="#b7bc74"/><stop offset="1" stop-color="#5b7751"/></linearGradient>
 </defs>
 <rect x="13" y="14" width="614" height="432" rx="58" fill="#c0c789" opacity=".09"/>
-<rect class="grain" width="640" height="475" fill="url(#fibres)"/>
+<rect id="stageGrain" class="grain" width="640" height="475" fill="url(#fibres)"/>
 <path d="M0 420Q161 386 319 409Q494 392 640 421L640 475H0Z" fill="#4e6147"/>
 <path d="M15 427 158 411 301 432 464 412 623 428 611 446 464 457 297 453 153 458 28 448Z" fill="#465441" stroke="#8e9b6d" stroke-width="2"/>
 <path d="m28 448 125 10 144-5 167 4 147-11M158 411l-5 47m148-26 -4 21m167-41 0 45" class="crease"/>
@@ -208,6 +225,7 @@ const words={
 };
 const state={lang:"ms",chapter:0,step:0,p:0,started:false,playing:false,sound:false,done:false,detail:null,returnRunning:false,seen:new Set(),raf:0,base:0,epoch:0,audioStart:0,audioReady:false,drawerPlaying:false};
 const reduce=matchMedia("(prefers-reduced-motion: reduce)");
+const phonePortrait=matchMedia("(max-width:620px) and (orientation:portrait)");
 const step=()=>story[state.chapter].steps[state.step];
 const times=()=>step()["t"+state.lang];
 const dur=()=>times()[1]-times()[0];
@@ -288,6 +306,36 @@ function mountLabels(){
    b.setAttribute("aria-controls","fact");b.onclick=()=>setDetail(id);
    line.setAttribute("class","leader");line.setAttribute("x1",bx);line.setAttribute("y1",by);line.setAttribute("x2",x);line.setAttribute("y2",y);line.setAttribute("visibility","hidden");
    $("marks").append(b);$("leaders").append(line);labelButton.set(id,b);leaderPaths.set(id,line);
+ }
+ layoutDiorama();
+}
+function layoutDiorama(){
+ const stage=$("stage"),art=$("art"),grain=$("stageGrain");
+ const {width,height}=art.getBoundingClientRect();
+ if(!width||!height)return;
+ const mobile=phonePortrait.matches, vw=mobile?570:640, vx=(640-vw)/2;
+ const vh=mobile?Math.max(475, height*vw/width):475, vy=(475-vh)/2;
+ art.setAttribute("viewBox",[vx,vy,vw,vh].join(" "));
+ if(mobile){
+   const scale=Math.min(width/vw,height/vh);
+   const offsetX=(width-vw*scale)/2,offsetY=(height-vh*scale)/2;
+   grain.setAttribute("x",vx-offsetX/scale);grain.setAttribute("y",vy-offsetY/scale);
+   grain.setAttribute("width",width/scale);grain.setAttribute("height",height/scale);
+   // Match xMidYMid meet, including the gutters on short portrait screens.
+   for(const [id,b] of labelButton){
+     const [, ,bx,by]=parts[id];
+     const cx=Math.max(width*.157,Math.min(width*.843,offsetX+(bx-vx)*scale));
+     b.style.left=(cx/width*100)+"%";
+     b.style.top=((offsetY+(by-vy)*scale)/height*100)+"%";
+     leaderPaths.get(id).setAttribute("x1",vx+(cx-offsetX)/scale);
+   }
+ }else{
+   grain.setAttribute("x",0);grain.setAttribute("y",0);grain.setAttribute("width",640);grain.setAttribute("height",475);
+   for(const [id,b] of labelButton){
+     const [, ,bx,by]=parts[id];
+     b.style.left=100*bx/640+"%";b.style.top=100*by/475+"%";
+     leaderPaths.get(id).setAttribute("x1",bx);
+   }
  }
 }
 const FLOWS=[[[["bite","M281 156Q314 151 340 168T381 180"],["saliva","M377 139Q370 146 348 163",0.07,0.6]],[["bolus","M381 180C406 228 390 263 398 317L402 394"]]],[[["mix","M352 77Q352 124 372 161C447 143 484 201 452 251Q423 306 359 299Q330 294 317 302"],["gastric","M460 195Q454 226 421 249",0.24,0.72]],[["chyme","M317 302C274 306 252 332 219 327Q183 325 186 375"]]],[[["chyme","M235 300Q229 275 253 263Q284 256 304 284Q320 304 296 325Q276 336 274 350"],["bile","M252 204Q250 241 270 264T304 302",0.06,0.76],["fat","M300 310Q289 332 274 348",0.67,1]],[["enzyme","M443 260Q406 278 372 282T304 302",0,0.64],["solute","M304 302Q311 319 284 340Q251 376 298 386T389 391",0.43,1]]],[[["solute","M143 233Q180 217 226 232"]],[["blood","M211 235Q241 227 263 222Q275 249 271 267Q263 287 257 317L257 357"],["lymph","M382 199Q346 209 321 217Q311 243 316 275Q324 320 318 360",0.1,1]],[["blood","M257 356Q318 385 363 345T444 226Q466 218 493 225Q520 246 506 295"]]],[[["residue","M237 340Q220 350 205 353L209 204Q208 135 261 135H396Q448 135 449 197L451 276"],["water","M309 135Q312 115 319 100",0.39,0.66],["water","M451 208Q472 203 490 197",0.68,0.95]],[["stool","M451 276Q457 332 412 351Q346 352 342 411L342 438"]]]], KINDS={"bite":["Food pieces","Cebisan makanan","#ffc776","chunk"],"saliva":["Saliva","Air liur","#9cddde","drop"],"bolus":["Bolus","Bolus","#ffc776","chunk"],"mix":["Bolus becomes chyme","Bolus menjadi kim","#ffc776","chunk"],"gastric":["Gastric juice","Jus gaster","#9cddde","drop"],"chyme":["Chyme","Kim","#f9ad75","drop"],"bile":["Bile","Hempedu","#c6e989","drop"],"fat":["Fat droplets","Titisan lemak","#ffdf96","cluster"],"enzyme":["Pancreatic juice","Jus pankreas","#ffe092","square"],"solute":["Digested nutrients","Nutrien tercerna","#fff0b1","cluster"],"blood":["To blood: sugars & amino acids","Ke darah: gula & asid amino","#ff9fa7","square"],"lymph":["To lymph: most fats","Ke limfa: kebanyakan lemak","#c6e989","drop"],"residue":["Residue becomes faeces","Sisa menjadi tinja","#f2b582","chunk"],"water":["Water absorbed","Air diserap","#a6e4f0","drop"],"stool":["Faeces","Tinja","#f2b582","chunk"]};
@@ -444,5 +492,8 @@ chapters.addEventListener("close",()=>{if(state.drawerPlaying&&!state.playing&&!
 gate.addEventListener("cancel",e=>e.preventDefault());
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&state.detail&&!chapters.open)closeDetail();});
 document.addEventListener("visibilitychange",()=>{if(document.hidden&&state.playing)pause();});
-syncText();gate.showModal();
+const viewportObserver=new ResizeObserver(layoutDiorama);
+viewportObserver.observe($("stage"));
+phonePortrait.addEventListener("change",layoutDiorama);
+syncText();layoutDiorama();gate.showModal();
 </script></body></html>
