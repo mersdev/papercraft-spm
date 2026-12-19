@@ -3,7 +3,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Satu Nafas · Biologi Tingkatan 4</title>
 <meta name="description" content="An interactive papercraft journey through breathing and the exchange of gases, for KSSM Form 4 Biology Chapter 8.">
-<meta name="theme-color" content="#142923"><link rel="stylesheet" href="style.css?v=breath-imagegen-1">
+<meta name="theme-color" content="#142923"><link rel="stylesheet" href="style.css?v=breath-layers-1">
 </head><body>
 <main id="app" data-phase="opening">
  <header>
@@ -21,6 +21,7 @@
   <div class="legend" id="legend" hidden><span class="is-o" id="legendO">Oksigen</span><span class="is-c" id="legendC">Karbon dioksida</span></div>
  </section>
  <section class="story" aria-label="Story instructions and captions">
+  <div id="breathing-options" class="animal-options" role="group" aria-label="Compare breathing" hidden><button type="button" id="compareIn" aria-pressed="false">Tarik nafas</button><button type="button" id="compareOut" aria-pressed="true">Hembus nafas</button></div>
   <div id="animal-options" class="animal-options" hidden></div>
   <div class="reading"><p id="prompt" hidden></p><p id="caption" aria-live="polite"></p><p id="tip" role="status"></p></div>
   <div class="controls">
@@ -41,5 +42,5 @@
 <dialog id="menu" aria-labelledby="menuTitle"><div class="dialog-head"><div><p class="kicker" id="menuTag"></p><h2 id="menuTitle"></h2></div><button type="button" data-close></button></div><div id="chapterList"></div></dialog>
 <dialog id="note" aria-labelledby="noteTitle"><div class="dialog-head"><div><p class="kicker" id="noteTag"></p><h2 id="noteTitle"></h2></div><button type="button" data-close></button></div><p id="noteBody"></p></dialog>
 <noscript>Hidupkan JavaScript untuk memainkan cerita. Enable JavaScript to use the interactive lesson.</noscript>
-<script type="module" src="app.js?v=breath-imagegen-1"></script>
+<script type="module" src="app.js?v=breath-layers-1"></script>
 </body></html>

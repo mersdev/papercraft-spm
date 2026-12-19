@@ -291,6 +291,15 @@ main.inspecting #flowArrow{display:none}
  main.is-playing .stage{height:clamp(255px,58svh,540px)}
 }
 
+
+/* Independent ImageGen cutouts; SVG remains the diagram's interaction layer. */
+.stage,.stage[data-camera=detail] #art{background:transparent}
+.stage{background:#975d66 url("heart-stage-paper.webp?v=2") center / cover no-repeat}
+#art{background:transparent!important}
+#art .organ-name{fill:#fff0cf;paint-order:stroke fill;stroke:#63404a;stroke-width:3px;stroke-linejoin:round}
+#art #lung image,#art #bodyArt image{filter:drop-shadow(0 8px 9px #4426316e)}
+#moving #cell{filter:drop-shadow(0 0 1.8px #ffebc9) drop-shadow(0 1px 1px #39223f)}
+#moving.is-impulse #cell{filter:sepia(1) saturate(3.5) brightness(1.45) drop-shadow(0 0 3px #fff1b0)}
 </style>
 </head><body><main id="theatre">
 <header class="filmHead"><div class="scene-heading"><p class="eyeline" id="sceneCount">Babak 01 / 05</p><h2 id="sceneName">Kembali ke jantung</h2></div><div class="filmTools"><button id="languageToggle" aria-label="Tukar ke Bahasa Inggeris" class="languageSwitch" type="button" lang="ms"><span class="lang-full">Tukar ke Bahasa Inggeris</span><span class="lang-code" aria-hidden="true">EN</span></button><button type="button" id="chapterMenu" aria-haspopup="dialog"><span id="chapterWord">Babak</span> <span id="chapterTotal">1 / 5</span></button><button id="sound" type="button" aria-pressed="false" aria-label="Hidupkan suara"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="speaker" d="M3 8h4l5-4v16l-5-4H3z"/><path class="sound-wave" d="M15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/><path class="sound-x" d="m16 9 6 6m0-6-6 6"/></svg></button></div></header>
@@ -300,38 +309,13 @@ main.inspecting #flowArrow{display:none}
 <div class="stage" id="stage"><span class="plate" id="plate">Diorama kertas · model ringkas</span>
 <svg id="art" viewBox="0 0 900 440" role="img" aria-labelledby="artTitle artDesc">
 <desc id="artTitle">Diorama peredaran darah manusia</desc><desc id="artDesc">Peparu di kiri, jantung di tengah dan tisu badan di kanan. Laluan biru dan merah menunjukkan aliran darah; laluan emas ialah impuls elektrik. Warna biru digunakan sebagai kod rajah sahaja.</desc>
-<defs>
-<pattern id="fibres" width="13" height="13" patternUnits="userSpaceOnUse"><path d="M2 3l2 1m4 6 3-2m-1-7 1 1" stroke="#663f46" stroke-width=".45" opacity=".26"/></pattern>
-<linearGradient id="desk" x2="0" y2="1"><stop stop-color="#f6e2c3"/><stop offset="1" stop-color="#e3ad9f"/></linearGradient>
-<linearGradient id="plum" x2=".6" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#ce6573"/><stop offset="1" stop-color="#7d3459"/></linearGradient>
-<linearGradient id="pink" x2=".8" y2="1"><stop stop-color="#f5a191"/><stop offset="1" stop-color="#bf5e76"/></linearGradient>
-<linearGradient id="blue" x2="1" y2="1"><stop stop-color="#a5bce0"/><stop offset="1" stop-color="#55719b"/></linearGradient>
-<filter id="paperShadow" x="-.24" y="-.24" width="1.48" height="1.62"><feDropShadow dx="0" dy="7" stdDeviation="3" flood-color="#4b2640" flood-opacity=".32"/></filter>
-</defs>
-<rect class="mat-fibres" aria-hidden="true" width="900" height="440" fill="url(#fibres)"/><rect class="paper-ground" width="900" height="440" rx="136" fill="url(#desk)"/><rect class="paper-fibres" width="900" height="440" rx="136" fill="url(#fibres)"/>
-<g aria-hidden="true" class="paper">
-<path d="M22 389 126 350 274 359 450 330 618 356 785 350 878 390 845 414 700 420 449 411 193 421 42 413Z" fill="#bd8b83"/>
-<path d="M22 379 126 340 274 349 450 320 618 346 785 340 878 380 845 404 700 410 449 401 193 411 42 403Z" fill="#f1d3aa" stroke="#b28b6a" stroke-width="2"/>
-<path d="m42 403 150-11 257 9 252-9 144 12M450 321l-1 80M126 340l66 52m593-52-85 52" stroke="#b68a7a" stroke-dasharray="5 5" fill="none"/>
+<g id="lung" class="organ">
+ <image href="heart-lungs-paper.webp?v=2" x="65" y="102" width="222" height="220" preserveAspectRatio="xMidYMid meet" aria-hidden="true"/>
+ <text x="176" y="338" text-anchor="middle" class="ink organ-name" id="artLungs">PEPARU</text>
 </g>
-<g id="lung" class="organ paper">
-<path d="m164 149-24-14-42 34-24 58-2 43 28 31 46-13 18-30Zm27 0 24-14 42 34 25 58 2 43-29 31-46-13-18-30Z" fill="url(#pink)" class="rim"/>
-<path d="m140 135-13 79-53 13 24-58zM215 135l13 79 54 13-25-58z" fill="#fbb7a2"/>
-<path d="m127 214-27 87 46-13 18-30zM228 214l27 87-46-13-18-30z" fill="#a75278"/>
-<path d="m177 110 0 69-21 26-20 5m41-31 23 26 19 5m-64-6-22 32m67-32 22 32" fill="none" stroke="#743954" stroke-width="13" stroke-linecap="round"/>
-<path d="m176 109 0 68-20 25-21 5m41-30 24 25 20 5m-65-4-21 31m66-31 22 31" fill="none" stroke="#ffd1b0" stroke-width="8" stroke-linecap="round"/>
-<path d="m127 214 13-79m88 79-13-79m13 79 27 87m-128-87-27 87" class="fold"/>
-<path d="m95 306 137 0 19 16-17 15H95l-15-15Z" fill="#faf0cf" stroke="#9b6e7a"/>
-<text x="164" y="328" text-anchor="middle" class="ink" id="artLungs">PEPARU</text>
-</g>
-<g id="bodyArt" class="organ paper">
-<path d="m626 194 66-52 106 2 52 55-3 63-58 44-107-2-54-52Z" fill="#b77676" stroke="#653754" stroke-width="2"/>
-<path d="m626 183 66-52 106 2 52 55-3 63-58 44-107-2-54-52Z" fill="#f9c787" class="rim"/>
-<path d="m626 183 93 10-37 100-54-52z" fill="#edab77"/><path d="m798 133-37 47-42 13 70 102 58-44 3-63z" fill="#dc8d76"/>
-<g fill="#f6dfb3" stroke="#a75366" stroke-width="2">
-<path d="m670 205 14-9 15 9v16l-15 9-14-9Z"/><path d="m707 235 15-9 15 9v16l-15 9-15-9Z"/><path d="m755 200 15-9 15 9v16l-15 9-15-9Z"/><path d="m789 237 14-9 15 9v16l-15 9-14-9Z"/><path d="m777 159 14-9 15 9v16l-15 9-14-9Z"/>
-</g><path d="m719 193 42-13 37-47m-79 60-37 100m37-100 70 102" class="fold"/>
-<path d="m666 305 145 0 18 17-18 15H666l-15-15Z" fill="#faf0cf" stroke="#9b6e7a"/><text x="739" y="328" text-anchor="middle" class="ink" id="artBody">TISU BADAN</text>
+<g id="bodyArt" class="organ">
+ <image href="heart-tissues-paper.webp?v=2" x="622" y="120" width="245" height="198" preserveAspectRatio="xMidYMid meet" aria-hidden="true"/>
+ <text x="744" y="338" text-anchor="middle" class="ink organ-name" id="artBody">TISU BADAN</text>
 </g>
 <g id="heart" class="organ">
  <image href="heart-cutaway.webp?v=imagegen-1" x="288" y="16" width="324" height="389" preserveAspectRatio="none" clip-path="url(#heartArtEdge)" aria-hidden="true"/>
@@ -341,8 +325,8 @@ main.inspecting #flowArrow{display:none}
 <g id="routes" aria-hidden="true">
 <path id="back" class="route low" d="M746 264C764 341 692 399 583 417C462 438 278 426 270 339C257 224 253 91 290 68Q333 44 391 60C387 89 377 119 386 145Q399 162 399 205"/>
 <path id="right" class="route low" d="M399 205Q409 228 406 252Q407 275 424 302"/>
-<path id="toLungs" class="route low" d="M424 302C435 276 421 239 426 198Q435 146 421 127Q409 114 401 113C328 111 265 162 221 204Q197 231 177 243"/>
-<path id="fromLungs" class="route high" d="M177 243C198 203 207 160 240 132C332 46 510 19 578 106Q604 136 575 151Q549 151 535 161Q511 168 488 177"/>
+<path id="toLungs" class="route low" d="M424 302C435 276 421 239 426 198Q435 146 421 127Q409 114 401 113C328 111 265 162 221 204Q197 231 153 243"/>
+<path id="fromLungs" class="route high" d="M153 243C178 203 207 160 240 132C332 46 510 19 578 106Q604 136 575 151Q549 151 535 161Q511 168 488 177"/>
 <path id="left" class="route high" d="M488 177Q506 204 508 233Q516 254 516 281"/>
 <path id="toBody" class="route high" d="M516 281C542 252 510 218 485 181C465 149 459 116 475 94Q500 62 528 70C651 42 738 131 746 264"/>
 <path id="sa" class="trace" d="M375 157Q394 149 414 166Q436 192 443 222"/>
@@ -350,13 +334,16 @@ main.inspecting #flowArrow{display:none}
 <path id="his" class="trace" d="M447 234Q458 257 474 292L486 333"/>
 <path id="pur" class="trace" d="M486 333Q507 339 534 315Q548 294 553 271"/>
 <path id="purRight" class="trace" d="M486 333Q452 334 424 312L399 278"/>
-<path id="lungs" class="route high" d="M171 244q6-14 10 0q-5 12-10 0"/>
+<path id="lungs" class="route high" d="M148 244q6-14 10 0q-5 12-10 0"/>
 <circle id="saMark" cx="375" cy="157" r="9" fill="#ffdb86" stroke="#80471a" stroke-width="3" opacity="0"/>
 <circle id="avMark" cx="444" cy="226" r="9" fill="#ffdb86" stroke="#80471a" stroke-width="3" opacity="0"/>
-<ellipse id="gas" class="gas" cx="176" cy="244" rx="50" ry="32" fill="none" stroke="#fdecbd" stroke-width="4" stroke-dasharray="4 6" opacity="0"/>
+<ellipse id="gas" class="gas" cx="153" cy="244" rx="50" ry="32" fill="none" stroke="#fdecbd" stroke-width="4" stroke-dasharray="4 6" opacity="0"/>
 </g>
 <path id="flowTrail"/><path id="flowArrow" d="M-5-6 9 0-5 6-2 0Z" aria-hidden="true"/><ellipse id="focusHalo" rx="16" ry="11"/>
-<g id="moving" aria-hidden="true" opacity="0"><ellipse rx="13" ry="10" fill="#38274a" opacity=".35" cy="5"/><path d="M-13-2 -7-10 6-10 13-2 10 8 0 11-10 8Z" id="cell" fill="#a93957" stroke="#fff1cb" stroke-width="2"/><path d="M-6-2 0-5 6-2 4 3-4 3Z" fill="#fff1cb" opacity=".55"/></g>
+<g id="moving" aria-hidden="true" opacity="0">
+ <defs><clipPath id="cellPaperEdge"><ellipse cx="-.45" cy=".2" rx="15.3" ry="11.4"/></clipPath></defs>
+ <image id="cell" href="heart-cell-paper.webp?v=2" x="-23" y="-15.3" width="46" height="30.6" clip-path="url(#cellPaperEdge)"/>
+</g>
 
 <g id="inspectLayer" role="group" aria-label="Explore the anatomy"></g></svg>
 <div id="pointButtons">
@@ -453,7 +440,7 @@ function updateSoundLabel(){
   s.setAttribute("aria-label",label);s.title=label;
 }
 
-const POI_DATA={"cave":[383,108,349,77,"Vena kava","Vena cava","Membawa darah kurang oksigen dari badan ke atrium kanan.","Carries blood low in oxygen from the body to the right atrium.","back"],"ra":[398,205,377,190,"Atrium kanan","Right atrium","Ruang atas kanan menerima darah dari badan. Darah seterusnya melalui injap trikuspid.","This upper chamber receives blood from the body. Blood then flows through the tricuspid valve.","right"],"tri":[406,251,277,241,"Injap trikuspid","Tricuspid valve","Membuka laluan dari atrium kanan ke ventrikel kanan dan menghalang aliran balik.","Lets blood travel from the right atrium to the right ventricle and prevents backflow.","right"],"rv":[422,295,395,314,"Ventrikel kanan","Right ventricle","Mengepam darah kurang oksigen ke peparu melalui arteri pulmonari.","Pumps blood low in oxygen to the lungs through the pulmonary artery.","toLungs"],"pulmA":[417,114,301,205,"Arteri pulmonari","Pulmonary artery","Arteri ini membawa darah keluar dari jantung ke peparu, walaupun darah itu kurang oksigen.","This artery carries blood away from the heart to the lungs, even though the blood is low in oxygen.","toLungs"],"lungs":[174,233,163,240,"Peparu","Lungs","Di peparu, oksigen masuk ke dalam darah dan karbon dioksida keluar daripada darah.","In the lungs, oxygen enters the blood and carbon dioxide leaves it.","lungs"],"pvein":[574,152,380,86,"Vena pulmonari","Pulmonary veins","Membawa darah kaya oksigen dari peparu ke atrium kiri.","Carry oxygen-rich blood from the lungs to the left atrium.","fromLungs"],"la":[488,174,519,184,"Atrium kiri","Left atrium","Ruang atas kiri menerima darah kaya oksigen dari peparu.","This upper chamber receives oxygen-rich blood from the lungs.","left"],"bic":[506,232,614,219,"Injap bikuspid","Bicuspid valve","Membuka laluan dari atrium kiri ke ventrikel kiri dan menghalang aliran balik.","Lets blood travel from the left atrium to the left ventricle and prevents backflow.","left"],"lv":[518,281,510,309,"Ventrikel kiri","Left ventricle","Dinding ototnya lebih tebal kerana ia mengepam darah ke seluruh badan pada tekanan lebih tinggi.","Its muscle wall is thicker because it pumps blood around the body at higher pressure.","toBody"],"aorta":[501,79,524,101,"Aorta","Aorta","Arteri utama yang membawa darah kaya oksigen dari ventrikel kiri ke badan.","The main artery carrying oxygen-rich blood from the left ventricle to the body.","toBody"],"body":[746,264,753,248,"Tisu badan","Body tissues","Oksigen bergerak dari kapilari ke sel badan. Darah kembali ke jantung melalui vena.","Oxygen moves from capillaries to body cells. Blood returns to the heart through veins.","toBody"],"sa":[375,157,367,157,"Nodus SA","SA node","Perentak semula jadi jantung. Nodus SA memulakan impuls yang membuatkan atrium mengecut.","The heart’s natural pacemaker starts the signal that makes the atria contract.","sa"],"av":[444,226,515,207,"Nodus AV","AV node","Melambatkan impuls seketika supaya ventrikel sempat diisi dengan darah.","Briefly delays the signal to give the ventricles time to fill with blood.","av"],"his":[471,286,354,305,"Berkas His","Bundle of His","Menyalurkan impuls ke arah bahagian bawah jantung melalui cabang berkas.","Carries the electrical signal down towards the tip of the heart through its branches.","his"],"pur":[532,315,545,328,"Gentian Purkinje","Purkinje fibres","Menyebarkan impuls pada dinding ventrikel supaya ventrikel boleh mengecut dan mengepam.","Spread the signal through the ventricular walls so the ventricles contract and pump.","pur"],"sep":[457,271,657,250,"Septum","Septum","Dinding ini memisahkan bahagian kanan dan kiri jantung.","This wall separates the right and left sides of the heart.",null]};
+const POI_DATA={"cave":[383,108,349,77,"Vena kava","Vena cava","Membawa darah kurang oksigen dari badan ke atrium kanan.","Carries blood low in oxygen from the body to the right atrium.","back"],"ra":[398,205,377,190,"Atrium kanan","Right atrium","Ruang atas kanan menerima darah dari badan. Darah seterusnya melalui injap trikuspid.","This upper chamber receives blood from the body. Blood then flows through the tricuspid valve.","right"],"tri":[406,251,277,241,"Injap trikuspid","Tricuspid valve","Membuka laluan dari atrium kanan ke ventrikel kanan dan menghalang aliran balik.","Lets blood travel from the right atrium to the right ventricle and prevents backflow.","right"],"rv":[422,295,395,314,"Ventrikel kanan","Right ventricle","Mengepam darah kurang oksigen ke peparu melalui arteri pulmonari.","Pumps blood low in oxygen to the lungs through the pulmonary artery.","toLungs"],"pulmA":[417,114,301,205,"Arteri pulmonari","Pulmonary artery","Arteri ini membawa darah keluar dari jantung ke peparu, walaupun darah itu kurang oksigen.","This artery carries blood away from the heart to the lungs, even though the blood is low in oxygen.","toLungs"],"lungs":[153,243,163,240,"Peparu","Lungs","Di peparu, oksigen masuk ke dalam darah dan karbon dioksida keluar daripada darah.","In the lungs, oxygen enters the blood and carbon dioxide leaves it.","lungs"],"pvein":[574,152,380,86,"Vena pulmonari","Pulmonary veins","Membawa darah kaya oksigen dari peparu ke atrium kiri.","Carry oxygen-rich blood from the lungs to the left atrium.","fromLungs"],"la":[488,174,519,184,"Atrium kiri","Left atrium","Ruang atas kiri menerima darah kaya oksigen dari peparu.","This upper chamber receives oxygen-rich blood from the lungs.","left"],"bic":[506,232,614,219,"Injap bikuspid","Bicuspid valve","Membuka laluan dari atrium kiri ke ventrikel kiri dan menghalang aliran balik.","Lets blood travel from the left atrium to the left ventricle and prevents backflow.","left"],"lv":[518,281,510,309,"Ventrikel kiri","Left ventricle","Dinding ototnya lebih tebal kerana ia mengepam darah ke seluruh badan pada tekanan lebih tinggi.","Its muscle wall is thicker because it pumps blood around the body at higher pressure.","toBody"],"aorta":[501,79,524,101,"Aorta","Aorta","Arteri utama yang membawa darah kaya oksigen dari ventrikel kiri ke badan.","The main artery carrying oxygen-rich blood from the left ventricle to the body.","toBody"],"body":[746,264,753,248,"Tisu badan","Body tissues","Oksigen bergerak dari kapilari ke sel badan. Darah kembali ke jantung melalui vena.","Oxygen moves from capillaries to body cells. Blood returns to the heart through veins.","toBody"],"sa":[375,157,367,157,"Nodus SA","SA node","Perentak semula jadi jantung. Nodus SA memulakan impuls yang membuatkan atrium mengecut.","The heart’s natural pacemaker starts the signal that makes the atria contract.","sa"],"av":[444,226,515,207,"Nodus AV","AV node","Melambatkan impuls seketika supaya ventrikel sempat diisi dengan darah.","Briefly delays the signal to give the ventricles time to fill with blood.","av"],"his":[471,286,354,305,"Berkas His","Bundle of His","Menyalurkan impuls ke arah bahagian bawah jantung melalui cabang berkas.","Carries the electrical signal down towards the tip of the heart through its branches.","his"],"pur":[532,315,545,328,"Gentian Purkinje","Purkinje fibres","Menyebarkan impuls pada dinding ventrikel supaya ventrikel boleh mengecut dan mengepam.","Spread the signal through the ventricular walls so the ventricles contract and pump.","pur"],"sep":[457,271,657,250,"Septum","Septum","Dinding ini memisahkan bahagian kanan dan kiri jantung.","This wall separates the right and left sides of the heart.",null]};
 
 const poi=POI_DATA;
 // Positions are tied to distance along each drawn route, not to chapter numbers.
@@ -822,8 +809,7 @@ function render(t){
   const phase=Math.sin(Math.PI*pct);
   stage.classList.toggle("atrial",!reduced.matches&&scene===3&&line.rails[0]==="sa"&&pct>.53);
   stage.classList.toggle("ventricular",!reduced.matches&&scene===3&&line.rails.includes("pur")&&pct>.65);
-  const pigment=electrical?"#ffcc69":"#b32f50";
-  $("cell").setAttribute("fill",pigment);
+  cell.classList.toggle("is-impulse",electrical);
   cell.setAttribute("opacity",String(.83+phase*.17));
   cell.setAttribute("transform","translate("+spot.x+" "+spot.y+")"+(electrical?" scale(.76)":""));
   if(focus)keepLabel(focus);else markLabels(null);

@@ -93,11 +93,9 @@ header{padding-inline:clamp(13px,3vw,28px)}
 .line-tip.active{fill:#ffdf83;stroke-width:1.25}
 .flow-trail{stroke-width:5;opacity:.98}
 
-#stage[data-illustrated=true]{background:#173329}
-#stage[data-illustrated=true] #art > :is(rect,path):not(#stageGrain){visibility:hidden}
-#stage[data-illustrated=true] #stageGrain{opacity:0}
-#stage[data-illustrated=true] .mark:not([aria-expanded=true]){background:#ffe2a4;color:#253326;border-color:#edc688;box-shadow:0 4px 6px #14231da8}
-#stage[data-illustrated=true] .mark.active,#stage[data-illustrated=true] .mark[aria-expanded=true]{background:#fff3c8;color:#1b2e25;outline:2px solid #ffdf99;outline-offset:2px}
+#stage{background:#173329 url("../biology-spm-lungs/assets/stage-imagegen.webp?v=layers-1") center / cover no-repeat}
+#stage .mark:not([aria-expanded=true]){background:#ffe2a4;color:#253326;border-color:#edc688;box-shadow:0 4px 6px #14231da8}
+#stage .mark.active,#stage .mark[aria-expanded=true]{background:#fff3c8;color:#1b2e25;outline:2px solid #ffdf99;outline-offset:2px}
 </style></head><body>
 <main id="story">
 <header><div><p class="kicker" id="chapterMeta">BIOLOGI SPM · BAB 9</p><h2 id="sceneTitle">Jejak Satu Suapan</h2></div><div id="tools" hidden><button id="lang" aria-label="Tukar ke Bahasa Inggeris" type="button" lang="ms"><span class="lang-full">Tukar ke Bahasa Inggeris</span><span class="lang-code" aria-hidden="true">EN</span></button><button id="chapterBtn" type="button" aria-haspopup="dialog">Babak 1 / 5</button><button id="sound" type="button" aria-label="Hidupkan suara">♪</button></div></header>
@@ -105,28 +103,7 @@ header{padding-inline:clamp(13px,3vw,28px)}
 <svg id="art" viewBox="0 0 640 475" role="img" aria-label="Keratan rentas papercraft sistem pencernaan">
 <defs>
  <filter id="paperShadow" x="-.18" y="-.18" width="1.36" height="1.42"><feDropShadow dx="1" dy="6" stdDeviation="3.8" flood-color="#122721" flood-opacity=".69"/></filter>
- <pattern id="fibres" width="13" height="11" patternUnits="userSpaceOnUse"><path d="m2 3 2 1m5 2 2-1m-7 4 3-1" stroke="#e4e6b9" stroke-width=".4" fill="none"/></pattern>
- <linearGradient id="paper" x2="0" y2="1"><stop stop-color="#f0d59b"/><stop offset="1" stop-color="#bc835e"/></linearGradient>
- <linearGradient id="flesh" x2=".8" y2="1"><stop stop-color="#d99e7c"/><stop offset="1" stop-color="#a85956"/></linearGradient>
- <linearGradient id="red" x2="1" y2="1"><stop stop-color="#bd715f"/><stop offset="1" stop-color="#7f424b"/></linearGradient>
- <linearGradient id="olive" x2="1" y2="1"><stop stop-color="#b7bc74"/><stop offset="1" stop-color="#5b7751"/></linearGradient>
-
- <radialGradient id="matGlow" cx=".46" cy=".42" r=".74"><stop stop-color="#728963" stop-opacity=".32"/><stop offset="1" stop-color="#102a21" stop-opacity="0"/></radialGradient>
- <linearGradient id="liverFold" x1="0" y1="0" x2="1" y2=".98"><stop stop-color="#f39f7c"/><stop offset=".46" stop-color="#cd795c"/><stop offset="1" stop-color="#934d45"/></linearGradient>
- <linearGradient id="liverInner" x2=".8" y2="1"><stop stop-color="#a2504a"/><stop offset="1" stop-color="#753d3a"/></linearGradient>
- <linearGradient id="gutRim" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffc6a0"/><stop offset=".5" stop-color="#e69878"/><stop offset="1" stop-color="#b66251"/></linearGradient>
- <linearGradient id="gutWall" x1="0" y1="0" x2=".9" y2="1"><stop stop-color="#934c43"/><stop offset=".53" stop-color="#b9614e"/><stop offset="1" stop-color="#713c39"/></linearGradient>
- <linearGradient id="pancFold" x1="0" y1="0" x2=".88" y2="1"><stop stop-color="#f9d897"/><stop offset=".6" stop-color="#dda565"/><stop offset="1" stop-color="#ac6e46"/></linearGradient>
- <pattern id="organFibres" width="17" height="13" patternUnits="userSpaceOnUse"><path d="M1 3l2 .8m8-2 3 1m-9 5 2-1m6 6 2-1m-12 1 1.5 1" stroke="#ffeed0" stroke-width=".48" opacity=".55" fill="none"/></pattern>
- <path id="liverCutout" d="M126 101Q151 52 235 42C305 27 386 53 462 69Q508 81 543 112C502 125 456 148 422 165Q359 181 326 209Q280 233 239 204Q210 189 160 175Q125 161 126 101Z"/>
- <path id="gutChannel" d="M268 247C221 228 178 250 166 294C155 334 173 365 217 387C258 411 322 406 373 392Q465 363 510 398Q535 420 529 452"/>
- <path id="pancreasCutout" d="M226 316Q234 297 261 285C320 266 395 247 461 237Q506 226 533 240Q528 251 515 259Q485 281 438 288Q377 299 338 318Q311 341 275 353Q248 358 235 347Q220 339 226 316Z"/>
-</defs>
-<rect x="0" y="0" width="640" height="475" rx="74" fill="url(#matGlow)"/>
-<rect id="stageGrain" class="grain" width="640" height="475" fill="url(#fibres)"/>
-<path d="M0 420Q161 386 319 409Q494 392 640 421L640 475H0Z" fill="#4e6147"/>
-<path d="M15 427 158 411 301 432 464 412 623 428 611 446 464 457 297 453 153 458 28 448Z" fill="#465441" stroke="#8e9b6d" stroke-width="2"/>
-<path d="m28 448 125 10 144-5 167 4 147-11M158 411l-5 47m148-26 -4 21m167-41 0 45" class="crease"/>
+ </defs>
 <!-- 01 Mouth and oesophagus: profile cutaway, food travels posteriorly. -->
 <g class="scene on" id="s0"><image href="mouth-imagegen.webp?v=1" x="120" y="12" width="400" height="449" preserveAspectRatio="none" aria-hidden="true"/></g>
 <!-- 02 Stomach and outlet. -->
@@ -136,38 +113,9 @@ header{padding-inline:clamp(13px,3vw,28px)}
  <image href="bile-pancreas-imagegen.webp?v=1" x="120" y="14" width="400" height="435" preserveAspectRatio="none" aria-hidden="true"/>
 </g>
 <!-- 04 Small intestine lining and villus, with liver and cells. -->
-<g class="scene" id="s3"><g transform="translate(345 245) scale(1.1) translate(-345 -245)">
-<path d="M160 365Q191 354 219 375Q243 324 234 278Q225 250 227 229Q229 204 242 173Q250 132 278 117Q313 106 332 134Q349 150 355 182Q365 203 364 234Q357 274 371 307Q384 342 406 365L427 418 167 419Z" class="paper rim" fill="url(#flesh)"/>
-<path d="M236 256Q243 227 247 199Q254 153 278 136Q313 126 334 158Q345 182 345 209Q341 243 356 279L367 355 249 357 251 308Z" fill="#dba17a"/>
-<path d="M226 353Q246 337 244 300Q236 248 241 218Q243 177 269 144Q290 120 318 131Q336 139 344 167Q356 198 350 231Q348 269 367 305Q372 342 397 366" fill="none" stroke="#ffdf9f" stroke-width="4"/>
-<path d="M257 361Q240 323 266 286Q287 262 269 218Q250 187 280 166Q304 152 317 170Q331 189 320 212Q300 244 300 266Q301 298 281 321L271 360" fill="none" stroke="#9d404f" stroke-width="9" stroke-linecap="round"/>
-<path d="M261 361Q244 320 268 291Q288 266 274 239" fill="none" stroke="#e88972" stroke-width="2" stroke-linecap="round"/>
-<path d="M318 365Q325 331 318 299Q306 266 316 237Q326 212 322 194" fill="none" stroke="#a4bf70" stroke-width="12" stroke-linecap="round"/>
-<path d="M318 365Q325 331 318 299Q306 266 316 237Q326 212 322 194" fill="none" stroke="#e0e5a4" stroke-width="3" stroke-linecap="round"/>
-<path d="M425 199Q460 162 508 187L516 215 493 238 462 243 430 228Z" fill="url(#red)" class="paper rim"/>
-<path d="M455 201l8 34m14-48 14 46m-36-28 35 11" class="crease"/>
-<path d="M467 295 484 282 503 289 508 308 493 322 471 318ZM509 289 527 275 546 283 548 300 534 313 512 308ZM516 319 535 312 552 322 554 341 536 352 516 342Z" fill="#bd9970" class="paper rim"/>
-<path d="M145 233h31m-16-12 14 12-14 11m213-19 36-3m-17-8 18 8-15 11" stroke="#efcb8d" stroke-width="2" fill="none" opacity=".7"/>
-<g aria-hidden="true">
- <path d="M219 375Q230 335 220 298Q212 259 220 224Q230 171 248 141Q262 119 279 114Q311 104 334 126Q351 145 361 182Q374 218 368 244Q359 281 379 320Q391 345 409 368" fill="none" stroke="#ffd299" stroke-width="2.5" stroke-dasharray="2 4"/>
- <path d="M269 335Q256 312 274 287Q293 260 282 223Q274 206 269 197M301 163Q313 175 304 195Q296 211 301 236M282 294Q298 300 312 309" fill="none" stroke="#e27f83" stroke-width="3" stroke-linecap="round"/>
- <path d="M257 356Q318 385 363 345T444 226M499 226Q520 250 505 295" fill="none" stroke="#d48b91" stroke-width="3" stroke-dasharray="5 5" opacity=".73"/>
- </g>
-</g></g>
-<!-- 05 Large intestine and rectum. -->
-<g class="scene" id="s4"><g transform="translate(327 256) scale(1.13) translate(-327 -256)">
-<path d="M205 356 209 204Q208 135 261 135H396Q448 135 449 197L451 276Q457 332 412 351Q346 352 342 411L342 438" fill="none" stroke="#75474a" stroke-width="66" stroke-linecap="round" class="paper"/>
-<path d="M205 356 209 204Q208 135 261 135H396Q448 135 449 197L451 276Q457 332 412 351Q346 352 342 411L342 438" fill="none" stroke="#cc866c" stroke-width="53" stroke-linecap="round"/>
-<path d="M205 356 209 204Q208 135 261 135H396Q448 135 449 197L451 276Q457 332 412 351Q346 352 342 411L342 438" fill="none" stroke="#e8a17b" stroke-width="37" stroke-linecap="round" stroke-dasharray="13 6"/>
-<path d="M212 373q-6 18 6 31" stroke="#c4846a" stroke-width="12" fill="none" stroke-linecap="round"/>
-<path d="M310 200Q263 204 271 236Q294 263 383 225Q411 245 377 273Q339 283 278 276Q259 298 294 320Q314 336 363 308" class="paper" stroke="#9c645d" stroke-width="22" fill="none" stroke-linecap="round" opacity=".50"/>
-<path d="M317 418Q337 428 365 419" fill="none" stroke="#ffd2a0" stroke-width="2" class="crease"/>
-<ellipse cx="342" cy="438" rx="18" ry="8" fill="#955951" stroke="#ffd2a0" stroke-width="2"/>
-<g aria-hidden="true" fill="none" stroke="#efb28b" stroke-linecap="round" opacity=".8">
- <path d="M184 316l43 0m-42-38 44 0m-43-42 45 0m10-83 18-39m31 42v-43m43 43v-43m43 44v-44m33 49 21-36m-4 80h47m-45 42h45m-41 42 44 11m-66 20 18 32m-63-17 7 33"/>
- <path d="M226 337Q253 349 271 316" stroke="#e8b18c" stroke-width="7"/>
- </g>
-</g></g>
+<g class="scene" id="s3"><image href="villus-imagegen.webp?v=1" x="108" y="25.5" width="424" height="424" preserveAspectRatio="none" aria-hidden="true"/></g>
+<!-- 05 Large intestine, rectum and outlet. -->
+<g class="scene" id="s4"><image href="large-intestine-imagegen.webp?v=1" x="108" y="25.5" width="424" height="424" preserveAspectRatio="none" aria-hidden="true"/></g>
 <g id="motion" aria-hidden="true"></g>
 <g id="leaders" aria-hidden="true"></g>
 </svg>
@@ -196,21 +144,20 @@ const parts={
  "gall":[224,190,151,155,"Gallbladder","Pundi hempedu","It stores bile and releases it into the duodenum.","Pundi hempedu menyimpan hempedu dan melepaskannya ke dalam duodenum."],
  "pancreas":[383,282,490,216,"Pancreas","Pankreas","The pancreas supplies digestive enzymes to the duodenum.","Pankreas membekalkan enzim pencernaan ke dalam duodenum."],
  "duodenum":[328,375,159,410,"Duodenum","Duodenum","The first part of the small intestine receives chyme, bile and pancreatic juice.","Bahagian pertama usus kecil menerima kim, hempedu dan jus pankreas."],
- "villus":[259,172,97,135,"Villus","Vilus","Many tiny projections give the small intestine more surface for absorption.","Unjuran kecil yang banyak menambah luas permukaan usus kecil untuk penyerapan."],
- "blood":[256,269,97,257,"Blood capillaries","Kapilari darah","Glucose and amino acids enter the capillaries and travel to the liver.","Glukosa dan asid amino masuk ke kapilari dan bergerak ke hati."],
- "lacteal":[319,261,96,365,"Lacteal","Lakteal","This lymph capillary carries most absorbed fats away from the villus.","Kapilari limfa ini membawa kebanyakan lemak yang diserap keluar dari vilus."],
- "livercells":[470,211,544,132,"Liver","Hati","The liver processes absorbed nutrients, and can store excess glucose as glycogen.","Hati memproses nutrien yang diserap dan boleh menyimpan glukosa berlebihan sebagai glikogen."],
- "bodycells":[511,303,544,381,"Body cells","Sel badan","Cells take up and use nutrients. For example, they can use glucose for respiration.","Sel mengambil dan menggunakan nutrien. Sebagai contoh, sel menggunakan glukosa untuk respirasi."],
- "colon":[443,186,553,144,"Large intestine","Usus besar","Water leaves the remaining material through the wall of the colon. As the material loses water, it becomes more solid.","Air meninggalkan sisa makanan melalui dinding kolon. Apabila sisa kehilangan air, sisa menjadi lebih pejal."],
- "rectum":[344,397,99,354,"Rectum","Rektum","The rectum stores faeces until they are expelled.","Rektum menyimpan tinja sebelum dikeluarkan."],
- "anus":[342,438,549,411,"Anus","Dubur","Faeces leave the body through the anus during defaecation.","Tinja keluar dari badan melalui dubur semasa penyahtinjaan."]
+ "villus":[182,179,157,99,"Villus","Vilus","Many tiny projections give the small intestine more surface for absorption.","Unjuran kecil yang banyak menambah luas permukaan usus kecil untuk penyerapan."],
+ "blood":[272,226,174,215,"Blood capillaries","Kapilari darah","Glucose and amino acids enter the capillaries and travel to the liver.","Glukosa dan asid amino masuk ke kapilari dan bergerak ke hati."],
+ "lacteal":[244,288,162,335,"Lacteal","Lakteal","This lymph capillary carries most absorbed fats away from the villus.","Kapilari limfa ini membawa kebanyakan lemak yang diserap keluar dari vilus."],
+ "livercells":[419,145,456,81,"Liver","Hati","The liver processes absorbed nutrients, and can store excess glucose as glycogen.","Hati memproses nutrien yang diserap dan boleh menyimpan glukosa berlebihan sebagai glikogen."],
+ "bodycells":[447,302,463,413,"Body cells","Sel badan","Cells take up and use nutrients. For example, they can use glucose for respiration.","Sel mengambil dan menggunakan nutrien. Sebagai contoh, sel menggunakan glukosa untuk respirasi."],
+ "colon":[328,100,320,54,"Large intestine","Usus besar","Water leaves the remaining material through the wall of the colon. As the material loses water, it becomes more solid.","Air meninggalkan sisa makanan melalui dinding kolon. Apabila sisa kehilangan air, sisa menjadi lebih pejal."],
+ "rectum":[315,390,173,380,"Rectum","Rektum","The rectum stores faeces until they are expelled.","Rektum menyimpan tinja sebelum dikeluarkan."],
+ "anus":[317,429,466,428,"Anus","Dubur","Faeces leave the body through the anus during defaecation.","Tinja keluar dari badan melalui dubur semasa penyahtinjaan."]
 };
 const $=id=>document.getElementById(id), audio=$("audio"), gate=$("opening"), chapters=$("chapters"), ns="http://www.w3.org/2000/svg";
 const words={
  ms:{title:"Jejak Satu Suapan",kicker:"BIOLOGI SPM · BAB 9",intro:"Ikuti makanan dari mulut hingga ke usus. Lihat bagaimana nutrien dipecahkan, diserap dan digunakan oleh badan.",switch:"Tukar ke Bahasa Inggeris",with:"Main dengan suara",without:"Terus tanpa suara",chapter:"Babak",menu:"Pilih babak",close:"Tutup",next:"Babak seterusnya",again:"Ulang babak",pause:"Berhenti sekejap",resume:"Sambung",return:"Tutup maklumat",on:"Hidupkan suara",off:"Senyapkan suara",parts:"Terokai bahagian pencernaan",paused:"Sentuh bahagian untuk tahu fungsinya.",done:"Babak selesai. Tekan Babak seterusnya untuk meneruskan.",finished:"Kisah selesai. Sentuh mana-mana label untuk mengulang kaji.",coverage:"Tingkatan 4 · Bahagian 9.1–9.5",source:"Buku teks KPM",home:"Koleksi SPM",art:"Rajah papercraft sistem pencernaan manusia",fallback:"Audio tidak dapat dimainkan. Sari kata masih dipaparkan."},
  en:{title:"A Bite’s Journey",kicker:"SPM BIOLOGY · CHAPTER 9",intro:"Follow food from the mouth to the gut. See how nutrients are broken down, absorbed and used by the body.",switch:"Switch to Malay",with:"Play with sound",without:"Continue without sound",chapter:"Chapter",menu:"Choose a chapter",close:"Close",next:"Next chapter",again:"Replay chapter",pause:"Pause",resume:"Resume",return:"Close details",on:"Turn sound on",off:"Mute sound",parts:"Explore the digestive system",paused:"Tap a part to see what it does.",done:"Chapter complete. Tap Next chapter to continue.",finished:"Story complete. Tap any label to review it.",coverage:"Form 4 · Sections 9.1–9.5",source:"KPM textbook",home:"SPM collection",art:"Papercraft diagram of the human digestive system",fallback:"Audio could not play. Captions are still available."}
 };
-const artCrop=[[1,320,235],[1,320,235],[1,320,235],[1.1,345,245],[1.13,327,256]];
 const state={lang:"ms",chapter:0,step:0,p:0,started:false,playing:false,sound:false,done:false,detail:null,returnRunning:false,seen:new Set(),raf:0,base:0,epoch:0,audioStart:0,audioReady:false,drawerPlaying:false};
 const reduce=matchMedia("(prefers-reduced-motion: reduce)");
 const phonePortrait=matchMedia("(max-width:620px) and (orientation:portrait)");
@@ -292,7 +239,7 @@ function mountLabels(){
    const [x,y,bx,by]=parts[id],b=document.createElement("button"),line=document.createElementNS(ns,"line");
    b.type="button";b.className="mark";b.dataset.part=id;b.hidden=true;b.style.left=100*bx/640+"%";b.style.top=100*by/475+"%";
    b.setAttribute("aria-controls","fact");b.onclick=()=>setDetail(id);
-   const [z,ox,oy]=artCrop[state.chapter],ax=ox+z*(x-ox),ay=oy+z*(y-oy);
+   const ax=x,ay=y;
    line.setAttribute("class","leader");line.setAttribute("x1",bx);line.setAttribute("y1",by);line.setAttribute("x2",ax);line.setAttribute("y2",ay);line.setAttribute("visibility","hidden");
    const tip=node("circle",{class:"line-tip",cx:ax,cy:ay,r:4.2,visibility:"hidden"});
    $("marks").append(b);$("leaders").append(line,tip);labelButton.set(id,b);leaderPaths.set(id,line);leaderTips.set(id,tip);
@@ -300,18 +247,15 @@ function mountLabels(){
  layoutDiorama();
 }
 function layoutDiorama(){
- $("stage").dataset.illustrated=String(state.chapter<=2);
- const art=$("art"),grain=$("stageGrain");
+ const art=$("art");
  const {width,height}=art.getBoundingClientRect();
  if(!width||!height)return;
- const mobile=phonePortrait.matches, vw=mobile?(state.chapter<=2?430:570):640, vx=(640-vw)/2;
+ const mobile=phonePortrait.matches, vw=mobile?430:640, vx=(640-vw)/2;
  const vh=mobile?Math.max(475, height*vw/width):475, vy=(475-vh)/2;
  art.setAttribute("viewBox",[vx,vy,vw,vh].join(" "));
  if(mobile){
    const scale=Math.min(width/vw,height/vh);
    const offsetX=(width-vw*scale)/2,offsetY=(height-vh*scale)/2;
-   grain.setAttribute("x",vx-offsetX/scale);grain.setAttribute("y",vy-offsetY/scale);
-   grain.setAttribute("width",width/scale);grain.setAttribute("height",height/scale);
    // Match xMidYMid meet, including the gutters on short portrait screens.
    for(const [id,b] of labelButton){
      const [, ,bx,by]=parts[id];
@@ -322,7 +266,6 @@ function layoutDiorama(){
      leaderPaths.get(id).setAttribute("x1",vx+(cx-offsetX)/scale);
    }
  }else{
-   grain.setAttribute("x",0);grain.setAttribute("y",0);grain.setAttribute("width",640);grain.setAttribute("height",475);
    for(const [id,b] of labelButton){
      const [, ,bx,by]=parts[id];
      const cx=Math.max(94,Math.min(546,bx));
@@ -331,7 +274,7 @@ function layoutDiorama(){
    }
  }
 }
-const FLOWS=[[[["bite","M209 242Q245 225 270 229T329 231"],["saliva","M274 217Q278 228 304 236",0.07,0.6]],[["bolus","M329 231Q374 211 396 252Q412 277 398 333L399 432"]]],[[["mix","M326 61C324 110 324 147 352 167Q374 193 404 171Q449 167 452 219Q451 280 417 320Q377 359 324 339"],["gastric","M456 191Q453 232 430 259",0.24,0.72]],[["chyme","M324 339C297 340 271 324 242 317Q214 315 189 323Q166 330 146 339"]]],[[["chyme","M308 244Q253 235 231 271Q213 303 222 335Q235 369 274 379Q322 387 361 369"],["bile","M222 197C227 187 246 185 255 202Q270 233 250 257Q226 286 233 317Q229 329 226 337",0.09,0.84],["fat","M226 337Q233 366 273 380Q309 387 326 379",0.64,1]],[["enzyme","M477 252Q438 266 398 277Q341 295 292 303Q246 309 239 332Q238 341 237 344",0,0.66],["solute","M237 344Q251 375 285 379Q332 388 367 369Q429 342 453 360Q476 373 463 398",0.58,1]]],[[["solute","M143 233Q180 217 226 232"]],[["blood","M211 235Q241 227 263 222Q275 249 271 267Q263 287 257 317L257 357"],["lymph","M382 199Q346 209 321 217Q311 243 316 275Q324 320 318 360",0.1,1]],[["blood","M257 356Q318 385 363 345T444 226Q466 218 493 225Q520 246 506 295"]]],[[["residue","M237 340Q220 350 205 353L209 204Q208 135 261 135H396Q448 135 449 197L451 276"],["water","M309 135Q312 115 319 100",0.39,0.66],["water","M451 208Q472 203 490 197",0.68,0.95]],[["stool","M451 276Q457 332 412 351Q346 352 342 411L342 438"]]]], KINDS={"bite":["Food pieces","Cebisan makanan","#ffc776","chunk"],"saliva":["Saliva","Air liur","#9cddde","drop"],"bolus":["Bolus","Bolus","#ffc776","chunk"],"mix":["Bolus becomes chyme","Bolus menjadi kim","#ffc776","chunk"],"gastric":["Gastric juice","Jus gaster","#9cddde","drop"],"chyme":["Chyme","Kim","#f9ad75","drop"],"bile":["Bile","Hempedu","#d4f29b","drop"],"fat":["Fat droplets","Titisan lemak","#ffdf96","cluster"],"enzyme":["Pancreatic juice","Jus pankreas","#ffdf81","square"],"solute":["Digested nutrients","Nutrien tercerna","#fff0b1","cluster"],"blood":["To blood: sugars & amino acids","Ke darah: gula & asid amino","#ff9fa7","square"],"lymph":["To lymph: most fats","Ke limfa: kebanyakan lemak","#c6e989","drop"],"residue":["Residue becomes faeces","Sisa menjadi tinja","#f2b582","chunk"],"water":["Water absorbed","Air diserap","#a6e4f0","drop"],"stool":["Faeces","Tinja","#f2b582","chunk"]};
+const FLOWS=[[[["bite","M209 242Q245 225 270 229T329 231"],["saliva","M274 217Q278 228 304 236",0.07,0.6]],[["bolus","M329 231Q374 211 396 252Q412 277 398 333L399 432"]]],[[["mix","M326 61C324 110 324 147 352 167Q374 193 404 171Q449 167 452 219Q451 280 417 320Q377 359 324 339"],["gastric","M456 191Q453 232 430 259",0.24,0.72]],[["chyme","M324 339C297 340 271 324 242 317Q214 315 189 323Q166 330 146 339"]]],[[["chyme","M308 244Q253 235 231 271Q213 303 222 335Q235 369 274 379Q322 387 361 369"],["bile","M222 197C227 187 246 185 255 202Q270 233 250 257Q226 286 233 317Q229 329 226 337",0.09,0.84],["fat","M226 337Q233 366 273 380Q309 387 326 379",0.64,1]],[["enzyme","M477 252Q438 266 398 277Q341 295 292 303Q246 309 239 332Q238 341 237 344",0,0.66],["solute","M237 344Q251 375 285 379Q332 388 367 369Q429 342 453 360Q476 373 463 398",0.58,1]]],[[["solute","M337 177Q313 178 296 179L279 181"]],[["blood","M318 181L284 183Q273 192 276 222C275 245 263 266 274 288Q283 317 278 344Q276 378 319 380"],["lymph","M147 242Q178 235 210 239L241 243L244 298Q242 330 239 347L242 384",0.12,1]],[["blood","M319 380C364 376 349 258 382 213Q403 184 421 154",0,0.57],["solute","M421 154Q426 204 450 226Q471 247 449 285",0.59,1]]],[[["residue","M173 322C155 290 164 250 167 213L176 118Q177 57 213 62Q266 93 318 100Q385 99 445 72Q476 65 468 112C455 151 473 190 469 231Q472 251 461 275"],["water","M284 95Q282 76 282 61L280 42",0.39,0.66],["water","M468 216Q488 210 504 202L517 198",0.68,0.95]],[["stool","M461 275Q451 300 427 311Q407 326 376 316Q339 298 320 322Q302 338 314 381L315 430"]]]], KINDS={"bite":["Food pieces","Cebisan makanan","#ffc776","chunk"],"saliva":["Saliva","Air liur","#9cddde","drop"],"bolus":["Bolus","Bolus","#ffc776","chunk"],"mix":["Bolus becomes chyme","Bolus menjadi kim","#ffc776","chunk"],"gastric":["Gastric juice","Jus gaster","#9cddde","drop"],"chyme":["Chyme","Kim","#f9ad75","drop"],"bile":["Bile","Hempedu","#d4f29b","drop"],"fat":["Fat droplets","Titisan lemak","#ffdf96","cluster"],"enzyme":["Pancreatic juice","Jus pankreas","#ffdf81","square"],"solute":["Digested nutrients","Nutrien tercerna","#fff0b1","cluster"],"blood":["To blood: sugars & amino acids","Ke darah: gula & asid amino","#ff9fa7","square"],"lymph":["To lymph: most fats","Ke limfa: kebanyakan lemak","#c6e989","drop"],"residue":["Residue becomes faeces","Sisa menjadi tinja","#f2b582","chunk"],"water":["Water absorbed","Air diserap","#a6e4f0","drop"],"stool":["Faeces","Tinja","#f2b582","chunk"]};
 const glyphs={
  chunk:'<path d="M-12 -6-5-11 8-9 13-1 9 8-3 10-12 5-14-1Z"/><path d="m-7 0 4-4 6 1-3 4Z" fill="#8f614b" stroke="none"/>',
  drop:'<path d="M0-12Q4-6 8 0A8 8 0 1 1-8 0Q-4-6 0-12Z"/>',
@@ -355,7 +298,7 @@ function drawKey(){
  }));
 }
 function mountFlows(){
- const fx=$("motion"),[z,ox,oy]=artCrop[state.chapter];fx.setAttribute("transform",`translate(${ox} ${oy}) scale(${z}) translate(${-ox} ${-oy})`);fx.replaceChildren();
+ const fx=$("motion");fx.replaceChildren();
  tubes=FLOWS[state.chapter][state.step].map(([k,d,start=0,end=1])=>{
    const [, ,color,shape]=KINDS[k];
    const g=node("g",{"data-flow":k}), path=node("path",{d,stroke:color,class:"flow-trail"}), particle=node("g",{fill:color,class:"flow-particle"});

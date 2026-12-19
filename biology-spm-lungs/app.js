@@ -1,10 +1,10 @@
 import {story,ui,labels,animals} from './story.js?v=breath-1';
-import {markup} from './scene.js?v=breath-imagegen-1';
+import {markup,drawBreathing} from './scene.js?v=breath-layers-1';
 import {voicePlayer} from './sound.js?v=breath-1';
 const $=s=>document.getElementById(s),app=$('app'),stage=$('stage'),art=$('art'),gate=$('opening'),menu=$('menu'),note=$('note');
 const narrow=matchMedia('(max-width:640px)'),reduce=matchMedia('(prefers-reduced-motion:reduce)');
 const cues={},done=new Set(),key='spm-lungs-v1';
-let lang='ms',index=0,state='before',elapsed=0,last=-1,spoken=false,paused=false,animal=null,breath=null,freeze=false;
+let lang='ms',index=0,state='before',elapsed=0,last=-1,spoken=false,paused=false,animal=null,breath=null,freeze=false,chest=0;
 try{
  if(localStorage.getItem(key+'-lang')==='en')lang='en';
  const a=JSON.parse(localStorage.getItem(key+'-done')||'[]');if(Array.isArray(a))a.filter(x=>Number.isInteger(x)&&x>=0&&x<story.length).forEach(x=>done.add(x));
@@ -35,7 +35,7 @@ function chooseSound(v){
 }
 function begin(i,focus=true){
  sound.stop();set('tip','');
- index=i;elapsed=0;last=-1;state='before';paused=false;animal=null;breath=null;freeze=false;
+ index=i;elapsed=0;last=-1;state='before';paused=false;animal=null;breath=null;freeze=false;chest=0;
  sound.prepare(lang);
  progress();set('title',C().title);set('sub',(lang==='ms'?'Babak ':'Chapter ')+String(i+1).padStart(2,'0')+' / 05 · '+C().sub);
  set('caption',C().before[0]);
@@ -50,7 +50,7 @@ function toggleLanguage(){
 }
 function paint(){
  art.innerHTML=markup({index,language:lang,phase:state,animal,breath,quiet:reduce.matches,narrow:narrow.matches});
- stage.classList.toggle('inhaling',breath==='in');
+ if(index===1)drawBreathing(art.querySelector('svg'),chest);
  if(freeze)art.querySelector('svg')?.pauseAnimations?.()
 }
 function syncUI(){
@@ -66,6 +66,15 @@ function syncUI(){
  set('next',index===story.length-1?U().end:U().next+' →');set('notes',U().notes);
  $('prompt').hidden=!action&&!(index===4&&animal);
  set('prompt',index===4&&animal?animals[animal][lang][1]:U().how);
+ const compare=$('breathing-options');
+ compare.hidden=index!==1||!finished;
+ if(!compare.hidden){
+  compare.setAttribute('aria-label',lang==='ms'?'Bandingkan pernafasan':'Compare breathing');
+  for(const [id,mode,ms,en] of [['compareIn','in','Tarik nafas','Breathe in'],['compareOut','out','Hembus nafas','Breathe out']]){
+   set(id,lang==='ms'?ms:en);
+   $(id).setAttribute('aria-pressed',String(breath===mode));
+  }
+ }
  const options=$('animal-options');options.hidden=index!==4||(!action&&!payoff&&!finished);
  if(!options.hidden){
   options.replaceChildren(...Object.keys(animals).map(id=>{
@@ -98,6 +107,13 @@ function skip(){
  if(state==='before'){set('caption',C().before[1]);phase('action',true);return}
  if(state==='after')finish();
 }
+function compareBreathing(mode){
+ if(index!==1||state!=='done')return;
+ breath=mode;
+ set('caption',C().after[mode==='in'?0:1]);syncUI();paint();
+}
+$('compareIn').onclick=()=>compareBreathing('in');
+$('compareOut').onclick=()=>compareBreathing('out');
 function next(){if(index<story.length-1)begin(index+1);else showMenu()}
 function showMenu(){
  sound.stop(true);const l=$('chapterList');
@@ -124,8 +140,8 @@ $('next').onclick=next;$('action').onclick=()=>perform();$('skip').onclick=skip;
 $('pause').onclick=()=>{paused=!paused;if(paused)sound.stop(true);last=-1;syncUI()};
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
 function svgInput(e){
- const p=e.target.closest('[data-tag],[data-action]');
- if(!p)return;if(p.hasAttribute('data-action'))perform();else showNote(p.dataset.tag)
+ const p=e.target.closest('[data-tag],[data-action],[data-animal-art]');
+ if(!p)return;if(p.dataset.animalArt)perform(p.dataset.animalArt);else if(p.hasAttribute('data-action'))perform();else showNote(p.dataset.tag)
 }
 art.addEventListener('click',svgInput);art.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();svgInput(e)}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)sound.stop(true);else sound.refocus();last=-1});
@@ -139,7 +155,16 @@ function tick(ms){
   if(freeze)art.querySelector('svg')?.pauseAnimations?.();else art.querySelector('svg')?.unpauseAnimations?.()
  }
  const delta=last<0?0:Math.max(0,Math.min(.15,(ms-last)/1000));last=ms;
- if(held||!(state==='before'||state==='after'))return;
+ if(held)return;
+ if(index===1){
+  const target=breath==='in'?1:0;
+  if(chest!==target){
+   const next=reduce.matches?target:chest+(target-chest)*(1-Math.exp(-delta*4.3));
+   chest=Math.abs(next-target)<.009?target:next;
+   drawBreathing(art.querySelector('svg'),chest);
+  }
+ }
+ if(!(state==='before'||state==='after'))return;
  const cue=sound.timing(lang,index,state);elapsed=sound.advance(lang,index,state,elapsed,delta);
  if(elapsed>=cue.mark){
   set('caption',C()[state][1]);
