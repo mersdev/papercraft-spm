@@ -1,4 +1,4 @@
-import {labels,animals,ui} from './story.js?v=breath-paper-wisps-1';
+import {labels,animals,ui} from './story.js?v=breath-paper-stream-1';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const strings={ms:{airspace:'UDARA ALVEOLUS',blood:'KAPILARI DARAH',lower:'TEKANAN TURUN',higher:'TEKANAN NAIK',volumeUp:'RUANG MEMBESAR',volumeDown:'RUANG MENGECIL',cells:'TISU BADAN',plasma:'PLASMA',thin:'DINDING NIPIS',outside:'UDARA LUAR'},en:{airspace:'ALVEOLAR AIR',blood:'BLOOD CAPILLARY',lower:'PRESSURE FALLS',higher:'PRESSURE RISES',volumeUp:'CHEST EXPANDS',volumeDown:'CHEST SHRINKS',cells:'BODY TISSUE',plasma:'PLASMA',thin:'THIN WALL',outside:'OUTSIDE AIR'}};
 // The guides share colours, but each route is registered to that chapter's own paper art.
@@ -54,6 +54,23 @@ function gasToken(type){
   '<circle r="19.6" fill="none" stroke="#fff4d8" stroke-opacity=".72" stroke-width=".85"/>'+
   print(0,6,sym,{ink,size:21,ls:-.55})+'</g>';
 }
+function airCircle(i=0){
+ const radius=[5.8,4.5,6.3,4.9,5.5,4.1,6.1,4.7][i%8];
+ const lane=[-2.8,3.8,0,-4.4,2.9,-.7,3.7,-3.1][i%8];
+ const face=['#f4dfae','#fff0c8','#e9cd94'][i%3];
+ return '<g class="air-circle" transform="translate(0 '+lane+')">'+
+   '<circle cy="1" r="'+radius+'" fill="#694829" fill-opacity=".71"/>'+
+   '<circle r="'+radius+'" fill="'+face+'" stroke="#947044" stroke-width=".65"/>'+
+   '<circle cx="-1" cy="-1.1" r="'+(radius*.63)+'" fill="none" stroke="#fffae5" stroke-opacity=".75" stroke-width=".7"/></g>';
+}
+function particle(d,dur,begin,travel,contents,klass,rotate='0'){
+ return '<g class="'+klass+'" opacity="0">'+
+  '<animateMotion path="'+d+'" dur="'+dur+'s" begin="'+begin+'s" rotate="'+rotate+'" calcMode="linear" keyPoints="0;1;1" keyTimes="0;'+travel+';1" repeatCount="indefinite"/>'+
+  '<animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;'+(travel*.08)+';'+(travel*.91)+';'+travel+';1" dur="'+dur+'s" begin="'+begin+'s" repeatCount="indefinite"/>'+
+  contents+'</g>';
+}
+// Start each stream already populated instead of waiting for the first piece to repeat.
+const streamStart=(offset,cycle)=>(offset%cycle)-cycle;
 function movingGas(d,type,dur,delay,travel){
  return '<g class="paper-wisp gas-particle" opacity="0">'+
   '<animateMotion path="'+d+'" dur="'+dur+'s" begin="'+delay+'s" rotate="0" calcMode="linear" keyPoints="0;1;1" keyTimes="0;'+travel+';1" repeatCount="indefinite"/>'+
@@ -75,6 +92,13 @@ function flow(d,type='air',quiet=false,dur=2.65,route='',opts={}){
   '<path d="'+d+'" fill="none" stroke="none" data-direction="'+type+'"/>';
  if(isGas(type)){
   draw+=quiet?'<g data-wisp-at=".65">'+gasToken(type)+'</g>':movingGas(d,type,dur,delay,travel);
+ }else if(type==='air'){
+  const n=12;
+  if(quiet){
+   [.08,.24,.40,.56,.72,.88].forEach((t,i)=>draw+='<g data-wisp-at="'+t+'">'+airCircle(i)+'</g>');
+  }else{
+   for(let i=0;i<n;i++)draw+=particle(d,dur,streamStart(delay+i*dur/n,dur),travel,airCircle(i),'air-particle','auto');
+  }
  }else if(quiet){
   draw+='<g data-wisp-at=".29" opacity=".60">'+paperWisp(type,25)+'</g>'+
    '<g data-wisp-at=".78" opacity=".97">'+paperWisp(type,36)+'</g>';
