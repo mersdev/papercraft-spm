@@ -65,13 +65,13 @@ function airCircle(i=0){
    '<image href="'+wispAsset+'" x="-72" y="-16.5" width="112" height="36" clip-path="url(#air-paper-face)" opacity=".42" style="mix-blend-mode:multiply"/>'+
    line('M-5.15-.37Q-4.22-4.45-.86-5.10','#f4f6e8',.67,'opacity=".83"')+'</g>';
 }
-function particle(d,dur,begin,travel,contents,klass,rotate='0'){
+function particle(d,dur,begin,travel,contents,klass,rotate='0',once=false){
+ const repeat=once?'1':'indefinite', slow=travel*.25, fast=travel*.74;
  return '<g class="'+klass+'" opacity="0">'+
-  '<animateMotion path="'+d+'" dur="'+dur+'s" begin="'+begin+'s" rotate="'+rotate+'" calcMode="linear" keyPoints="0;1;1" keyTimes="0;'+travel+';1" repeatCount="indefinite"/>'+
-  '<animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;'+(travel*.08)+';'+(travel*.91)+';'+travel+';1" dur="'+dur+'s" begin="'+begin+'s" repeatCount="indefinite"/>'+
+  '<animateMotion path="'+d+'" dur="'+dur+'s" begin="'+begin+'s" rotate="'+rotate+'" calcMode="spline" keyPoints="0;.15;.80;1;1" keyTimes="0;'+slow+';'+fast+';'+travel+';1" keySplines=".3 .15 .65 .8;.3 .28 .7 .72;.3 .30 .65 .96;0 0 1 1" repeatCount="'+repeat+'"/>'+
+  '<animate attributeName="opacity" values="0;.91;1;.80;0;0" keyTimes="0;'+(travel*.11)+';'+(travel*.24)+';'+(travel*.83)+';'+travel+';1" dur="'+dur+'s" begin="'+begin+'s" repeatCount="'+repeat+'"/>'+
   contents+'</g>';
 }
-// Start each stream already populated instead of waiting for the first piece to repeat.
 const streamStart=(offset,cycle)=>(offset%cycle)-cycle;
 function movingGas(d,type,dur,delay,travel){
  return '<g class="paper-wisp gas-particle" opacity="0">'+
@@ -88,18 +88,17 @@ function motionWisp(d,type,dur,delay,travel,scale){
   paperWisp(type,w)+'</g></g>';
 }
 function flow(d,type='air',quiet=false,dur=2.65,route='',opts={}){
- const {delay=0,travel=.80,count=2}=opts;
+ const {delay=0,travel=.80,count=2,once=false,beats=[0,.19,.47,1.08,1.34]}=opts;
  // The trajectory exists for placement only. No inked path or arrow is rendered.
  let draw='<g class="flow-trace" data-route="'+route+'" pointer-events="none" aria-hidden="true">'+
   '<path d="'+d+'" fill="none" stroke="none" data-direction="'+type+'"/>';
  if(isGas(type)){
   draw+=quiet?'<g data-wisp-at=".65">'+gasToken(type)+'</g>':movingGas(d,type,dur,delay,travel);
  }else if(type==='air'){
-  const n=7;
   if(quiet){
    [.13,.36,.63,.86].forEach((t,i)=>draw+='<g data-wisp-at="'+t+'">'+airCircle(i)+'</g>');
   }else{
-   for(let i=0;i<n;i++)draw+=particle(d,dur,streamStart(delay+i*dur/n,dur),travel,airCircle(i),'air-particle','auto');
+   beats.forEach((beat,i)=>draw+=particle(d,dur,once?delay+beat:streamStart(delay+beat,dur),Math.min(.94,travel+[0,-.045,.025,-.02,.035][i%5]),airCircle(i),'air-particle','auto',once));
   }
  }else if(quiet){
   draw+='<g data-wisp-at=".29" opacity=".60">'+paperWisp(type,25)+'</g>'+
@@ -174,11 +173,12 @@ function thorax(lang,phase,breath,quiet){
  s+=diaphragm(0);
 
  if(active){
-  const cycle=2.75;
-  s+=flow(on?'M450 152L450 221':'M450 221L450 152','air',quiet,cycle,on?'inhale':'exhale',{delay:on?0:1.10,travel:.46});
-  s+=flow(on?'M450 221Q449 243 406 265':'M406 265Q449 243 450 221','air',quiet,cycle,on?'inhale-left':'exhale-left',{delay:on?1.18:0,travel:.46});
-  s+=flow(on?'M450 221Q453 244 491 265':'M491 265Q453 244 450 221','air',quiet,cycle,on?'inhale-right':'exhale-right',{delay:on?1.18:0,travel:.46});
-  s+=print(450,141,u?(on?'UDARA MASUK':'UDARA KELUAR'):(on?'AIR IN':'AIR OUT'),{ink:'#e8f3d5',size:17,ls:1.65});
+  // Each piece takes one continuous trip; the two branches merge on exhale.
+  const cycle=3.1, left=on?'M450 154Q450 181 450 212C450 237 425 241 406 265Q397 276 391 291':'M391 291Q397 276 406 265C425 241 450 237 450 212Q450 181 450 154';
+  const right=on?'M450 154Q450 181 450 212C450 237 476 241 491 265Q504 277 510 292':'M510 292Q504 277 491 265C476 241 450 237 450 212Q450 181 450 154';
+  s+=flow(left,'air',quiet,cycle,on?'inhale-left':'exhale-left',{once:true,travel:on?.68:.76,beats:[0,.25,.66]});
+  s+=flow(right,'air',quiet,cycle,on?'inhale-right':'exhale-right',{once:true,travel:on?.71:.74,beats:[.13,.46,.87]});
+  s+=print(450,141,u?(on?'UDARA MASUK DI SINI':'UDARA KELUAR DI SINI'):(on?'AIR ENTERS HERE':'AIR LEAVES HERE'),{ink:'#e8f3d5',size:17,ls:1.65});
   s+=print(450,477,u?(on?'MENGECUT · MENDATAR':'MENGENDUR · MELENGKUNG'):(on?'CONTRACTS · FLATTENS':'RELAXES · DOMES UP'),{ink:'#ffe5ac',size:20,ls:.4});
  }
  const liveTag=tag('diaphragm',lang,454,492,450,362,'cool',true)
@@ -191,9 +191,9 @@ function airway(lang,phase,quiet){
  const on=phase==='after'||phase==='done';
  let s=edition('airway',308,64,284,426);
  if(on){
-  s+=flow('M374 147Q400 140 431 148Q449 158 449 186L449 294','air',quiet,3.2,'nose-to-trachea',{travel:.51});
-  s+=flow('M449 294Q467 302 489 317Q514 331 520 362Q531 388 548 405','air',quiet,3.2,'trachea-to-right-of-screen',{delay:1.55,travel:.40});
-  s+=flow('M449 294Q432 306 413 315Q390 329 387 355Q376 380 359 396','air',quiet,3.2,'trachea-to-left-of-screen',{delay:1.55,travel:.40});
+  const stem='M338 158Q357 150 374 147Q400 140 431 148Q449 158 449 186L449 294';
+  s+=flow(stem+'Q467 302 489 317Q514 331 520 362Q531 388 548 405','air',quiet,4.2,'nose-to-right-bronchus',{travel:.69,beats:[0,.31,.70,1.06]});
+  s+=flow(stem+'Q432 306 413 315Q390 329 387 355Q376 380 359 396','air',quiet,4.2,'nose-to-left-bronchus',{travel:.71,beats:[.15,.52,.94]});
  }
  s+=tag('nose',lang,336,100,416,141);
  if(phase!=='before')s+=tag('trachea',lang,550,215,449,249,'cool');

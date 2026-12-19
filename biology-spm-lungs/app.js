@@ -1,5 +1,5 @@
 import {story,ui,labels,animals} from './story.js?v=breath-paper-stream-1';
-import {markup,drawBreathing,placeStillWisps} from './scene.js?v=breath-paper-animals-1';
+import {markup,drawBreathing,placeStillWisps} from './scene.js?v=breath-natural-flow-1';
 import {voicePlayer} from './sound.js?v=breath-1';
 const $=s=>document.getElementById(s),app=$('app'),stage=$('stage'),art=$('art'),gate=$('opening'),menu=$('menu'),note=$('note');
 const narrow=matchMedia('(max-width:640px)'),reduce=matchMedia('(prefers-reduced-motion:reduce)');
@@ -111,6 +111,8 @@ function skip(){
 }
 function compareBreathing(mode){
  if(index!==1||state!=='done')return;
+ if(mode==='in'&&chest>.94)chest=0;
+ if(mode==='out'&&chest<.06)chest=1;
  breath=mode;
  set('caption',C().after[mode==='in'?0:1]);syncUI();paint();
 }
@@ -161,7 +163,7 @@ function tick(ms){
  if(index===1){
   const target=breath==='in'?1:0;
   if(chest!==target){
-   const next=reduce.matches?target:chest+(target-chest)*(1-Math.exp(-delta*4.3));
+   const next=reduce.matches?target:chest+(target-chest)*(1-Math.exp(-delta*2.6));
    chest=Math.abs(next-target)<.009?target:next;
    drawBreathing(art.querySelector('svg'),chest);
   }
