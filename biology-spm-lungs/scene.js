@@ -234,7 +234,8 @@ function tissue(lang,phase,quiet){
  return s+(phase==='action'?hot(430,342,lang):'')
 }
 const specimenFrames={insect:[250,184,400,225],fish:[250,194,400,200],frog:[250,183,400,225]};
-const specimen=(name,frame=specimenFrames[name])=>edition(name,...frame);
+const specimen=(name,[x,y,w,h]=specimenFrames[name])=>
+ '<image class="animal-cutout" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" preserveAspectRatio="none" href="./assets/'+name+'-cutout.webp?v=paper-animals-1" style="filter:drop-shadow(0 3px 3px #081c1666)" pointer-events="none" aria-hidden="true"/>';
 function compare(lang,phase,selected,quiet){
  let s='';
  if(!selected){
@@ -252,12 +253,12 @@ function compare(lang,phase,selected,quiet){
   s+=tag('spiracle',lang,310,419,367,329,'cool',true)+tag('tracheole',lang,576,192,420,282,'cool',true);
  }
  if(selected==='fish'){
-  s+=flow('M638 303C611 304 590 303 566 301Q553 300 541 293','water',quiet,2.5,'water-mouth-to-gills')+ print(444,435,lang==='ms'?'AIR MENGALIR KE INSANG':'WATER FLOWS OVER THE GILLS',{ink:'#bde7f3',size:16,ls:.35});
+  s+=flow('M638 303C611 304 590 303 566 301Q553 300 541 293','water',quiet,2.5,'water-mouth-to-gills')+ print(444,472,lang==='ms'?'AIR MENGALIR KE INSANG':'WATER FLOWS OVER THE GILLS',{ink:'#bde7f3',size:16,ls:.35});
   s+=tag('gill',lang,566,394,542,316,'cool',true)+tag('lamella',lang,534,165,530,280,'red',true);
  }
  if(selected==='frog'){
   s+=flow('M358 236Q388 242 415 265','o',quiet,2.65,'oxygen-through-moist-skin');
-  s+=tag('skin',lang,352,197,420,274,'cool',true)+tag('frogLung',lang,574,391,492,299,'red',true);
+  s+=tag('skin',lang,352,182,420,274,'cool',true)+tag('frogLung',lang,574,391,492,299,'red',true);
  }
  return s;
 }
