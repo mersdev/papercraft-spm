@@ -1,10 +1,19 @@
 import {labels,animals,ui} from './story.js?v=breath-1';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const strings={ms:{airspace:'UDARA ALVEOLUS',blood:'KAPILARI DARAH',lower:'TEKANAN TURUN',higher:'TEKANAN NAIK',volumeUp:'RUANG MEMBESAR',volumeDown:'RUANG MENGECIL',cells:'TISU BADAN',plasma:'PLASMA',thin:'DINDING NIPIS',outside:'UDARA LUAR'},en:{airspace:'ALVEOLAR AIR',blood:'BLOOD CAPILLARY',lower:'PRESSURE FALLS',higher:'PRESSURE RISES',volumeUp:'CHEST EXPANDS',volumeDown:'CHEST SHRINKS',cells:'BODY TISSUE',plasma:'PLASMA',thin:'THIN WALL',outside:'OUTSIDE AIR'}};
-const defs=()=>'<defs>'+
- '<marker id="arr-air" markerWidth="15" markerHeight="13" refX="12" refY="6" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 14 6 0 12 4 6Z" fill="#d8edc1"/></marker>'+
- '<marker id="arr-o" markerWidth="14" markerHeight="13" refX="11" refY="6" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 13 6 0 12 4 6Z" fill="#bafdcc"/></marker>'+
- '<marker id="arr-c" markerWidth="14" markerHeight="13" refX="11" refY="6" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 13 6 0 12 4 6Z" fill="#ffd2a2"/></marker></defs>';
+// The guides share colours, but each route is registered to that chapter's own paper art.
+const pigment={
+ air:['#f5e8bc','#fff7d2','#594a30'],
+ water:['#a8def1','#d5f5ff','#214752'],
+ o:['#8bdabe','#dafbed','#193e34'],
+ c:['#ec9d73','#ffe5c1','#6b3024']
+};
+const defs=()=>'<defs>'+Object.entries(pigment).map(([key,[color]])=>
+ '<marker id="arr-'+key+'" markerWidth="24" markerHeight="20" refX="16" refY="9" orient="auto" markerUnits="userSpaceOnUse" overflow="visible">'+
+ '<path d="M0 2 Q-1 0.5 1.7 1.5 L18 7.7 Q21 9 18 10.3 L1.7 16.5 Q-1 17.5 0 16 L3.5 10.4 Q5 9 3.5 7.6Z" fill="'+color+'"/></marker>'
+ ).join('')+'<filter id="flow-depth" x="-40%" y="-40%" width="180%" height="180%">'+
+ '<feDropShadow dx="0" dy="1.1" stdDeviation=".9" flood-color="#291e17" flood-opacity=".66"/>'+
+ '</filter></defs>';
 const path=(p,fill,edge='#e1ccaa',w=1.7)=>'<path d="'+p+'" fill="'+fill+'" stroke="'+edge+'" stroke-width="'+w+'" stroke-linejoin="round" stroke-linecap="round"/>';
 const line=(p,ink,w=2,extra='')=>'<path d="'+p+'" fill="none" stroke="'+ink+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round" '+extra+'/>';
 const E=(x,y,rx,ry,col,edge='none',sw=1)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+rx+'" ry="'+ry+'" fill="'+col+'" stroke="'+edge+'" stroke-width="'+sw+'"/>';
@@ -24,19 +33,29 @@ function hot(x,y,lang){
  return '<g transform="translate('+x+' '+y+')" class="svg-action" tabindex="0" role="button" data-action="" aria-label="'+esc(ui[lang].target)+'">'
  +'<circle r="42" fill="#e6d9a2" fill-opacity=".075" stroke="#ffe5ac" stroke-width="2.3"/><circle class="action-pulse" r="33" fill="none" stroke="#fdf0bd" stroke-width="2" stroke-dasharray="4 7"/><circle r="15" fill="#213d3f" stroke="#ffdfa5" stroke-width="1.4"/><path d="m-5-6 11 6-11 6z" fill="#ffdda8"/></g>';
 }
-function flow(d,type='air',quiet=false,dur=2.2,arrow=null){
- const strong=!!arrow;
- const col=type==='o'?'#bafdcc':type==='c'?'#ffd2a2':'#d8edc1';
- let s=line(d,strong?'#623f38':'#173a44a9',strong?13:9)+line(d,col,strong?9:3.8,strong?'data-direction="'+type+'"':'marker-end="url(#arr-'+type+')"');
- if(!quiet)for(let i=0;i<3;i++)s+='<circle r="'+(strong?3.7:5.6)+'" fill="'+col+'" stroke="#264544" stroke-width="1.6"><animateMotion path="'+d+'" dur="'+dur+'s" begin="-'+(i*dur/3).toFixed(2)+'s" repeatCount="indefinite"/></circle>';
- if(strong){
-  const [x,y,angle]=arrow;
-  s+='<path data-arrowhead="'+type+'" d="M0 0-21-11-17 0-21 11Z" fill="'+col+'" stroke="#623f38" stroke-width="1.6" stroke-linejoin="round" transform="translate('+x+' '+y+') rotate('+angle+')"/>';
+function flow(d,type='air',quiet=false,dur=2.2,route='',opts={}){
+ const [col,glint,under]=pigment[type];
+ const {tip=true,delay=0}=opts;
+ const w=['o','c'].includes(type)?6.3:5.1;
+ // Paper-like bevel is kept thin; the timed highlights follow exactly the same path.
+ let draw='<g class="flow-trace" data-route="'+route+'" pointer-events="none" aria-hidden="true">';
+ draw+='<g filter="url(#flow-depth)">'+line(d,under,w+2.0,'opacity=".62"')+
+  line(d,col,w,'opacity=".98" data-direction="'+type+'"'+(tip?' marker-end="url(#arr-'+type+')"':''))+'</g>';
+ if(!quiet){
+  draw+='<path class="flow-glint" d="'+d+'" fill="none" pathLength="100" stroke="'+glint+'" stroke-width="'+Math.max(1.75,w*.40)+'" stroke-linecap="round" stroke-dasharray="10 40" stroke-dashoffset="10" opacity="0">'+
+   '<animate attributeName="stroke-dashoffset" values="10;-90" dur="'+dur+'s" begin="'+delay+'s" repeatCount="indefinite"/>'+
+   '<animate attributeName="opacity" values="0;.95;.95;0" keyTimes="0;.11;.88;1" dur="'+dur+'s" begin="'+delay+'s" repeatCount="indefinite"/>'+
+   '</path>';
  }
- return s;
+ return draw+'</g>';
+}
+function gasStamp(x,y,type){
+ const [col,,under]=pigment[type],sym=type==='o'?'O₂':'CO₂';
+ return '<g pointer-events="none" aria-hidden="true">'+
+   '<rect x="'+(x-21)+'" y="'+(y-16)+'" width="42" height="25" rx="11" fill="'+under+'" fill-opacity=".94" stroke="'+col+'" stroke-width="1.1"/>'+
+   print(x,y+2,sym,{ink:col,size:14,ls:.15})+'</g>';
 }
 const num=x=>Math.round(x*100)/100;
-const artFile=(name)=>'./assets/'+name+'-imagegen.webp?v=layers-1';
 const diaphragmTop=(t,offset=0)=>{
  const y=num(355+83*t+offset),side=num(436+offset),shoulder=num(344+86*t+offset);
  return 'M265 '+side+' C312 '+num(423+offset)+' 359 '+shoulder+' 450 '+y+
@@ -90,7 +109,7 @@ function thorax(lang,phase,breath,quiet){
  s+=diaphragm(0);
  s+='<path data-motion="move-arrow" d="M450 377L450 422" stroke="#ffeab1" stroke-width="3.5" stroke-linecap="round" marker-end="url(#arr-air)" opacity="0" pointer-events="none"/>';
  if(active){
-  s+=flow(on?'M450 152L450 223Q453 231 472 243L492 268':'M492 268L472 243Q453 231 450 223L450 152','air',quiet,2.25);
+  s+=flow(on?'M450 151L450 224Q463 242 485 256':'M485 256Q463 242 450 224L450 151','air',quiet,2.2,on?'inhale':'exhale');
   s+=print(450,141,u?(on?'UDARA MASUK':'UDARA KELUAR'):(on?'AIR IN':'AIR OUT'),{ink:'#e8f3d5',size:17,ls:1.65});
   s+=print(450,477,u?(on?'MENGECUT · MENDATAR':'MENGENDUR · MELENGKUNG'):(on?'CONTRACTS · FLATTENS':'RELAXES · DOMES UP'),{ink:'#ffe5ac',size:20,ls:.4});
  }
@@ -103,7 +122,11 @@ function thorax(lang,phase,breath,quiet){
 function airway(lang,phase,quiet){
  const on=phase==='after'||phase==='done';
  let s=edition('airway',308,64,284,426);
- if(on)s+=flow('M386 146Q420 140 437 154Q450 166 449 192L449 293Q468 302 490 321Q514 340 525 369Q535 398 550 411','air',quiet,3.4);
+ if(on){
+  s+=flow('M374 147Q400 140 431 148Q449 158 449 186L449 294','air',quiet,2.5,'nose-to-trachea',{tip:false});
+  s+=flow('M449 294Q467 302 489 317Q514 331 520 362Q531 388 548 405','air',quiet,2.5,'trachea-to-right-of-screen',{delay:.48});
+  s+=flow('M449 294Q432 306 413 315Q390 329 387 355Q376 380 359 396','air',quiet,2.5,'trachea-to-left-of-screen',{delay:.48});
+ }
  s+=tag('nose',lang,336,100,416,141);
  if(phase!=='before')s+=tag('trachea',lang,550,215,449,249,'cool');
  if(on){
@@ -123,9 +146,9 @@ function exchange(lang,phase,quiet){
  let s='<g class="exchange-cutaway">'+edition('alveolus',226,58,448,479);
  s+=tag('alveoli',lang,542,112,474,264,'cream',true);
  if(on){
-  s+=flow('M368 462Q390 432 394 407Q401 376 392 345','c',quiet,2.35,[392,345,-106]);
-  s+=flow('M534 340Q516 375 520 407Q521 439 540 454','o',quiet,2.55,[540,454,49]);
-  s+=tag('co2',lang,349,289,392,345,'red',true)+tag('o2',lang,548,289,534,340,'cool',true);
+  s+=flow('M355 446C365 426 375 416 381 397S390 366 380 344','c',quiet,2.65,'capillary-to-alveolar-air');
+  s+=flow('M518 343C503 368 507 391 511 412Q516 433 535 453','o',quiet,2.65,'alveolar-air-to-capillary',{delay:.28});
+  s+=tag('co2',lang,349,289,359,336,'red',true)+tag('o2',lang,548,289,538,337,'cool',true);
  }
  s+=tag('wall',lang,553,214,569,389,'cream',true);
  s+=tag('capillary',lang,450,517,462,478,'cool',true);
@@ -135,11 +158,12 @@ function tissue(lang,phase,quiet){
  const on=phase==='after'||phase==='done';
  let s=edition('tissues',230,139,440,322);
  if(on){
-  s+=flow('M376 378Q389 342 394 314L405 271','o',quiet,2.46,[405,271,-75]);
-  s+=flow('M521 270Q517 311 523 344L536 380','c',quiet,2.3,[536,380,68]);
-  s+=tag('bicarbonate',lang,573,464,561,379,'red',true)+tag('tissues',lang,566,168,574,229,'cool',true);
+  s+=flow('M358 405C363 382 367 365 362 345Q357 326 365 309','o',quiet,2.65,'red-cell-to-body-cell');
+  s+=flow('M505 286C495 312 503 341 512 362Q520 377 528 385','c',quiet,2.65,'body-cell-to-plasma',{delay:.25});
+  s+=gasStamp(409,318,'o')+gasStamp(468,326,'c');
+  s+=tag('bicarbonate',lang,573,464,551,389,'red',true)+tag('tissues',lang,566,168,574,229,'cool',true);
  }
- s+=tag('hb',lang,332,436,321,383,'cool',true);
+ s+=tag('hb',lang,332,436,309,411,'cool',true);
  return s+(phase==='action'?hot(430,342,lang):'')
 }
 const specimenFrames={insect:[250,184,400,225],fish:[250,194,400,200],frog:[250,183,400,225]};
@@ -157,15 +181,15 @@ function compare(lang,phase,selected,quiet){
  }
  s+=specimen(selected);
  if(selected==='insect'){
-  s+=flow('M355 359L367 329Q372 311 388 310Q411 308 420 282','air',quiet,2.6);
+  s+=flow('M355 359L367 329Q372 311 388 310Q411 308 420 282','air',quiet,2.6,'air-through-spiracle');
   s+=tag('spiracle',lang,310,419,367,329,'cool',true)+tag('tracheole',lang,576,192,420,282,'cool',true);
  }
  if(selected==='fish'){
-  s+=flow('M637 304Q605 302 576 300L534 297','air',quiet,2.5);
+  s+=flow('M638 303C611 304 590 303 566 301Q553 300 541 293','water',quiet,2.5,'water-mouth-to-gills')+ print(444,435,lang==='ms'?'AIR MENGALIR KE INSANG':'WATER FLOWS OVER THE GILLS',{ink:'#bde7f3',size:16,ls:.35});
   s+=tag('gill',lang,566,394,542,316,'cool',true)+tag('lamella',lang,534,165,530,280,'red',true);
  }
  if(selected==='frog'){
-  s+=flow('M365 237Q399 249 420 274','air',quiet,2.45);
+  s+=flow('M358 236Q388 242 415 265','o',quiet,2.65,'oxygen-through-moist-skin')+gasStamp(365,272,'o');
   s+=tag('skin',lang,352,197,420,274,'cool',true)+tag('frogLung',lang,574,391,492,299,'red',true);
  }
  return s;
