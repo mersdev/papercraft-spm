@@ -92,3 +92,12 @@ header{border-bottom:0}
  .mast #steps{margin-top:5px}
  footer{padding-block:5px}
 }
+
+/* ImageGen imagery is separate from translated labels and live animation. */
+:is([data-chapter="1"],[data-chapter="3"]) .stage{background:#10302a}
+:is([data-chapter="1"],[data-chapter="3"]) .mast{background:linear-gradient(180deg,#0c2b24 0%,#10302ab0 67%,transparent 100%)}
+[data-chapter="1"] #art{inset:48px 0 19px}
+@media(max-width:620px){
+ [data-chapter="1"] #art{inset:46px 0 18px}
+ [data-chapter="3"] #art{inset:64px 0 26px}
+}

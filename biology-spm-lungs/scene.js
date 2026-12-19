@@ -31,6 +31,7 @@ const plank=()=>{
 };
 const back=()=>'<rect width="900" height="560" fill="url(#grid)" opacity=".42" mask="url(#gridMask)"/>'+E(454,300,299,189,'#80baab11')+E(454,300,218,173,'#80baab34')+
  line('M180 324Q450 166 721 324M196 337Q450 196 705 337M239 197h18m-9-9v18M652 180h20m-10-10v20','#d9ecd35c',1.2)+plank();
+const edition=(name,x,y,w,h)=>'<image x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" preserveAspectRatio="none" href="./assets/'+name+'-imagegen.webp?v=1" pointer-events="none" aria-hidden="true"/>';
 function numbered(x,y,n){
  return E(x,y,14,14,'#1d3d3e','#ffe5b0',1.4)+print(x,y+5,String(n),{size:13,ls:0});
 }
@@ -111,15 +112,19 @@ function thorax(lang,phase,breath,quiet){
  return s+tag('ribs',lang,253,260,317,280)+tag('lungs',lang,641,286,605,344,'red')+tag('diaphragm',lang,454,463,451,breath==='in'?450:412,'cool')+(phase==='action'?hot(448,421,lang):'')
 }
 function airway(lang,phase,quiet){
- let s=sheet('M392 162Q332 176 301 231Q272 280 254 378Q267 437 328 445H578Q650 444 653 394Q646 292 613 233Q574 172 515 162Z','url(#midnight)','#78a88d',9);
- s+=lungs()+tubes()+profile();
- if(phase==='after'||phase==='done')s+=flow('M403 113Q429 101 447 122Q451 139 451 170L451 226Q456 245 489 262Q520 287 538 325L569 367','air',quiet,3.4);
- s+=tag('nose',lang,467,83,436,111);
- if(phase!=='before')s+=tag('trachea',lang,331,172,449,208,'cool');
- if(phase==='after'||phase==='done'){
-  s+=tag('bronchus',lang,621,192,487,263,'cool')+tag('bronchiole',lang,251,309,371,292,'cool')+tag('alveoli',lang,629,411,573,367,'red');
+ const on=phase==='after'||phase==='done';
+ let s=edition('airway',308,64,284,426);
+ if(on)s+=flow('M386 146Q420 140 437 154Q450 166 449 192L449 293Q468 302 490 321Q514 340 525 369Q535 398 550 411','air',quiet,3.4);
+ s+=tag('nose',lang,336,100,416,141);
+ if(phase!=='before')s+=tag('trachea',lang,550,215,449,249,'cool');
+ if(on){
+  s+=tag('bronchus',lang,330,277,430,308,'cool')+tag('bronchiole',lang,563,362,539,392,'cool');
+  // Tiny air sacs are an enlarged teaching inset, not a macrostructure in the illustration.
+  s+=line('M550 411Q571 425 595 429','#fbe1ac',1.8,'stroke-dasharray="4 4"')+
+    E(614,429,21,21,'#1e3930','#fbe1ac',1.2)+E(607,423,6,6,'#efae92')+E(619,422,6,6,'#efae92')+E(612,434,7,7,'#f4c8a3')+
+    tag('alveoli',lang,566,454,614,429,'red');
  }
- return s+(phase==='action'?hot(451,213,lang):'')
+ return s+(phase==='action'?hot(449,246,lang):'')
 }
 function sac(cx,cy,rx,ry,sheer=false){
  let d='M'+(cx-rx)+' '+cy+'C'+(cx-rx-7)+' '+(cy-ry*.79)+' '+(cx-rx*.64)+' '+(cy-ry-9)+' '+(cx-4)+' '+(cy-ry+2)+'C'+(cx+rx*.65)+' '+(cy-ry-6)+' '+(cx+rx+8)+' '+(cy-ry*.6)+' '+(cx+rx)+' '+cy+'C'+(cx+rx+4)+' '+(cy+ry*.76)+' '+(cx+rx*.42)+' '+(cy+ry+4)+' '+cx+' '+(cy+ry)+'C'+(cx-rx*.62)+' '+(cy+ry+2)+' '+(cx-rx-8)+' '+(cy+ry*.48)+' '+(cx-rx)+' '+cy+'Z';
@@ -132,29 +137,20 @@ function cell(x,y,theta,w=18){
 function capillary(d,gradient){
  return line(d,'#254052',56)+line(d,gradient,48)+line(d,'#f4ccb978',3.6,'transform="translate(0 -20)"')+line(d,'#f0c8b488',2.4,'transform="translate(0 20)"');
 }
-// The colours and depth follow the ImageGen design study; all labels and
-// diffusion paths remain vector definitions reviewed for teaching accuracy.
+// The artwork is an ImageGen cut-paper cutaway. The two diffusion paths
+// remain separate SVG overlays, with opposite directions across the shared wall.
 function exchange(lang,phase,quiet){
- const z=strings[lang],on=phase==='after'||phase==='done';
- const outer='M413 88Q452 66 493 88L484 159C494 197 577 183 613 236C656 301 644 354 589 382C540 405 490 382 453 386C407 390 350 407 306 375C251 337 263 270 299 227C329 191 410 195 423 159Z';
- const air='M429 94Q454 81 478 94L471 163C487 210 556 196 598 245C628 281 632 341 584 363C535 386 484 366 453 370C404 374 350 390 315 358C278 327 286 269 313 239C342 207 412 213 438 164Z';
- const cap='M210 388Q271 352 325 371Q377 391 453 378Q529 365 586 368Q636 371 696 346L698 416Q646 450 585 442Q503 429 453 449Q379 469 315 443Q265 424 211 454Z';
- let s='<g class="exchange-cutaway">';
- s+=sac(326,257,70,83)+sac(580,257,73,76)+sac(319,322,77,68)+sac(595,321,68,71);
- s+=sheet(outer,'url(#sac-paper)','#f6d3a9',9)+path(air,'url(#air-paper)','#fdebca',2.6)+path(air,'url(#fiber)','none');
- s+=line('M427 92Q445 95 440 138M474 100Q466 132 469 158M318 348C291 328 294 278 324 246','#fff0c991',3);
- s+=sheet(cap,'url(#cap-paper)','#ffc7a2',8)+path(cap,'url(#fiber)','none');
- s+=line('M217 395Q273 367 323 382Q378 403 453 389Q527 376 587 378Q642 382 689 358','#ffbfa9',2);
- s+=cell(251,408,9,21)+cell(314,406,19,25)+cell(371,429,3,23)+cell(442,422,-11,27)+cell(512,409,-8,24)+cell(580,406,7,26)+cell(649,402,-18,23);
- s+=line('M340 373Q378 387 424 378T510 373Q542 365 579 373','#ffecba',3)+line('M340 378Q378 392 424 383T510 378Q542 370 579 378','#f19f89',2);
- s+=print(454,255,z.airspace,{size:21,ink:'#542f32',ls:1.1});
+ const on=phase==='after'||phase==='done';
+ let s='<g class="exchange-cutaway">'+edition('alveolus',226,58,448,479);
+ s+=tag('alveoli',lang,542,112,474,264,'cream',true);
  if(on){
-  s+=flow('M365 427Q367 393 363 367L354 314','c',quiet,2.35,[354,314,-100]);
-  s+=flow('M540 315Q531 352 532 381L536 418','o',quiet,2.55,[536,418,84]);
-  s+=tag('co2',lang,345,257,354,314,'red',true)+tag('o2',lang,548,257,540,315,'cool',true);
+  s+=flow('M368 462Q390 432 394 407Q401 376 392 345','c',quiet,2.35,[392,345,-106]);
+  s+=flow('M534 340Q516 375 520 407Q521 439 540 454','o',quiet,2.55,[540,454,49]);
+  s+=tag('co2',lang,349,289,392,345,'red',true)+tag('o2',lang,548,289,534,340,'cool',true);
  }
- s+=tag('wall',lang,582,148,564,368,'cream',true)+tag('capillary',lang,454,476,446,436,'cool',true);
- return s+(phase==='action'?hot(455,317,lang):'')+'</g>';
+ s+=tag('wall',lang,553,214,569,389,'cream',true);
+ s+=tag('capillary',lang,450,517,462,478,'cool',true);
+ return s+(phase==='action'?hot(453,335,lang):'')+'</g>';
 }
 function tile(x,y,r,rot=0){
  let p=[];for(let i=0;i<6;i++){const a=rot+i*Math.PI/3;p.push([x+r*Math.cos(a),y+r*Math.sin(a)])}
@@ -247,6 +243,6 @@ function compare(lang,phase,selected,quiet){
 }
 export function markup({index,language,phase,animal,breath,quiet,narrow}){
  const draw=[()=>airway(language,phase,quiet),()=>thorax(language,phase,breath,quiet),()=>exchange(language,phase,quiet),()=>tissue(language,phase,quiet),()=>compare(language,phase,animal,quiet)];
- const vb=index===2?(narrow?'180 55 540 472':'119 42 666 485'):(narrow?'167 37 565 526':'0 0 900 540');
- return '<svg xmlns="http://www.w3.org/2000/svg" id="diorama" viewBox="'+vb+'" role="group" aria-label="'+esc(ui[language].diagram)+'">'+defs()+(index===2?'':back())+draw[index]()+'</svg>';
+ const vb=index===2?(narrow?'218 46 464 517':'94 44 712 519'):index===0?(narrow?'258 41 384 482':'166 43 568 492'):(narrow?'167 37 565 526':'0 0 900 540');
+ return '<svg xmlns="http://www.w3.org/2000/svg" id="diorama" viewBox="'+vb+'" role="group" aria-label="'+esc(ui[language].diagram)+'">'+defs()+((index===0||index===2)?'':back())+draw[index]()+'</svg>';
 }
