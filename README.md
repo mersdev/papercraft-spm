@@ -21,3 +21,7 @@ python3 -m http.server 8000
 Then open `http://localhost:8000/`.
 
 To publish on GitHub, configure [Settings → Pages](https://github.com/mersdev/papercraft-spm/settings/pages): choose **Deploy from a branch**, **main**, **/ (root)**. The published gallery is at `https://mersdev.github.io/papercraft-spm/` once the deployment succeeds.
+
+## Build another papercraft lesson
+
+Use the [Papercraft Web App skill](.agents/skills/papercraft-web-app/SKILL.md) to match the opening, animation, language controls and phone layout of these three reference lessons.
