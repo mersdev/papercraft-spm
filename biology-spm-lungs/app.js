@@ -1,6 +1,6 @@
 import {story,ui,labels,animals} from './story.js?v=breath-paper-arrows-1';
 import {markup,drawBreathing,drawBreathAir,breathSeconds,placeStillWisps} from './scene.js?v=fish-water-arrows-1';
-import {voicePlayer} from './sound.js?v=breath-1';
+import {voicePlayer} from './sound.js?v=animal-voice-cues-1';
 const $=s=>document.getElementById(s),app=$('app'),stage=$('stage'),art=$('art'),gate=$('opening'),menu=$('menu'),note=$('note');
 const narrow=matchMedia('(max-width:640px)'),reduce=matchMedia('(prefers-reduced-motion:reduce)');
 const cues={},done=new Set(),key='spm-lungs-v1';
@@ -67,9 +67,9 @@ function syncUI(){
  set('pause',paused?U().resume:U().pause);set('skip',payoff?U().finish:U().skip);
  set('next',index===story.length-1?U().end:U().next+' →');set('notes',U().notes);
  const animalPicked=index===4&&animal;
- $('prompt').hidden=!action&&!(animalPicked&&!finished);
- if(finished&&animalPicked)set('caption',animals[animal][lang][1]);
- set('prompt',index===4&&animal?animals[animal][lang][1]:U().how);
+ $('prompt').hidden=!action;
+ if(animalPicked&&(payoff||finished))set('caption',animals[animal][lang][1]);
+ set('prompt',U().how);
  const compare=$('breathing-options');
  compare.hidden=index!==1||!finished;
  if(!compare.hidden){
@@ -84,7 +84,13 @@ function syncUI(){
   options.replaceChildren(...Object.keys(animals).map(id=>{
    const b=document.createElement('button');b.type='button';b.dataset.animal=id;
    b.textContent=animals[id][lang][0];b.setAttribute('aria-pressed',String(id===animal));
-   b.onclick=()=>{if(state==='action')perform(id);else{animal=id;syncUI();paint();options.querySelector('[data-animal="'+id+'"]').focus({preventScroll:true})}};
+   b.onclick=()=>{
+    if(state==='action'){perform(id);return;}
+    if(animal===id)return;
+    animal=id;
+    if(state==='after')phase('after',false);else{syncUI();paint();}
+    options.querySelector('[data-animal="'+id+'"]')?.focus({preventScroll:true});
+   };
    return b
   }))
  }
@@ -178,9 +184,10 @@ function tick(ms){
   }
  }
  if(!(state==='before'||state==='after'))return;
- const cue=sound.timing(lang,index,state);elapsed=sound.advance(lang,index,state,elapsed,delta);
+ const focusAnimal=index===4&&state==='after'?animal:null;
+ const cue=sound.timing(lang,index,state,focusAnimal);elapsed=sound.advance(lang,index,state,elapsed,delta,focusAnimal);
  if(elapsed>=cue.mark){
-  set('caption',C()[state][1]);
+  if(!focusAnimal)set('caption',C()[state][1]);
   if(index===1&&state==='after'&&breath==='in'){startBreath('out');paint()}
  }
  if(elapsed>=cue.end){if(state==='before')phase('action',true);else finish()}
