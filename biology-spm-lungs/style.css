@@ -19,8 +19,15 @@ dialog{background:#29423d;border:1px solid #bed9bf77;border-radius:9px 21px 7px 
   header { display:grid; grid-template-columns:minmax(0,1fr); gap:8px; align-items:start; }
   .brand h1 { white-space:normal; }
   .brand p { max-width:none; }
-  .toolbar { display:grid; grid-template-columns:minmax(0,1fr) auto auto; width:100%; gap:6px; }
+  .toolbar { display:grid; grid-template-columns:44px 44px auto; justify-content:end; width:100%; gap:6px; }
   .toolbar .lang { width:100%; min-width:0; max-width:none; min-height:44px; white-space:normal; line-height:1.15; }
   .toolbar .icon:not(.lang) { width:44px; min-height:44px; }
   .toolbar #chapters { min-height:44px; margin:0; }
 }
+
+.lang-code{display:none}
+@media(max-width:620px){.lang-full{display:none}.lang-code{display:inline}}
+#gateLanguage{display:inline-flex;align-items:center;justify-content:center;width:100%;min-height:44px;padding:7px 12px;border-radius:8px;border:1px solid #baa783;background:#344b45;color:var(--paper);box-shadow:none;font:750 .84rem system-ui,sans-serif;line-height:1.25;text-align:center}
+#gateLanguage:hover{border-color:var(--gold);color:var(--gold)}
+#gateLanguage{margin-top:10px}
+#opening .gate-controls{margin-top:14px}

@@ -19,9 +19,12 @@ function progress(){
 function localize(){
  document.documentElement.lang=lang;document.title=U().name+' · '+U().tag;
  for(const [node,label] of Object.entries({brand:'name',tag:'tag',chapterLabel:'chapters',diagram:'diagram',legendO:'oxygen',legendC:'carbon',sources:'reference',gateTitle:'name',gateLead:'lead',gateHint:'pick',soundOn:'voice',soundOff:'silent',menuTitle:'chapterMenu'}))set(node,U()[label]);
- for(const id of ['language','gateLanguage']){
-  const label=lang==='ms'?'Tukar ke Bahasa Inggeris':'Switch to Malay';set(id,label);$(id).setAttribute('aria-label',label);
- }
+ const label=lang==='ms'?'Tukar ke Bahasa Inggeris':'Switch to Malay',nav=$('language');
+ nav.lang=$('gateLanguage').lang=lang;
+ nav.setAttribute('aria-label',label);
+ nav.querySelector('.lang-full').textContent=label;
+ nav.querySelector('.lang-code').textContent=lang==='en'?'BM':'EN';
+ set('gateLanguage',label);
  set('gateTag',U().tag.toUpperCase());set('menuTag',U().tag);
  $('audio').setAttribute('aria-label',U().sound);$('replay').setAttribute('aria-label',U().replay);$('replay').title=U().replay;
  document.querySelectorAll('[data-close]').forEach(x=>x.textContent=U().close);

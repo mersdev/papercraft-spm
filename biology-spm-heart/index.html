@@ -212,13 +212,15 @@ main.inspecting.exploring:not(.chapter-hold):not(.detail-from-playback) #returnS
 
 @media (max-width:620px) and (orientation:portrait) {
  main.is-playing .filmHead { display:grid; grid-template-columns:minmax(0,1fr); gap:8px; }
- main.is-playing .filmHead .filmTools { display:grid; grid-template-columns:minmax(0,1fr) auto 44px; gap:6px; width:100%; }
+ main.is-playing .filmHead .filmTools { display:grid; grid-template-columns:44px auto 44px; justify-content:end; gap:6px; width:100%; }
  main.is-playing .filmHead #languageToggle { width:100%; min-width:0; white-space:normal; line-height:1.15; }
  main.is-playing .filmHead .filmTools button { min-height:44px; }
 }
+.lang-code{display:none}
+@media(max-width:620px){.lang-full{display:none}.lang-code{display:inline}}
 </style>
 </head><body><main id="theatre">
-<header class="filmHead"><div class="scene-heading"><p class="eyeline" id="sceneCount">Babak 01 / 05</p><h2 id="sceneName">Kembali ke jantung</h2></div><div class="filmTools"><button id="languageToggle" class="languageSwitch" type="button" lang="ms">Tukar ke Bahasa Inggeris</button><button type="button" id="chapterMenu" aria-haspopup="dialog"><span id="chapterWord">Babak</span> <span id="chapterTotal">1 / 5</span></button><button id="sound" type="button" aria-pressed="false" aria-label="Hidupkan suara"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="speaker" d="M3 8h4l5-4v16l-5-4H3z"/><path class="sound-wave" d="M15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/><path class="sound-x" d="m16 9 6 6m0-6-6 6"/></svg></button></div></header>
+<header class="filmHead"><div class="scene-heading"><p class="eyeline" id="sceneCount">Babak 01 / 05</p><h2 id="sceneName">Kembali ke jantung</h2></div><div class="filmTools"><button id="languageToggle" aria-label="Tukar ke Bahasa Inggeris" class="languageSwitch" type="button" lang="ms"><span class="lang-full">Tukar ke Bahasa Inggeris</span><span class="lang-code" aria-hidden="true">EN</span></button><button type="button" id="chapterMenu" aria-haspopup="dialog"><span id="chapterWord">Babak</span> <span id="chapterTotal">1 / 5</span></button><button id="sound" type="button" aria-pressed="false" aria-label="Hidupkan suara"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="speaker" d="M3 8h4l5-4v16l-5-4H3z"/><path class="sound-wave" d="M15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/><path class="sound-x" d="m16 9 6 6m0-6-6 6"/></svg></button></div></header>
 <section class="intro"><p class="eyebrow" id="course">Biologi SPM · Tingkatan 4</p><h1><span id="titleStart">Jejak Satu</span> <i id="titleEm">Denyut</i></h1><p id="intro">Ikuti satu sel darah merah, dari jantung ke peparu dan seluruh badan.</p></section>
 <section id="player" class="player" aria-label="Animasi papercraft">
 <div class="mobileExplore"><p id="inspectHint">Sentuh bahagian untuk tahu fungsinya</p><button id="cameraView" type="button">Lihat rajah penuh</button></div>
@@ -513,7 +515,12 @@ function setGateLanguage(lang){
 function showLanguageSwitch(id,lang){
   const b=$(id);
   b.lang=lang;
-  b.textContent=lang==="en"?"Switch to Malay":"Tukar ke Bahasa Inggeris";
+  const label=lang==="en"?"Switch to Malay":"Tukar ke Bahasa Inggeris";
+  if(id==="languageToggle"){
+    b.querySelector(".lang-full").textContent=label;
+    b.querySelector(".lang-code").textContent=lang==="en"?"BM":"EN";
+    b.setAttribute("aria-label",label);
+  }else b.textContent=label;
 }
 const otherLanguage=lang=>lang==="ms"?"en":"ms";
 function updateSoundLabel(){

@@ -3,13 +3,13 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Satu Nafas · Biologi Tingkatan 4</title>
 <meta name="description" content="An interactive papercraft journey through breathing and the exchange of gases, for KSSM Form 4 Biology Chapter 8.">
-<meta name="theme-color" content="#142528"><link rel="stylesheet" href="style.css?v=breath-mobile-2">
+<meta name="theme-color" content="#142528"><link rel="stylesheet" href="style.css?v=breath-lang-3">
 </head><body>
 <main id="app" data-phase="opening">
  <header>
   <div class="brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 30 30"><path d="M14 6v9L10 18M16 6v9l4 3M13 12l-3-2-4 4-3 8 2 4 6-1 2-4Zm4 0 3-2 4 4 3 8-2 4-6-1-2-4Z"/></svg></span><div><h1 id="brand">Satu Nafas</h1><p id="tag">Biologi Tingkatan 4 · Bab 8</p></div></div>
   <nav aria-label="Story settings" class="toolbar">
-   <button id="language" type="button" class="icon lang" aria-label="Switch to English">EN</button>
+   <button id="language" aria-label="Tukar ke Bahasa Inggeris" type="button" class="lang" lang="ms"><span class="lang-full">Tukar ke Bahasa Inggeris</span><span class="lang-code" aria-hidden="true">EN</span></button>
    <button id="audio" class="icon" type="button" aria-label="Bunyi" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h4l5-4v16l-5-4H3z"/><path class="wave" d="M15 8a6 6 0 0 1 0 8l1.5 1.3a8 8 0 0 0 0-10.6zm3-3a10 10 0 0 1 0 14l1.5 1.4a12 12 0 0 0 0-16.8z"/><path class="off" d="m16 8 7 7-1.4 1.4-7-7zm5.6 0 1.4 1.4-7 7-1.4-1.4z"/></svg></button>
    <button id="chapters" type="button" aria-haspopup="dialog"><span id="chapterLabel">Babak</span> <span id="progress">0 / 5</span></button>
   </nav>
@@ -32,13 +32,14 @@
  </section>
  <footer><span>SPM · KSSM BIOLOGI</span><span><a id="sources" href="README.md">Sumber pembelajaran</a> · <a href="../">Papercraft SPM</a></span></footer>
 </main>
-<dialog id="opening" aria-labelledby="gateTitle">
- <div class="opening-head"><p class="kicker" id="gateTag">BIOLOGI TINGKATAN 4 · BAB 8</p><button id="gateLanguage" class="icon lang" type="button" aria-label="Switch to English">EN</button></div>
+<dialog id="opening" aria-labelledby="gateTitle" aria-describedby="gateLead gateHint">
+ <p class="kicker" id="gateTag">BIOLOGI TINGKATAN 4 · BAB 8</p>
  <h2 id="gateTitle">Satu Nafas</h2><p id="gateLead"></p><p id="gateHint" class="subtle"></p>
+ <button id="gateLanguage" type="button" lang="ms">Tukar ke Bahasa Inggeris</button>
  <div class="gate-controls"><button id="soundOn" class="primary" type="button"></button><button id="soundOff" type="button"></button></div>
 </dialog>
 <dialog id="menu" aria-labelledby="menuTitle"><div class="dialog-head"><div><p class="kicker" id="menuTag"></p><h2 id="menuTitle"></h2></div><button type="button" data-close></button></div><div id="chapterList"></div></dialog>
 <dialog id="note" aria-labelledby="noteTitle"><div class="dialog-head"><div><p class="kicker" id="noteTag"></p><h2 id="noteTitle"></h2></div><button type="button" data-close></button></div><p id="noteBody"></p></dialog>
 <noscript>Hidupkan JavaScript untuk memainkan cerita. Enable JavaScript to use the interactive lesson.</noscript>
-<script type="module" src="app.js?v=breath-1"></script>
+<script type="module" src="app.js?v=breath-lang-3"></script>
 </body></html>
