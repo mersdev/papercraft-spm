@@ -1,8 +1,8 @@
 <!doctype html>
-<html lang="ms">
+<html lang="en">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Kisah papercraft bernarasi tentang perjalanan darah melalui jantung, peparu dan badan. Biologi Tingkatan 4.">
-<meta name="theme-color" content="#142923"><title>Jejak Satu Denyut · Biologi SPM</title>
+<meta name="theme-color" content="#142923"><title>One Heartbeat · SPM Biology</title>
 <style>
 :root{color-scheme:dark;--bg:#17151c;--paper:#fff2dd;--muted:#dbc9c9;--rose:#ffa69d;--gold:#ffcf88;--line:#57434e;--mono:ui-monospace,Consolas,monospace}
 *{box-sizing:border-box}body{margin:0;color:var(--paper);background:radial-gradient(ellipse at 50% -8%,#372630,var(--bg) 67%);font:16px/1.5 system-ui,sans-serif;min-height:100vh}main{max-width:1080px;margin:auto;padding:21px clamp(12px,3vw,32px) 26px}header{display:flex;justify-content:space-between;gap:10px;align-items:center;color:var(--muted);font-size:.79rem}a{color:inherit;text-underline-offset:.2em}header a{white-space:nowrap}.eyebrow,.plate,.eyeline,label{font:750 .66rem/1.4 var(--mono);letter-spacing:.13em;text-transform:uppercase}.eyebrow{padding:4px 9px;border:1px solid var(--line);border-radius:30px;text-align:center}.intro{padding:20px 0 14px}.intro h1{font:600 clamp(2.6rem,7.1vw,6.1rem)/.96 Georgia,serif;letter-spacing:-.071em;margin:0}.intro h1 i{font-weight:500;color:var(--rose)}.intro p{color:var(--muted);margin:8px 0 0;font-size:clamp(.86rem,2vw,1rem)}
@@ -294,7 +294,10 @@ main.inspecting #flowArrow{display:none}
 
 /* Independent ImageGen cutouts; SVG remains the diagram's interaction layer. */
 .stage,.stage[data-camera=detail] #art{background:transparent}
-.stage{background:#975d66 url("heart-stage-paper.webp?v=2") center / cover no-repeat}
+.stage{background:#123126 url("../biology-spm-lungs/assets/stage-imagegen.webp?v=layers-1") center / cover no-repeat}
+.stage:after{box-shadow:inset 0 0 min(15vw,130px) #0b211845}
+#art .organ-name{stroke:#19372c}
+@media(max-width:620px){main.is-playing .stage{border-color:#b9d5bf63}}
 #art{background:transparent!important}
 #art .organ-name{fill:#fff0cf;paint-order:stroke fill;stroke:#63404a;stroke-width:3px;stroke-linejoin:round}
 #art #lung image,#art #bodyArt image{filter:drop-shadow(0 8px 9px #4426316e)}
@@ -324,8 +327,7 @@ main.inspecting :is(#flowArrow,#flowArrowMid,#flowArrowFar,#flowArrowLead){displ
  <text x="744" y="338" text-anchor="middle" class="ink organ-name" id="artBody">TISU BADAN</text>
 </g>
 <g id="heart" class="organ">
- <image href="heart-cutaway.webp?v=imagegen-1" x="288" y="16" width="324" height="389" preserveAspectRatio="none" clip-path="url(#heartArtEdge)" aria-hidden="true"/>
- <defs><clipPath id="heartArtEdge"><rect x="288" y="16" width="324" height="389" rx="19"/></clipPath></defs>
+ <image href="heart-cutout.webp?v=forest-cutout-1" x="288" y="16" width="324" height="389" preserveAspectRatio="none" aria-hidden="true"/>
  <text id="artHeart" x="450" y="425" text-anchor="middle" class="ink">JANTUNG</text>
 </g>
 <g id="routes" aria-hidden="true">
@@ -396,7 +398,7 @@ const LABELS={"ms":{"title":"Jejak Satu","em":"Denyut","course":"Biologi SPM · 
 const $=id=>document.getElementById(id);
 const track=$("narration"), stage=$("stage"), art=$("art"), cell=$("moving"), play=$("play");
 const reduced=matchMedia("(prefers-reduced-motion: reduce)");
-let language="ms", chosen="ms", L=LABELS.ms, SCENES=SCENES_MS, CUES=CUES_MS;
+let language="en", chosen="en", L=LABELS.en, SCENES=SCENES_EN, CUES=CUES_EN;
 let duration=CUES.at(-1).end, sceneStarts=SCENES.map((_,i)=>CUES.find(x=>x.scene===i).start);
 let pending=null, gateTime=0, chapterLock=0, chapterDone=false, chapterGateDone=false;
 const limit=()=>chapterLock<SCENES.length-1?sceneStarts[chapterLock+1]-.15:duration;
@@ -1000,6 +1002,6 @@ chapterDrawer.addEventListener("close",()=>{
   if(resumeAfterChapters){resumeAfterChapters=false;play.click();}
 });
 gate.addEventListener("cancel",e=>{e.preventDefault();if(!started)begin(false);else{gate.close();$("chapterMenu").focus();}});
-setPlayerLanguage("ms");updateSoundLabel();render(0);openGate();
+setPlayerLanguage("en");updateSoundLabel();render(0);openGate();
 
 </script></body></html>

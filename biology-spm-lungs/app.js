@@ -4,9 +4,10 @@ import {voicePlayer} from './sound.js?v=full-animal-narration-1';
 const $=s=>document.getElementById(s),app=$('app'),stage=$('stage'),art=$('art'),gate=$('opening'),menu=$('menu'),note=$('note');
 const narrow=matchMedia('(max-width:640px)'),reduce=matchMedia('(prefers-reduced-motion:reduce)');
 const cues={},done=new Set(),key='spm-lungs-v1';
-let lang='ms',index=0,state='before',elapsed=0,last=-1,spoken=false,paused=false,animal=null,breath=null,freeze=false,chest=0,breathAge=0,breathStart=0;
+let lang='en',index=0,state='before',elapsed=0,last=-1,spoken=false,paused=false,animal=null,breath=null,freeze=false,chest=0,breathAge=0,breathStart=0;
 try{
- if(localStorage.getItem(key+'-lang')==='en')lang='en';
+ const preferredLanguage=localStorage.getItem(key+'-lang');
+ if(preferredLanguage==='en'||preferredLanguage==='ms')lang=preferredLanguage;
  const a=JSON.parse(localStorage.getItem(key+'-done')||'[]');if(Array.isArray(a))a.filter(x=>Number.isInteger(x)&&x>=0&&x<story.length).forEach(x=>done.add(x));
 }catch{}
 const sound=voicePlayer(cues,e=>{const s=e?ui[lang].missing:'';if($('tip').textContent!==s)$('tip').textContent=s});

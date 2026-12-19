@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ms"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#142923"><meta name="description" content="Follow a bite through the human digestive system. Interactive bilingual papercraft for KSSM Form 4 Biology."><title>Jejak Satu Suapan | Biologi SPM</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#142923"><meta name="description" content="Follow a bite through the human digestive system. Interactive bilingual papercraft for KSSM Form 4 Biology."><title>A Bite’s Journey · SPM Biology</title>
 <style>
 :root{color-scheme:dark;--ink:#eaf3dd;--muted:#b9c7aa;--gold:#ffda8b;--line:#8da17d;--forest:#172c28;--card:#263d34;--paper:#efca8b}
 *{box-sizing:border-box}body{margin:0;background:#111f1d;color:var(--ink);font:15px/1.45 system-ui,sans-serif}button,a{font:inherit}button{cursor:pointer;color:var(--ink);background:#243b33;border:1px solid #819877;border-radius:5px 12px 5px 12px;min-height:44px;padding:7px 13px;font-weight:730;touch-action:manipulation}button:hover{border-color:var(--gold)}button:focus-visible,a:focus-visible{outline:3px solid #fff0ad;outline-offset:2px}button:disabled{opacity:.45;cursor:default}[hidden]{display:none!important}a{color:inherit}p{margin:0}#story{min-height:100svh;display:flex;flex-direction:column;align-items:center;background:radial-gradient(ellipse at 50% 37%,#405746,#203d33 52%,#152b27 78%,#141f1c);padding:0 0 env(safe-area-inset-bottom)}
@@ -93,7 +93,8 @@ header{padding-inline:clamp(13px,3vw,28px)}
 .line-tip.active{fill:#ffdf83;stroke-width:1.25}
 .flow-trail{stroke-width:2.6;opacity:.68}.flow-arrow{pointer-events:none}
 
-#stage{background:#173329 url("../biology-spm-lungs/assets/stage-imagegen.webp?v=layers-1") center / cover no-repeat}
+#stage{background:#123126 url("../biology-spm-lungs/assets/stage-imagegen.webp?v=layers-1") center / cover no-repeat}
+#art .scene image{filter:drop-shadow(0 4px 4px #081b1480)}
 #stage .mark:not([aria-expanded=true]){background:#ffe2a4;color:#253326;border-color:#edc688;box-shadow:0 4px 6px #14231da8}
 #stage .mark.active,#stage .mark[aria-expanded=true]{background:#fff3c8;color:#1b2e25;outline:2px solid #ffdf99;outline-offset:2px}
 </style></head><body>
@@ -105,17 +106,17 @@ header{padding-inline:clamp(13px,3vw,28px)}
  <filter id="paperShadow" x="-.18" y="-.18" width="1.36" height="1.42"><feDropShadow dx="1" dy="6" stdDeviation="3.8" flood-color="#122721" flood-opacity=".69"/></filter>
  </defs>
 <!-- 01 Mouth and oesophagus: profile cutaway, food travels posteriorly. -->
-<g class="scene on" id="s0"><image href="mouth-imagegen.webp?v=1" x="120" y="12" width="400" height="449" preserveAspectRatio="none" aria-hidden="true"/></g>
+<g class="scene on" id="s0"><image href="mouth-cutout.webp?v=forest-cutout-1" x="120" y="12" width="400" height="449" preserveAspectRatio="none" aria-hidden="true"/></g>
 <!-- 02 Stomach and outlet. -->
-<g class="scene" id="s1"><image href="stomach-imagegen.webp?v=1" x="120" y="12" width="400" height="449" preserveAspectRatio="none" aria-hidden="true"/></g>
+<g class="scene" id="s1"><image href="stomach-cutout.webp?v=forest-cutout-1" x="120" y="12" width="400" height="449" preserveAspectRatio="none" aria-hidden="true"/></g>
 <!-- 03 Duodenum and accessory organs. -->
 <g class="scene" id="s2">
- <image href="bile-pancreas-imagegen.webp?v=1" x="120" y="14" width="400" height="435" preserveAspectRatio="none" aria-hidden="true"/>
+ <image href="bile-pancreas-cutout.webp?v=forest-cutout-1" x="120" y="14" width="400" height="435" preserveAspectRatio="none" aria-hidden="true"/>
 </g>
 <!-- 04 Small intestine lining and villus, with liver and cells. -->
-<g class="scene" id="s3"><image href="villus-imagegen.webp?v=1" x="108" y="25.5" width="424" height="424" preserveAspectRatio="none" aria-hidden="true"/></g>
+<g class="scene" id="s3"><image href="villus-cutout.webp?v=forest-cutout-1" x="108" y="25.5" width="424" height="424" preserveAspectRatio="none" aria-hidden="true"/></g>
 <!-- 05 Large intestine, rectum and outlet. -->
-<g class="scene" id="s4"><image href="large-intestine-imagegen.webp?v=1" x="108" y="25.5" width="424" height="424" preserveAspectRatio="none" aria-hidden="true"/></g>
+<g class="scene" id="s4"><image href="large-intestine-cutout.webp?v=forest-cutout-1" x="108" y="25.5" width="424" height="424" preserveAspectRatio="none" aria-hidden="true"/></g>
 <g id="motion" aria-hidden="true"></g>
 <g id="leaders" aria-hidden="true"></g>
 </svg>
@@ -158,7 +159,7 @@ const words={
  ms:{title:"Jejak Satu Suapan",kicker:"BIOLOGI SPM · BAB 9",intro:"Ikuti makanan dari mulut hingga ke usus. Lihat bagaimana nutrien dipecahkan, diserap dan digunakan oleh badan.",switch:"Tukar ke Bahasa Inggeris",with:"Main dengan suara",without:"Terus tanpa suara",chapter:"Babak",menu:"Pilih babak",close:"Tutup",next:"Babak seterusnya",again:"Ulang babak",pause:"Berhenti sekejap",resume:"Sambung",return:"Tutup maklumat",on:"Hidupkan suara",off:"Senyapkan suara",parts:"Terokai bahagian pencernaan",paused:"Sentuh bahagian untuk tahu fungsinya.",done:"Babak selesai. Tekan Babak seterusnya untuk meneruskan.",finished:"Kisah selesai. Sentuh mana-mana label untuk mengulang kaji.",coverage:"Tingkatan 4 · Bahagian 9.1–9.5",source:"Buku teks KPM",home:"Koleksi SPM",art:"Rajah papercraft sistem pencernaan manusia",fallback:"Audio tidak dapat dimainkan. Sari kata masih dipaparkan."},
  en:{title:"A Bite’s Journey",kicker:"SPM BIOLOGY · CHAPTER 9",intro:"Follow food from the mouth to the gut. See how nutrients are broken down, absorbed and used by the body.",switch:"Switch to Malay",with:"Play with sound",without:"Continue without sound",chapter:"Chapter",menu:"Choose a chapter",close:"Close",next:"Next chapter",again:"Replay chapter",pause:"Pause",resume:"Resume",return:"Close details",on:"Turn sound on",off:"Mute sound",parts:"Explore the digestive system",paused:"Tap a part to see what it does.",done:"Chapter complete. Tap Next chapter to continue.",finished:"Story complete. Tap any label to review it.",coverage:"Form 4 · Sections 9.1–9.5",source:"KPM textbook",home:"SPM collection",art:"Papercraft diagram of the human digestive system",fallback:"Audio could not play. Captions are still available."}
 };
-const state={lang:"ms",chapter:0,step:0,p:0,started:false,playing:false,sound:false,done:false,detail:null,returnRunning:false,seen:new Set(),raf:0,base:0,epoch:0,audioStart:0,audioReady:false,drawerPlaying:false};
+const state={lang:"en",chapter:0,step:0,p:0,started:false,playing:false,sound:false,done:false,detail:null,returnRunning:false,seen:new Set(),raf:0,base:0,epoch:0,audioStart:0,audioReady:false,drawerPlaying:false};
 const reduce=matchMedia("(prefers-reduced-motion: reduce)");
 const phonePortrait=matchMedia("(max-width:620px) and (orientation:portrait)");
 const step=()=>story[state.chapter].steps[state.step];
