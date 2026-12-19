@@ -91,7 +91,7 @@ header{padding-inline:clamp(13px,3vw,28px)}
 .leader.active{stroke-width:3}
 .line-tip{fill:#f5da9f;stroke:#443e2d;stroke-width:.9;pointer-events:none}
 .line-tip.active{fill:#ffdf83;stroke-width:1.25}
-.flow-trail{stroke-width:5;opacity:.98}
+.flow-trail{stroke-width:2.6;opacity:.68}.flow-arrow{pointer-events:none}
 
 #stage{background:#173329 url("../biology-spm-lungs/assets/stage-imagegen.webp?v=layers-1") center / cover no-repeat}
 #stage .mark:not([aria-expanded=true]){background:#ffe2a4;color:#253326;border-color:#edc688;box-shadow:0 4px 6px #14231da8}
@@ -297,6 +297,15 @@ function drawKey(){
    label.append(swatch,state.lang==="en"?en:ms);return label;
  }));
 }
+function cutPaperArrow(color){
+ const g=node("g",{class:"flow-arrow","aria-hidden":"true"});
+ const d="M-9 -2.8H-1V-6.1L10 0L-1 6.1V2.8H-9L-7.2 0Z";
+ g.append(node("path",{d,transform:"translate(.25 1.45)",fill:"#573f31"}),
+   node("path",{d,fill:color,stroke:"#664b37","stroke-width":".78","stroke-linejoin":"round"}),
+   node("path",{d:"M-.75-5.3 8.6 0H-.75Z",fill:"#fff5de",opacity:".34"}),
+   node("path",{d:"M-7.5-2.1H-1.15M-.6-4.95 8.1-.2",fill:"none",stroke:"#fff4da","stroke-width":".63","stroke-linecap":"round",opacity:".83"}));
+ return g;
+}
 function mountFlows(){
  const fx=$("motion");fx.replaceChildren();
  tubes=FLOWS[state.chapter][state.step].map(([k,d,start=0,end=1])=>{
@@ -311,9 +320,9 @@ function mountFlows(){
    }
    if(k==="mix"){const liquid=node("g",{"data-liquid":"",fill:"#f9ad75",visibility:"hidden"});liquid.innerHTML=glyphs.drop;particle.append(liquid);}
    const contraction=(k==="bolus")?node("path",{d:"M-14-7q14 13 28 0m-13 7q13 10 26 0",class:"flow-contraction"}):null;
-   const pointer=(k==="bile"||k==="enzyme")?node("path",{d:"M-6-5 3 0-6 5",stroke:color,"stroke-width":2.5,"stroke-linecap":"round","stroke-linejoin":"round",fill:"none"}):null;
-   g.append(path);if(contraction)g.append(contraction);if(pointer)g.append(pointer);g.append(particle);fx.append(g);
-   return {k,g,path,particle,pointer,contraction,start,end,all:path.getTotalLength()};
+   const arrows=[cutPaperArrow(color),cutPaperArrow(color),cutPaperArrow(color)];
+   g.append(path);if(contraction)g.append(contraction);g.append(...arrows,particle);fx.append(g);
+   return {k,g,path,particle,arrows,contraction,start,end,all:path.getTotalLength()};
  });
  drawKey();
 }
@@ -323,15 +332,28 @@ function paintFlows(p){
  const progress=reduce.matches?(p<.5?0:1):p;
  for(const t of tubes){
    const q=Math.max(0,Math.min(1,(progress-t.start)/(t.end-t.start))), active=progress>=t.start&&progress<=t.end;
-   t.g.setAttribute("visibility",active?"visible":"hidden");
-   if(!active)continue;
-   const head=t.all*q,xy=t.path.getPointAtLength(head),trail=Math.min(22,head);
+   const quiet=reduce.matches;
+   t.g.setAttribute("visibility",active||quiet?"visible":"hidden");
+   if(!active&&!quiet)continue;
+   const head=t.all*q,xy=t.path.getPointAtLength(head),trail=Math.min(46,head);
+   t.path.setAttribute("visibility",quiet?"hidden":"visible");
    t.path.setAttribute("stroke-dasharray","0 "+(head-trail)+" "+trail+" "+Math.max(1,t.all));
-   if(t.pointer){
-     const mid=t.path.getPointAtLength(Math.max(0,head-17)), back=t.path.getPointAtLength(Math.max(0,head-26));
-     t.pointer.setAttribute("visibility",head>25?"visible":"hidden");
-     t.pointer.setAttribute("transform",`translate(${mid.x} ${mid.y}) rotate(${Math.atan2(mid.y-back.y,mid.x-back.x)*180/Math.PI})`);
-   }
+   t.arrows.forEach((arrow,i)=>{
+     const gap=Math.min(25,t.all*.46);
+     const distance=quiet?t.all*(i===0?.55:.77):i===2?Math.min(t.all-5,head+gap):head-gap-i*28;
+     const alpha=quiet?(i===0||i===1&&t.all>125?1:0):
+       i===2?Math.max(0,Math.min(1,(gap+15-head)/15))*.82:Math.max(0,Math.min(1,(distance-3)/10))*(i===0?1:.83);
+     arrow.setAttribute("visibility",alpha>.07?"visible":"hidden");
+     if(alpha<=.07)return;
+     arrow.setAttribute("opacity",alpha);
+     const pos=t.path.getPointAtLength(distance),a=t.path.getPointAtLength(Math.max(0,distance-3)),b=t.path.getPointAtLength(Math.min(t.all,distance+3));
+     const angle=Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI;
+     const scale=t.all<45?.79:i===0?1:.88;
+     arrow.setAttribute("transform",`translate(${pos.x} ${pos.y}) rotate(${angle}) scale(${scale})`);
+   });
+   t.particle.setAttribute("visibility",active?"visible":"hidden");
+   if(t.contraction)t.contraction.setAttribute("visibility",active&&!quiet?"visible":"hidden");
+   if(!active)continue;
    let scale=t.k==="residue"?1.22-.52*q:1;
    if(t.k==="fat")scale=.85+.24*q;
    if(t.k==="bite")scale=1.25-.28*q;

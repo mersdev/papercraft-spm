@@ -300,6 +300,12 @@ main.inspecting #flowArrow{display:none}
 #art #lung image,#art #bodyArt image{filter:drop-shadow(0 8px 9px #4426316e)}
 #moving #cell{filter:drop-shadow(0 0 1.8px #ffebc9) drop-shadow(0 1px 1px #39223f)}
 #moving.is-impulse #cell{filter:sepia(1) saturate(3.5) brightness(1.45) drop-shadow(0 0 3px #fff1b0)}
+
+/* Cut-paper direction markers: the moving cell remains the lead actor. */
+#art .route.low.on,#art .route.high.on{stroke-width:4;opacity:.42}
+#flowTrail{stroke-width:4;opacity:.7}
+#flowArrow,#flowArrowMid,#flowArrowFar,#flowArrowLead{pointer-events:none;visibility:hidden;filter:drop-shadow(0 1px 1px #262335b8)}
+main.inspecting :is(#flowArrow,#flowArrowMid,#flowArrowFar,#flowArrowLead){display:none}
 </style>
 </head><body><main id="theatre">
 <header class="filmHead"><div class="scene-heading"><p class="eyeline" id="sceneCount">Babak 01 / 05</p><h2 id="sceneName">Kembali ke jantung</h2></div><div class="filmTools"><button id="languageToggle" aria-label="Tukar ke Bahasa Inggeris" class="languageSwitch" type="button" lang="ms"><span class="lang-full">Tukar ke Bahasa Inggeris</span><span class="lang-code" aria-hidden="true">EN</span></button><button type="button" id="chapterMenu" aria-haspopup="dialog"><span id="chapterWord">Babak</span> <span id="chapterTotal">1 / 5</span></button><button id="sound" type="button" aria-pressed="false" aria-label="Hidupkan suara"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="speaker" d="M3 8h4l5-4v16l-5-4H3z"/><path class="sound-wave" d="M15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/><path class="sound-x" d="m16 9 6 6m0-6-6 6"/></svg></button></div></header>
@@ -339,7 +345,13 @@ main.inspecting #flowArrow{display:none}
 <circle id="avMark" cx="444" cy="226" r="9" fill="#ffdb86" stroke="#80471a" stroke-width="3" opacity="0"/>
 <ellipse id="gas" class="gas" cx="153" cy="244" rx="50" ry="32" fill="none" stroke="#fdecbd" stroke-width="4" stroke-dasharray="4 6" opacity="0"/>
 </g>
-<path id="flowTrail"/><path id="flowArrow" d="M-5-6 9 0-5 6-2 0Z" aria-hidden="true"/><ellipse id="focusHalo" rx="16" ry="11"/>
+<defs><g id="heartPaperArrow">
+ <path d="M-10-3.4H-2V-6.8L11 0-2 6.8V3.4H-10L-7.9 0Z" transform="translate(.3 1.45)" fill="var(--fold-edge)" stroke="none"/>
+ <path d="M-10-3.4H-2V-6.8L11 0-2 6.8V3.4H-10L-7.9 0Z" fill="var(--fold-paper)" stroke="var(--fold-edge)" stroke-width=".85" stroke-linejoin="round"/>
+ <path d="M-1.5-5.9L9.1 0H-1.5Z" fill="#fff2dd" opacity=".47" stroke="none"/>
+ <path d="M-8-2.5H-2M-1.5 0H8.2" fill="none" stroke="#fff2dd" stroke-width=".65" stroke-linecap="round" opacity=".64"/>
+</g></defs><path id="flowTrail" aria-hidden="true"/>
+<g aria-hidden="true" pointer-events="none"><use id="flowArrowLead" href="#heartPaperArrow"/><use id="flowArrowFar" href="#heartPaperArrow"/><use id="flowArrowMid" href="#heartPaperArrow"/><use id="flowArrow" href="#heartPaperArrow"/></g><ellipse id="focusHalo" rx="16" ry="11"/>
 <g id="moving" aria-hidden="true" opacity="0">
  <defs><clipPath id="cellPaperEdge"><ellipse cx="-.45" cy=".2" rx="15.3" ry="11.4"/></clipPath></defs>
  <image id="cell" href="heart-cell-paper.webp?v=2" x="-23" y="-15.3" width="46" height="30.6" clip-path="url(#cellPaperEdge)"/>
@@ -680,6 +692,35 @@ function syncPoints(){
   leader.style.left=sx+"px";leader.style.top=sy+"px";leader.style.width=Math.max(0,len-7)+"px";
   leader.style.transform="rotate("+Math.atan2(dy,dx)+"rad)";
 }
+const flowHeads=["flowArrow","flowArrowMid","flowArrowFar","flowArrowLead"].map($);
+function hideHeartArrows(){
+ for(const arrow of flowHeads)arrow.style.visibility="hidden";
+}
+function drawHeartArrows(path,d,electric){
+ hideHeartArrows();
+ if(electric||path.id==="lungs")return;
+ const {len}=tracks.get(path.id),low=path.classList.contains("low");
+ const paper=low?"#a8d3f2":"#ffc1c9",edge=low?"#365b81":"#913c56";
+ const bound=n=>Math.max(0,Math.min(len,n));
+ function put(arrow,at,opacity,scale=1){
+  if(opacity<=.06||at<8||at>len-7)return;
+  const tip=path.getPointAtLength(at),a=path.getPointAtLength(bound(at-1.8)),b=path.getPointAtLength(bound(at+1.8));
+  arrow.style.setProperty("--fold-paper",paper);
+  arrow.style.setProperty("--fold-edge",edge);
+  arrow.setAttribute("transform","translate("+tip.x+" "+tip.y+") rotate("+(Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI)+") scale("+scale+")");
+  arrow.setAttribute("opacity",opacity);
+  arrow.style.visibility="visible";
+ }
+ if(reduced.matches){
+  const behind=d-30,ahead=d+29,at=behind>=10?behind:(ahead<=len-8?ahead:len*.5);
+  put(flowHeads[0],at,.88,.94);
+  return;
+ }
+ // Lead into a new section, then hand over to the arrows following the cell.
+ const alpha=n=>Math.max(0,Math.min(1,n));
+ put(flowHeads[3],d+25,alpha((43-d)/18)*.82,.87);
+ [28,57,87].forEach((gap,i)=>put(flowHeads[i],d-gap,alpha((d-gap-8)/12)*(1-.14*i),1-.08*i));
+}
 function setFocus(id,spot,path,d){
   const isNew=activeId!==id;
   activeId=id;
@@ -702,16 +743,14 @@ function setFocus(id,spot,path,d){
     halo.setAttribute("ry",vessel||electric?12:(id==="tri"||id==="bic"?11:21));
   }
   halo.style.visibility=c?"visible":"hidden";
-  const start=Math.max(0,d-(electric?26:56)); 
-  const points=Array.from({length:9},(_,i)=>path.getPointAtLength(start+(d-start)*i/8));
-  const col=electric?"#ffdd89":path.classList.contains("low")?"#bce5ff":"#ffc2c4";
-  trail.setAttribute("d",points.map((p,i)=>(i?"L":"M")+p.x+" "+p.y).join(" "));
-  trail.setAttribute("stroke",col);
-  trail.style.visibility="visible";
-  const arrow=$("flowArrow"), tipAt=Math.max(0,d-20), tip=path.getPointAtLength(tipAt), a=path.getPointAtLength(Math.max(0,tipAt-1.5)), bck=path.getPointAtLength(tipAt+1.5);
-  arrow.setAttribute("fill",col);
-  arrow.setAttribute("transform","translate("+tip.x+" "+tip.y+") rotate("+(Math.atan2(bck.y-a.y,bck.x-a.x)*180/Math.PI)+")");
-  arrow.style.visibility=!electric&&d>29&&!reduced.matches?"visible":"hidden";
+  if(electric){
+    const start=Math.max(0,d-26);
+    const points=Array.from({length:9},(_,i)=>path.getPointAtLength(start+(d-start)*i/8));
+    trail.setAttribute("d",points.map((p,i)=>(i?"L":"M")+p.x+" "+p.y).join(" "));
+    trail.setAttribute("stroke","#ffdd89");
+    trail.style.visibility="visible";
+  }else trail.style.visibility="hidden";
+  drawHeartArrows(path,d,electric);
   syncPoints();
 }
 function showPoint(id){
@@ -786,7 +825,7 @@ function render(t){
   $("returnStory").textContent=pointWasPlaying?(language==="ms"?"Sambung cerita":"Resume story"):(language==="ms"?"Tutup maklumat":"Close details");
   if(!started){
     cell.setAttribute("opacity","0");$("focusOpen").hidden=true;$("activePoint").hidden=true;$("focusLeader").hidden=true;
-    $("flowArrow").style.visibility=$("focusHalo").style.visibility=$("flowTrail").style.visibility="hidden";return;
+    hideHeartArrows();$("focusHalo").style.visibility=$("flowTrail").style.visibility="hidden";return;
   }
   updateInspect();
   if(selectedPoint||inspectMode)return;
