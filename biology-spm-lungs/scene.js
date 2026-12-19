@@ -16,7 +16,7 @@ const paperTints={
 };
 const defs=()=>'<defs>'+Object.entries(paperTints).map(([type,matrix])=>
  '<filter id="wisp-'+type+'" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="'+matrix+'"/></filter>'
- ).join('')+'<clipPath id="gas-paper-face"><circle r="20"/></clipPath><clipPath id="air-paper-face"><circle r="5.5"/></clipPath></defs>';
+ ).join('')+'<clipPath id="gas-paper-face"><circle r="20"/></clipPath></defs>';
 const path=(p,fill,edge='#e1ccaa',w=1.7)=>'<path d="'+p+'" fill="'+fill+'" stroke="'+edge+'" stroke-width="'+w+'" stroke-linejoin="round" stroke-linecap="round"/>';
 const line=(p,ink,w=2,extra='')=>'<path d="'+p+'" fill="none" stroke="'+ink+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round" '+extra+'/>';
 const E=(x,y,rx,ry,col,edge='none',sw=1)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+rx+'" ry="'+ry+'" fill="'+col+'" stroke="'+edge+'" stroke-width="'+sw+'"/>';
@@ -54,22 +54,6 @@ function gasToken(type){
   '<circle r="19.6" fill="none" stroke="#fff4d8" stroke-opacity=".72" stroke-width=".85"/>'+
   print(0,6,sym,{ink,size:21,ls:-.55})+'</g>';
 }
-function airCircle(i=0,tone='sage'){
- const radius=[6.2,5.1,6.6,5.4,6.0,5.3,6.4][i%7];
- const lane=[-2.1,2.5,0,-2.7,2.2,-.8,1.6][i%7];
- const palette={
-  sage:[['#c2d8d1','#d2e4dd','#b9d0ca'],'#294743','#4d6b63','#f4f6e8'],
-  in:[['#acd7ed','#b4e0f1','#91c4e1'],'#214965','#34698a','#eaf6ff'],
-  out:[['#e9978d','#f5aaa0','#e4867c'],'#752c29','#98413c','#ffdfd5']
- };
- const [faces,back,edge,top]=palette[tone],face=faces[i%3];
- const paper='M-.15-5.75C3.03-5.9 5.7-3.29 5.82-.19C5.94 3.10 3.26 5.67.21 5.74C-2.99 5.92-5.80 3.35-5.81.21C-5.99-2.97-3.48-5.56-.15-5.75Z';
- return '<g class="air-circle" transform="translate(0 '+lane+') scale('+(radius/5.8)+')">'+
-   '<path d="'+paper+'" transform="translate(.3 1.35)" fill="'+back+'"/>'+
-   path(paper,face,edge,.78)+
-   '<image href="'+wispAsset+'" x="-72" y="-16.5" width="112" height="36" clip-path="url(#air-paper-face)" opacity=".42" style="mix-blend-mode:multiply"/>'+
-   line('M-5.15-.37Q-4.22-4.45-.86-5.10',top,.67,'opacity=".83"')+'</g>';
-}
 function particle(d,dur,begin,travel,contents,klass,rotate='0',once=false){
  const repeat=once?'1':'indefinite', slow=travel*.25, fast=travel*.74;
  return '<g class="'+klass+'" opacity="0">'+
@@ -101,9 +85,9 @@ function flow(d,type='air',quiet=false,dur=2.65,route='',opts={}){
   draw+=quiet?'<g data-wisp-at=".65">'+gasToken(type)+'</g>':movingGas(d,type,dur,delay,travel);
  }else if(type==='air'){
   if(quiet){
-   [.13,.36,.63,.86].forEach((t,i)=>draw+='<g data-wisp-at="'+t+'">'+airCircle(i,tone)+'</g>');
+   [.13,.36,.63,.86].forEach((t,i)=>draw+='<g data-wisp-at="'+t+'">'+breathArrow(i,tone)+'</g>');
   }else{
-   beats.forEach((beat,i)=>draw+=particle(d,dur,once?delay+beat:streamStart(delay+beat,dur),Math.min(.94,travel+[0,-.045,.025,-.02,.035][i%5]),airCircle(i,tone),'air-particle','auto',once));
+   beats.forEach((beat,i)=>draw+=particle(d,dur,once?delay+beat:streamStart(delay+beat,dur),Math.min(.94,travel+[0,-.045,.025,-.02,.035][i%5]),breathArrow(i,tone),'air-particle','auto',once));
   }
  }else if(quiet){
   draw+='<g data-wisp-at=".29" opacity=".60">'+paperWisp(type,25)+'</g>'+
@@ -171,8 +155,12 @@ export const breathSeconds=mode=>mode==='out'?3.05:2.72;
 const colorFlows=new WeakMap();
 const breathArrowShape='M-10 -3.2H-2V-6.5L10.7 0L-2 6.5V3.2H-10L-7.9 0Z';
 function breathArrow(i,tone){
- const blue=tone==='in',face=blue?'#a7d4eb':'#e49287',edge=blue?'#315f7d':'#873735';
- const edgeLight=blue?'#e5f5ff':'#ffe1d9',crease=blue?'#6fa8c5':'#bc6257';
+ const palette={
+  in:['#a7d4eb','#315f7d','#e5f5ff','#6fa8c5'],
+  out:['#e49287','#873735','#ffe1d9','#bc6257'],
+  sage:['#c2d8d1','#4d6b63','#f4f6e8','#8ba9a0']
+ };
+ const [face,edge,edgeLight,crease]=palette[tone];
  const scale=[1,.84,.91,.96][i%4],lane=[-.7,1.0,-.35,.5][i%4];
  return '<g class="breath-paper-arrow" transform="translate(0 '+lane+') scale('+scale+')">'+
   '<path d="'+breathArrowShape+'" transform="translate(.25 1.35)" fill="'+edge+'"/>'+
