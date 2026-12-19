@@ -298,11 +298,11 @@ function layoutDiorama(){
    }
  }
 }
-const FLOWS=[[[["bite","M209 242Q245 225 270 229T329 231"],["saliva","M285 213Q276 214 270 222Q265 228 260 230",0.15,0.47]],[["bolus","M329 231Q374 211 396 252Q412 277 398 333L399 432"]]],[[["mix","M326 61C324 110 324 147 352 167Q374 193 404 171Q449 167 452 219Q451 280 417 320Q377 359 324 339"],["gastric","M455 189Q456 215 439 240Q433 252 427 266",0.29,0.72]],[["chyme","M324 339C297 340 271 324 242 317Q214 315 189 323Q166 330 146 339"]]],[[["chyme","M308 244Q253 235 231 271Q213 303 222 335Q235 369 274 379Q322 387 361 369"],["bile","M222 197C227 187 246 185 255 202Q270 233 250 257Q226 286 233 317Q229 329 226 337",0.09,0.84],["fat","M226 337Q233 366 273 380Q309 387 326 379",0.64,1]],[["enzyme","M477 252Q438 266 398 277Q341 295 292 303Q246 309 239 332Q238 341 237 344",0,0.66],["solute","M237 344Q251 375 285 379Q332 388 367 369Q429 342 453 360Q476 373 463 398",0.58,1]]],[[["solute","M337 177Q313 178 296 179L279 181"]],[["blood","M318 181L284 183Q273 192 276 222C275 245 263 266 274 288Q283 317 278 344Q276 378 319 380"],["lymph","M147 242Q178 235 210 239L241 243L244 298Q242 330 239 347L242 384",0.12,1]],[["blood","M319 380C364 376 349 258 382 213Q403 184 421 154",0,0.57],["solute","M421 154Q426 204 450 226Q471 247 449 285",0.59,1]]],[[["residue","M173 322C155 290 164 250 167 213L176 118Q177 57 213 62Q266 93 318 100Q385 99 445 72Q476 65 468 112C455 151 473 190 469 231Q472 251 461 275"],["water","M284 95Q282 76 282 61L280 42",0.39,0.66],["water","M468 216Q488 210 504 202L517 198",0.68,0.95]],[["stool","M461 275Q451 300 427 311Q407 326 376 316Q339 298 320 322Q302 338 314 381L315 430"]]]], KINDS={"bite":["Food pieces","Cebisan makanan","#ffc776","chunk"],"saliva":["Saliva","Air liur","#9cddde","drop"],"bolus":["Bolus","Bolus","#ffc776","chunk"],"mix":["Bolus becomes chyme","Bolus menjadi kim","#ffc776","chunk"],"gastric":["Acidic gastric juice","Jus gaster berasid","#ffcb7b","drop"],"chyme":["Chyme","Kim","#f9ad75","drop"],"bile":["Bile","Hempedu","#d4f29b","drop"],"fat":["Fat droplets","Titisan lemak","#ffdf96","cluster"],"enzyme":["Pancreatic juice","Jus pankreas","#ffdf81","square"],"solute":["Digested nutrients","Nutrien tercerna","#fff0b1","cluster"],"blood":["To blood: sugars & amino acids","Ke darah: gula & asid amino","#ff9fa7","square"],"lymph":["To lymph: most fats","Ke limfa: kebanyakan lemak","#c6e989","drop"],"residue":["Residue becomes faeces","Sisa menjadi tinja","#f2b582","chunk"],"water":["Water absorbed","Air diserap","#a6e4f0","drop"],"stool":["Faeces","Tinja","#f2b582","chunk"]};
+const FLOWS=[[[["bite","M209 242Q245 225 270 229T329 231"],["saliva","M285 213Q276 214 270 222Q265 228 260 230",0.15,0.47]],[["bolus","M329 231Q374 211 396 252Q412 277 398 333L399 432"]]],[[["mix","M326 61C324 110 324 147 352 167Q374 193 404 171Q449 167 452 219Q451 280 417 320Q377 359 324 339"],["gastric","M455 189",0.28,0.54]],[["chyme","M324 339C297 340 271 324 242 317Q214 315 189 323Q166 330 146 339"]]],[[["chyme","M308 244Q253 235 231 271Q213 303 222 335Q235 369 274 379Q322 387 361 369"],["bile","M222 197C227 187 246 185 255 202Q270 233 250 257Q226 286 233 317Q229 329 226 337",0.09,0.69],["fat","M226 337Q233 366 273 380Q309 387 326 379",0.56,1]],[["enzyme","M477 252Q438 266 398 277Q341 295 292 303Q246 309 239 332Q238 341 237 344",0.04,0.56],["digest","M205 329Q220 341 237 344Q259 375 285 379Q332 388 367 369",0.28,0.96],["solute","M272 375Q306 385 367 369Q429 342 453 360Q476 373 463 398",0.73,1]]],[[["solute","M337 177Q313 178 296 179L279 181"]],[["blood","M318 181L284 183Q273 192 276 222C275 245 263 266 274 288Q283 317 278 344Q276 378 319 380"],["lymph","M147 242Q178 235 210 239L241 243L244 298Q242 330 239 347L242 384",0.12,1]],[["blood","M319 380C364 376 349 258 382 213Q403 184 421 154",0,0.57],["solute","M421 154Q426 204 450 226Q471 247 449 285",0.59,1]]],[[["residue","M173 322C155 290 164 250 167 213L176 118Q177 57 213 62Q266 93 318 100Q385 99 445 72Q476 65 468 112C455 151 473 190 469 231Q472 251 461 275"],["water","M284 95Q282 76 282 61L280 42",0.52,0.69],["water","M468 216Q488 210 504 202L517 198",0.84,0.99]],[["stool","M461 275Q451 300 427 311Q407 326 376 316Q339 298 320 322Q302 338 314 381L315 430"]]]], KINDS={"bite":["Food pieces","Cebisan makanan","#ffc776","chunk"],"saliva":["Saliva","Air liur","#9cddde","drop"],"bolus":["Bolus","Bolus","#ffc776","chunk"],"mix":["Bolus becomes chyme","Bolus menjadi kim","#ffc776","chunk"],"gastric":["Acidic gastric juice","Jus gaster berasid","#ffcb7b","drop"],"chyme":["Chyme","Kim","#f9ad75","drop"],"digest":["Chyme","Kim","#f9ad75","drop"],"bile":["Bile","Hempedu","#d4f29b","drop"],"fat":["Fat droplets","Titisan lemak","#ffdf96","cluster"],"enzyme":["Pancreatic juice","Jus pankreas","#ffdf81","square"],"solute":["Digested nutrients","Nutrien tercerna","#fff0b1","cluster"],"blood":["To blood: sugars & amino acids","Ke darah: gula & asid amino","#ff9fa7","square"],"lymph":["To lymph: most fats","Ke limfa: kebanyakan lemak","#c6e989","drop"],"residue":["Residue becomes faeces","Sisa menjadi tinja","#f2b582","chunk"],"water":["Water absorbed","Air diserap","#a6e4f0","drop"],"stool":["Faeces","Tinja","#f2b582","chunk"]};
 // Each moving teaching symbol is a separate cut-paper sprite.
 const paperFlow={
  bite:["food-piece",35,28],saliva:["saliva-film",35,20],bolus:["bolus",40,28],
- mix:["bolus",40,28],gastric:["gastric-acid",38,24],chyme:["chyme",40,28],
+ mix:["bolus",40,28],gastric:["gastric-acid",38,24],chyme:["chyme",40,28],digest:["chyme",38,26],
  bile:["bile",29,27],fat:["fat",29,26],enzyme:["enzyme",29,26],
  solute:["nutrients",32,27],blood:["blood-nutrients",31,25],lymph:["lymph-fats",30,26],
  residue:["residue",38,29],water:["water",26,26],stool:["stool",39,29]
@@ -339,23 +339,27 @@ function cutPaperArrow(color){
    node("path",{d:"M-7.5-2.1H-1.15M-.6-4.95 8.1-.2",fill:"none",stroke:"#fff4da","stroke-width":".63","stroke-linecap":"round",opacity:".83"}));
  return g;
 }
-function mouthCoating(particle,defs){
+// Texture is from the original ImageGen paper cutouts. The masks make it
+// follow the receiving material, including when a sprite changes shape.
+const wetPaper={bite:"saliva-film",mix:"gastric-acid",fat:"bile",digest:"enzyme",residue:"water"};
+function surroundWithPaper(particle,defs,kind){
  const box={x:-34,y:-28,width:68,height:56};
- const filter=node("filter",{...box,id:"salivaSpread",filterUnits:"userSpaceOnUse",colorInterpolationFilters:"sRGB"});
- filter.append(node("feMorphology",{in:"SourceGraphic",operator:"dilate",radius:"2.35"}));
+ const filter=node("filter",{...box,id:kind+"WetSpread",filterUnits:"userSpaceOnUse","color-interpolation-filters":"sRGB"});
+ filter.append(node("feMorphology",{in:"SourceGraphic",operator:"dilate",radius:kind==="mix"?"3.35":kind==="bite"?"2.35":"2.75"}));
  const maskFor=(id,outer)=>{
    const m=node("mask",{...box,id,maskUnits:"userSpaceOnUse",style:"mask-type:alpha"});
-   const whole=paperParticle(paperFlow.bite),crumbs=paperParticle(paperChanges.bite,{opacity:0});
-   for(const piece of [whole,crumbs])if(outer)piece.setAttribute("filter","url(#salivaSpread)");
-   m.append(whole,crumbs);return m;
+   const skins=[paperParticle(paperFlow[kind])];
+   if(paperChanges[kind])skins.push(paperParticle(paperChanges[kind],{opacity:0}));
+   for(const piece of skins)if(outer)piece.setAttribute("filter","url(#"+kind+"WetSpread)");
+   m.append(...skins);return m;
  };
- const outer=maskFor("salivaOutside",true),inner=maskFor("salivaSurface",false);
- const spread=node("clipPath",{id:"salivaTravel",clipPathUnits:"userSpaceOnUse"});
+ const outer=maskFor(kind+"WetOutside",true),inner=maskFor(kind+"WetSurface",false);
+ const spread=node("clipPath",{id:kind+"WetTravel",clipPathUnits:"userSpaceOnUse"});
  const edge=node("rect",{x:30,y:-27,width:0,height:54});spread.append(edge);
  defs.append(filter,outer,inner,spread);
  const film=(mask,width,height,side)=>{
-   const layer=node("g",{"clip-path":"url(#salivaTravel)","data-wrap":side,opacity:0});
-   const image=paperParticle(["saliva-film",width,height],{preserveAspectRatio:"none",mask:"url(#"+mask+")"});
+   const layer=node("g",{"clip-path":"url(#"+kind+"WetTravel)","data-wrap":side,"data-liquid-contact":kind,opacity:0});
+   const image=paperParticle([wetPaper[kind],width,height],{preserveAspectRatio:"none",mask:"url(#"+mask+")"});
    layer.append(image);return layer;
  };
  const back=film("salivaOutside",80,63,"around"),front=film("salivaSurface",74,58,"over");
@@ -371,14 +375,30 @@ function mountFlows(){
    if(k==="fat"||k==="bite")particle.append(paperParticle(paperChanges[k],{"data-split":"",visibility:"hidden"}));
    if(k==="mix")particle.append(paperParticle(paperChanges.mix,{"data-liquid":"",visibility:"hidden"}));
    const defs=node("defs");
-   const wrap=k==="bite"?mouthCoating(particle,defs):null;
+   const wrap=wetPaper[k]?surroundWithPaper(particle,defs,k):null;
    if(wrap)g.append(defs);
-   const coating=k==="mix"?paperParticle(paperFlow.gastric,{"data-coating":"acid",opacity:0}):null;
-   if(coating)particle.append(coating);
-   const arrows=Array.from({length:k==="bolus"||k==="saliva"?1:3},()=>cutPaperArrow(color));
+   const arrows=Array.from({length:["bolus","saliva","gastric","bile","enzyme","water"].includes(k)?1:3},()=>cutPaperArrow(color));
    g.append(path,...arrows,particle);fx.append(g);
-   return {k,g,path,particle,arrows,wrap,coating,base,start,end,all:path.getTotalLength()};
+   return {k,g,path,particle,arrows,wrap,base,start,end,all:path.getTotalLength()};
  });
+ // Anchor contact to the bolus itself, not a fixed point near it.
+ const gastric=tubes.find(t=>t.k==="gastric"),bolus=tubes.find(t=>t.k==="mix");
+ if(gastric&&bolus){
+   const pt=bolus.path.getPointAtLength(bolus.all*gastric.end);
+   gastric.path.setAttribute("d","M455 189Q452 207 "+pt.x+" "+pt.y);
+   gastric.all=gastric.path.getTotalLength();
+ }
+ const digest=tubes.find(t=>t.k==="digest");
+ if(digest){
+   const approach=node("path",{d:"M205 329Q220 341 237 344"});
+   digest.contact=approach.getTotalLength()/digest.all;
+ }
+ const residue=tubes.find(t=>t.k==="residue");
+ if(residue)for(const t of tubes.filter(t=>t.k==="water")){
+   const pt=residue.path.getPointAtLength(residue.all*t.start);
+   const d=t.start<.7?`M${pt.x} ${pt.y}q0 -14 -4 -30t-6 -49`:`M${pt.x} ${pt.y}q15 -4 30 -10t48 -14`;
+   t.path.setAttribute("d",d);t.all=t.path.getTotalLength();
+ }
  drawKey();
 }
 // Deform the existing papercraft cutout itself, rather than overlaying a ring.
@@ -424,6 +444,8 @@ function paintFlows(p){
  const next=state.chapter+":"+state.step;
  if(next!==flowKey){flowKey=next;mountFlows();}
  const progress=reduce.matches?(p<.5?0:1):p;
+ const secretion=["saliva","gastric","bile","enzyme","water"];
+ const clamp=v=>Math.max(0,Math.min(1,v));
  if(state.chapter!==0||state.step!==1||reduce.matches)deformOesophagus(NaN);
  for(const t of tubes){
    const q=Math.max(0,Math.min(1,(progress-t.start)/(t.end-t.start))), active=progress>=t.start&&progress<=t.end;
@@ -431,14 +453,17 @@ function paintFlows(p){
    t.g.setAttribute("visibility",active||quiet?"visible":"hidden");
    if(!active&&!quiet)continue;
    // Compute the route without painting it. Only the paper arrows carry direction.
-   const travel=t.k==="bolus"&&!quiet?q-.036*Math.sin(4*Math.PI*q):q;
+   const secretes=secretion.includes(t.k);
+   const travel=t.k==="bolus"&&!quiet?q-.036*Math.sin(4*Math.PI*q):
+     t.k==="fat"?clamp((q-.3)/.7):
+     t.k==="digest"?(progress<.56?clamp((progress-.28)/.28)*t.contact:t.contact+clamp((progress-.56)/.40)*(1-t.contact)):q;
    const head=t.all*travel,xy=t.path.getPointAtLength(head);
    if(t.k==="bolus"&&!quiet)deformOesophagus(xy.y);
    t.arrows.forEach((arrow,i)=>{
      const gap=Math.min(25,t.all*.46);
-     const distance=quiet?t.all*(i===0?.55:.77):t.k==="bolus"?Math.min(t.all-6,head+30):t.k==="saliva"?Math.max(0,head-7):i===2?Math.min(t.all-5,head+gap):head-gap-i*28;
+     const distance=quiet?t.all*(i===0?.55:.77):t.k==="bolus"?Math.min(t.all-6,head+30):secretes?Math.max(0,head-10):i===2?Math.min(t.all-5,head+gap):head-gap-i*28;
      const alpha=quiet?(i===0||i===1&&t.all>125?1:0):
-       t.k==="bolus"?Math.max(0,Math.min(1,(t.all-head-23)/10)):t.k==="saliva"?Math.sin(Math.PI*q)*.65:i===2?Math.max(0,Math.min(1,(gap+15-head)/15))*.82:Math.max(0,Math.min(1,(distance-3)/10))*(i===0?1:.83);
+       t.k==="bolus"?Math.max(0,Math.min(1,(t.all-head-23)/10)):secretes?Math.sin(Math.PI*q)*.74:i===2?Math.max(0,Math.min(1,(gap+15-head)/15))*.82:Math.max(0,Math.min(1,(distance-3)/10))*(i===0?1:.83);
      arrow.setAttribute("visibility",alpha>.07?"visible":"hidden");
      if(alpha<=.07)return;
      arrow.setAttribute("opacity",alpha);
@@ -452,35 +477,43 @@ function paintFlows(p){
    let scale=t.k==="residue"?1.22-.52*q:1;
    if(t.k==="fat")scale=.85+.24*q;
    if(t.k==="bite")scale=1.25-.28*q;
-   if(t.k==="saliva"){
-     scale=.62+.07*q;
-     t.particle.setAttribute("opacity",quiet?0:Math.min(1,q*6,Math.max(0,(1-q)*6)));
+   if(secretes){
+     scale=(t.k==="saliva"?.65:t.k==="gastric"?.73:.79)+.12*q;
+     t.particle.setAttribute("opacity",quiet?0:Math.min(1,q*7,Math.max(0,(1-q)*7)));
    }
+   if(t.k==="digest")t.particle.setAttribute("opacity",quiet?0:1-.96*clamp((progress-.76)/.20));
    const gentle=t.k==="bolus"&&!quiet?.075*Math.sin(Math.PI*q):
      t.k==="bite"&&!quiet?.045*Math.sin(Math.PI*q)*Math.sin(18*Math.PI*q):0;
-   t.particle.setAttribute("transform","translate("+xy.x+" "+xy.y+") scale("+(scale*(1-gentle))+" "+(scale*(1+gentle))+")");
+   const churn=t.k==="mix"&&!quiet?12*Math.sin(7*Math.PI*q)*Math.sin(Math.PI*q):0;
+   t.particle.setAttribute("transform",`translate(${xy.x} ${xy.y}) rotate(${churn}) scale(${scale*(1-gentle)} ${scale*(1+gentle)})`);
    if(t.k==="fat"||t.k==="bite"){
-     const split=t.particle.querySelector("[data-split]"),breakUp=q>.46;
+     const split=t.particle.querySelector("[data-split]"),breakUp=q>(t.k==="fat"?.55:.46);
      split.setAttribute("visibility",breakUp?"visible":"hidden");
      t.base.setAttribute("opacity",breakUp?"0":"1");
    }
-   if(t.k==="mix"){const liquid=t.particle.querySelector("[data-liquid]");liquid.setAttribute("visibility",q>.7?"visible":"hidden");t.particle.firstElementChild.setAttribute("opacity",q>.7?"0":"1");}
-   if(t.wrap){
-     const w=t.wrap, a=Math.max(0,Math.min(1,(q-.33)/.43)), covered=a*a*(3-2*a);
-     const left=25-54*covered;
-     w.edge.setAttribute("x",left);w.edge.setAttribute("width",29-left);
-     w.back.setAttribute("opacity",Math.min(.97,covered*1.7));
-     w.front.setAttribute("opacity",.29*covered);
-     // Follow the exact silhouette when the food breaks into pieces.
-     for(const m of [w.outer,w.inner]){
-       m.firstElementChild.setAttribute("opacity",q>.46?0:1);
-       m.lastElementChild.setAttribute("opacity",q>.46?1:0);
-     }
+   const dissolve=t.k==="mix"?clamp((q-.72)/.20):0;
+   if(t.k==="mix"){
+     const liquid=t.particle.querySelector("[data-liquid]");
+     liquid.setAttribute("visibility",dissolve>0?"visible":"hidden");
+     liquid.setAttribute("opacity",dissolve);
+     t.base.setAttribute("opacity",1-dissolve);
    }
-   if(t.coating){
-     const f=q<.70?Math.max(0,Math.min(.74,(q-.52)*5.6)):0;
-     t.coating.setAttribute("opacity",f);
-     t.coating.setAttribute("transform","translate(0 3) scale(.90 .62)");
+   if(t.wrap){
+     const w=t.wrap;
+     const onset={bite:.33,mix:.52,fat:.66,digest:.54,residue:0}[t.k];
+     const duration={bite:.43,mix:.18,fat:.17,digest:.13,residue:.10}[t.k];
+     const a=clamp((progress-onset)/duration),covered=a*a*(3-2*a);
+     const retention=t.k==="mix"?1-.73*dissolve:t.k==="residue"?1-clamp((progress-.50)/.43):1;
+     const width=54*covered;
+     w.edge.setAttribute("x",t.k==="mix"?25-width:-29);
+     w.edge.setAttribute("width",width);
+     w.back.setAttribute("opacity",Math.min(.98,covered*1.7)*retention);
+     w.front.setAttribute("opacity",.27*covered*retention);
+     const split=t.k==="bite"?Number(q>.46):t.k==="fat"?Number(q>.55):dissolve;
+     for(const mask of [w.outer,w.inner])if(mask.children.length===2){
+       mask.firstElementChild.setAttribute("opacity",1-split);
+       mask.lastElementChild.setAttribute("opacity",split);
+     }
    }
  }
 }
