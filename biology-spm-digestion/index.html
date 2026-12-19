@@ -55,6 +55,7 @@ dialog::backdrop{background:#10241dd3;backdrop-filter:blur(9px)}dialog h1{font:5
 .flow-trail{fill:none;stroke-width:4;stroke-linecap:round;opacity:.75}
 .flow-particle{stroke:#3b332d;stroke-width:1.6;stroke-linejoin:round;filter:url(#paperShadow)}
 .flow-contraction{fill:none;stroke:#ffe0ad;stroke-width:2.7}
+#flowKey .swatch.bolus-swatch{width:19px;height:15px;border:0;border-radius:0;background:url("./bolus-paper.webp?v=1") center/contain no-repeat;box-shadow:none}
 
 /* The diorama gets the spare vertical space, not the page background. */
 @media(max-width:620px) and (orientation:portrait){
@@ -294,7 +295,7 @@ function drawKey(){
  if(!state.started)return;
  key.replaceChildren(...[...new Set(FLOWS[state.chapter][state.step].map(e=>e[0]))].map(k=>{
    const [en,ms,color,shape]=KINDS[k],label=document.createElement("span"),swatch=document.createElement("i");
-   swatch.className="swatch"+(shape==="square"?" square":"");swatch.setAttribute("aria-hidden","true");swatch.style.setProperty("--flow",color);
+   swatch.className="swatch"+(k==="bolus"||k==="mix"?" bolus-swatch":shape==="square"?" square":"");swatch.setAttribute("aria-hidden","true");swatch.style.setProperty("--flow",color);
    label.append(swatch,state.lang==="en"?en:ms);return label;
  }));
 }
@@ -312,7 +313,9 @@ function mountFlows(){
  tubes=FLOWS[state.chapter][state.step].map(([k,d,start=0,end=1])=>{
    const [, ,color,shape]=KINDS[k];
    const g=node("g",{"data-flow":k}), path=node("path",{d,stroke:color,class:"flow-trail"}), particle=node("g",{fill:color,class:"flow-particle"});
-   particle.innerHTML=glyphs[shape];
+   if(k==="bolus"||k==="mix"){
+     particle.append(node("image",{href:"./bolus-paper.webp?v=1",x:-20,y:-14,width:40,height:28,preserveAspectRatio:"xMidYMid meet",class:"bolus-paper-cutout","aria-hidden":"true"}));
+   }else particle.innerHTML=glyphs[shape];
    if(k==="fat"||k==="bite"){
      const change=node("g",{"data-split":"",visibility:"hidden"});
      change.innerHTML=glyphs.cluster;
@@ -358,7 +361,8 @@ function paintFlows(p){
    let scale=t.k==="residue"?1.22-.52*q:1;
    if(t.k==="fat")scale=.85+.24*q;
    if(t.k==="bite")scale=1.25-.28*q;
-   t.particle.setAttribute("transform","translate("+xy.x+" "+xy.y+") scale("+scale+")");
+   const gentle=t.k==="bolus"&&!quiet?.075*Math.sin(Math.PI*q):0;
+   t.particle.setAttribute("transform","translate("+xy.x+" "+xy.y+") scale("+(scale*(1-gentle))+" "+(scale*(1+gentle))+")");
    if(t.k==="fat"||t.k==="bite"){
      const split=t.particle.querySelector("[data-split]"),breakUp=q>.46;
      split.setAttribute("visibility",breakUp?"visible":"hidden");
