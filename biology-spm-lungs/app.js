@@ -1,6 +1,6 @@
-import {story,ui,labels,animals,animalCaptions} from './story.js?v=verbatim-animal-captions-1';
+import {story,ui,labels,animals,animalCaptions} from './story.js?v=full-animal-narration-1';
 import {markup,drawBreathing,drawBreathAir,breathSeconds,placeStillWisps} from './scene.js?v=fish-water-arrows-1';
-import {voicePlayer} from './sound.js?v=animal-voice-cues-1';
+import {voicePlayer} from './sound.js?v=full-animal-narration-1';
 const $=s=>document.getElementById(s),app=$('app'),stage=$('stage'),art=$('art'),gate=$('opening'),menu=$('menu'),note=$('note');
 const narrow=matchMedia('(max-width:640px)'),reduce=matchMedia('(prefers-reduced-motion:reduce)');
 const cues={},done=new Set(),key='spm-lungs-v1';
@@ -31,12 +31,15 @@ function localize(){
  progress()
 }
 function chooseSound(v){
- spoken=sound.enable(v,lang);$('audio').setAttribute('aria-pressed',String(spoken))
+ spoken=sound.enable(v,lang);$('audio').setAttribute('aria-pressed',String(spoken));
+ if(spoken&&index===4)prepareAnimals();
 }
+function prepareAnimals(){Object.keys(animals).forEach(id=>sound.prepare(lang,id));}
 function begin(i,focus=true){
  sound.stop();set('tip','');
  index=i;elapsed=0;last=-1;state='before';paused=false;animal=null;breath=null;freeze=false;chest=0;breathAge=0;breathStart=0;
  sound.prepare(lang);
+ if(index===4)prepareAnimals();
  progress();set('title',C().title);set('sub',(lang==='ms'?'Babak ':'Chapter ')+String(i+1).padStart(2,'0')+' / 05 · '+C().sub);
  set('caption',C().before[0]);
  $('steps').replaceChildren(...story.map((_,j)=>{const span=document.createElement('i');if(j<=i)span.className='on';return span}));
@@ -86,9 +89,9 @@ function syncUI(){
    b.textContent=animals[id][lang][0];b.setAttribute('aria-pressed',String(id===animal));
    b.onclick=()=>{
     if(state==='action'){perform(id);return;}
-    if(animal===id)return;
     animal=id;
-    if(state==='after')phase('after',false);else{syncUI();paint();}
+    if(spoken)sound.refocus();
+    phase('after',false);
     options.querySelector('[data-animal="'+id+'"]')?.focus({preventScroll:true});
    };
    return b
@@ -110,7 +113,7 @@ function startBreath(mode,replay=false){
 function perform(sel=null){
  if(state!=='action')return;
  if(index===1)startBreath('in');
- if(index===4)animal=typeof sel==='string'?sel:'insect';
+ if(index===4){animal=typeof sel==='string'?sel:'insect';if(spoken)sound.refocus();}
  set('caption',C().after[0]);phase('after',false)
 }
 function finish(){

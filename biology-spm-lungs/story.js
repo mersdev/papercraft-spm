@@ -31,11 +31,20 @@ export const animals={
  fish:{ms:['Ikan','Air mengalir di atas insang. Filamen dan lamela yang nipis bertukar gas dengan darah.'],en:['Fish','Water flows across the gills. Thin filaments and lamellae exchange gases with the blood.']},
  frog:{ms:['Katak','Katak bertukar gas melalui kulit lembap dan juga melalui peparu.'],en:['Frog','A frog exchanges gases through moist skin and also uses its lungs.']}
 };
-// Verbatim sentences in the Chapter 5 narration clips, separate from the fuller notes.
+// Exact script of the dedicated animal narration clips.
 export const animalCaptions={
- insect:{en:'Insects use tracheoles.',ms:'Serangga menggunakan trakeol.'},
- fish:{en:'Fish use gills.',ms:'Ikan menggunakan insang.'},
- frog:{en:'A frog exchanges gases through its moist skin and also uses its lungs.',ms:'Katak bertukar gas melalui kulit lembap dan juga menggunakan peparu.'}
+ "insect": {
+  "en": "Air enters through spiracles. It travels through tracheae and smaller tracheoles to reach the tissues.",
+  "ms": "Udara masuk melalui spirakel. Udara bergerak melalui trakea dan trakeol untuk sampai ke tisu."
+ },
+ "fish": {
+  "en": "Water enters the mouth and flows over the gills. Thin filaments and lamellae help exchange gases with the blood.",
+  "ms": "Air masuk melalui mulut dan mengalir melalui insang. Filamen dan lamela yang nipis membantu pertukaran gas dengan darah."
+ },
+ "frog": {
+  "en": "A frog exchanges gases through its moist skin. It also uses its lungs to breathe air.",
+  "ms": "Katak bertukar gas melalui kulit yang lembap. Katak juga menggunakan peparu untuk bernafas."
+ }
 };
 export const story=[
  {ms:{title:'Ikut laluan udara',sub:'8.1 · Struktur respirasi',action:'Jejaki udara',
