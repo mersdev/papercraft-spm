@@ -310,7 +310,7 @@ function mountLabels(){
  layoutDiorama();
 }
 function layoutDiorama(){
- const stage=$("stage"),art=$("art"),grain=$("stageGrain");
+ const art=$("art"),grain=$("stageGrain");
  const {width,height}=art.getBoundingClientRect();
  if(!width||!height)return;
  const mobile=phonePortrait.matches, vw=mobile?570:640, vx=(640-vw)/2;
@@ -333,8 +333,9 @@ function layoutDiorama(){
    grain.setAttribute("x",0);grain.setAttribute("y",0);grain.setAttribute("width",640);grain.setAttribute("height",475);
    for(const [id,b] of labelButton){
      const [, ,bx,by]=parts[id];
-     b.style.left=100*bx/640+"%";b.style.top=100*by/475+"%";
-     leaderPaths.get(id).setAttribute("x1",bx);
+     const cx=Math.max(94,Math.min(546,bx));
+     b.style.left=100*cx/640+"%";b.style.top=100*by/475+"%";
+     leaderPaths.get(id).setAttribute("x1",cx);
    }
  }
 }
