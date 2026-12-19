@@ -298,7 +298,7 @@ function layoutDiorama(){
    }
  }
 }
-const FLOWS=[[[["bite","M209 242Q245 225 270 229T329 231"],["saliva","M274 217Q278 232 301 234Q309 233 320 232",0.07,0.71]],[["bolus","M329 231Q374 211 396 252Q412 277 398 333L399 432"]]],[[["mix","M326 61C324 110 324 147 352 167Q374 193 404 171Q449 167 452 219Q451 280 417 320Q377 359 324 339"],["gastric","M455 189Q456 215 439 240Q433 252 427 266",0.29,0.72]],[["chyme","M324 339C297 340 271 324 242 317Q214 315 189 323Q166 330 146 339"]]],[[["chyme","M308 244Q253 235 231 271Q213 303 222 335Q235 369 274 379Q322 387 361 369"],["bile","M222 197C227 187 246 185 255 202Q270 233 250 257Q226 286 233 317Q229 329 226 337",0.09,0.84],["fat","M226 337Q233 366 273 380Q309 387 326 379",0.64,1]],[["enzyme","M477 252Q438 266 398 277Q341 295 292 303Q246 309 239 332Q238 341 237 344",0,0.66],["solute","M237 344Q251 375 285 379Q332 388 367 369Q429 342 453 360Q476 373 463 398",0.58,1]]],[[["solute","M337 177Q313 178 296 179L279 181"]],[["blood","M318 181L284 183Q273 192 276 222C275 245 263 266 274 288Q283 317 278 344Q276 378 319 380"],["lymph","M147 242Q178 235 210 239L241 243L244 298Q242 330 239 347L242 384",0.12,1]],[["blood","M319 380C364 376 349 258 382 213Q403 184 421 154",0,0.57],["solute","M421 154Q426 204 450 226Q471 247 449 285",0.59,1]]],[[["residue","M173 322C155 290 164 250 167 213L176 118Q177 57 213 62Q266 93 318 100Q385 99 445 72Q476 65 468 112C455 151 473 190 469 231Q472 251 461 275"],["water","M284 95Q282 76 282 61L280 42",0.39,0.66],["water","M468 216Q488 210 504 202L517 198",0.68,0.95]],[["stool","M461 275Q451 300 427 311Q407 326 376 316Q339 298 320 322Q302 338 314 381L315 430"]]]], KINDS={"bite":["Food pieces","Cebisan makanan","#ffc776","chunk"],"saliva":["Saliva","Air liur","#9cddde","drop"],"bolus":["Bolus","Bolus","#ffc776","chunk"],"mix":["Bolus becomes chyme","Bolus menjadi kim","#ffc776","chunk"],"gastric":["Acidic gastric juice","Jus gaster berasid","#ffcb7b","drop"],"chyme":["Chyme","Kim","#f9ad75","drop"],"bile":["Bile","Hempedu","#d4f29b","drop"],"fat":["Fat droplets","Titisan lemak","#ffdf96","cluster"],"enzyme":["Pancreatic juice","Jus pankreas","#ffdf81","square"],"solute":["Digested nutrients","Nutrien tercerna","#fff0b1","cluster"],"blood":["To blood: sugars & amino acids","Ke darah: gula & asid amino","#ff9fa7","square"],"lymph":["To lymph: most fats","Ke limfa: kebanyakan lemak","#c6e989","drop"],"residue":["Residue becomes faeces","Sisa menjadi tinja","#f2b582","chunk"],"water":["Water absorbed","Air diserap","#a6e4f0","drop"],"stool":["Faeces","Tinja","#f2b582","chunk"]};
+const FLOWS=[[[["bite","M209 242Q245 225 270 229T329 231"],["saliva","M285 213Q276 214 270 222Q265 228 260 230",0.15,0.47]],[["bolus","M329 231Q374 211 396 252Q412 277 398 333L399 432"]]],[[["mix","M326 61C324 110 324 147 352 167Q374 193 404 171Q449 167 452 219Q451 280 417 320Q377 359 324 339"],["gastric","M455 189Q456 215 439 240Q433 252 427 266",0.29,0.72]],[["chyme","M324 339C297 340 271 324 242 317Q214 315 189 323Q166 330 146 339"]]],[[["chyme","M308 244Q253 235 231 271Q213 303 222 335Q235 369 274 379Q322 387 361 369"],["bile","M222 197C227 187 246 185 255 202Q270 233 250 257Q226 286 233 317Q229 329 226 337",0.09,0.84],["fat","M226 337Q233 366 273 380Q309 387 326 379",0.64,1]],[["enzyme","M477 252Q438 266 398 277Q341 295 292 303Q246 309 239 332Q238 341 237 344",0,0.66],["solute","M237 344Q251 375 285 379Q332 388 367 369Q429 342 453 360Q476 373 463 398",0.58,1]]],[[["solute","M337 177Q313 178 296 179L279 181"]],[["blood","M318 181L284 183Q273 192 276 222C275 245 263 266 274 288Q283 317 278 344Q276 378 319 380"],["lymph","M147 242Q178 235 210 239L241 243L244 298Q242 330 239 347L242 384",0.12,1]],[["blood","M319 380C364 376 349 258 382 213Q403 184 421 154",0,0.57],["solute","M421 154Q426 204 450 226Q471 247 449 285",0.59,1]]],[[["residue","M173 322C155 290 164 250 167 213L176 118Q177 57 213 62Q266 93 318 100Q385 99 445 72Q476 65 468 112C455 151 473 190 469 231Q472 251 461 275"],["water","M284 95Q282 76 282 61L280 42",0.39,0.66],["water","M468 216Q488 210 504 202L517 198",0.68,0.95]],[["stool","M461 275Q451 300 427 311Q407 326 376 316Q339 298 320 322Q302 338 314 381L315 430"]]]], KINDS={"bite":["Food pieces","Cebisan makanan","#ffc776","chunk"],"saliva":["Saliva","Air liur","#9cddde","drop"],"bolus":["Bolus","Bolus","#ffc776","chunk"],"mix":["Bolus becomes chyme","Bolus menjadi kim","#ffc776","chunk"],"gastric":["Acidic gastric juice","Jus gaster berasid","#ffcb7b","drop"],"chyme":["Chyme","Kim","#f9ad75","drop"],"bile":["Bile","Hempedu","#d4f29b","drop"],"fat":["Fat droplets","Titisan lemak","#ffdf96","cluster"],"enzyme":["Pancreatic juice","Jus pankreas","#ffdf81","square"],"solute":["Digested nutrients","Nutrien tercerna","#fff0b1","cluster"],"blood":["To blood: sugars & amino acids","Ke darah: gula & asid amino","#ff9fa7","square"],"lymph":["To lymph: most fats","Ke limfa: kebanyakan lemak","#c6e989","drop"],"residue":["Residue becomes faeces","Sisa menjadi tinja","#f2b582","chunk"],"water":["Water absorbed","Air diserap","#a6e4f0","drop"],"stool":["Faeces","Tinja","#f2b582","chunk"]};
 // Each moving teaching symbol is a separate cut-paper sprite.
 const paperFlow={
  bite:["food-piece",35,28],saliva:["saliva-film",35,20],bolus:["bolus",40,28],
@@ -339,6 +339,29 @@ function cutPaperArrow(color){
    node("path",{d:"M-7.5-2.1H-1.15M-.6-4.95 8.1-.2",fill:"none",stroke:"#fff4da","stroke-width":".63","stroke-linecap":"round",opacity:".83"}));
  return g;
 }
+function mouthCoating(particle,defs){
+ const box={x:-34,y:-28,width:68,height:56};
+ const filter=node("filter",{...box,id:"salivaSpread",filterUnits:"userSpaceOnUse",colorInterpolationFilters:"sRGB"});
+ filter.append(node("feMorphology",{in:"SourceGraphic",operator:"dilate",radius:"2.35"}));
+ const maskFor=(id,outer)=>{
+   const m=node("mask",{...box,id,maskUnits:"userSpaceOnUse",style:"mask-type:alpha"});
+   const whole=paperParticle(paperFlow.bite),crumbs=paperParticle(paperChanges.bite,{opacity:0});
+   for(const piece of [whole,crumbs])if(outer)piece.setAttribute("filter","url(#salivaSpread)");
+   m.append(whole,crumbs);return m;
+ };
+ const outer=maskFor("salivaOutside",true),inner=maskFor("salivaSurface",false);
+ const spread=node("clipPath",{id:"salivaTravel",clipPathUnits:"userSpaceOnUse"});
+ const edge=node("rect",{x:30,y:-27,width:0,height:54});spread.append(edge);
+ defs.append(filter,outer,inner,spread);
+ const film=(mask,width,height,side)=>{
+   const layer=node("g",{"clip-path":"url(#salivaTravel)","data-wrap":side,opacity:0});
+   const image=paperParticle(["saliva-film",width,height],{preserveAspectRatio:"none",mask:"url(#"+mask+")"});
+   layer.append(image);return layer;
+ };
+ const back=film("salivaOutside",80,63,"around"),front=film("salivaSurface",74,58,"over");
+ particle.prepend(back);particle.append(front);
+ return {outer,inner,edge,back,front};
+}
 function mountFlows(){
  const fx=$("motion");fx.replaceChildren();
  tubes=FLOWS[state.chapter][state.step].map(([k,d,start=0,end=1])=>{
@@ -347,11 +370,14 @@ function mountFlows(){
    const base=paperParticle(paperFlow[k]);particle.append(base);
    if(k==="fat"||k==="bite")particle.append(paperParticle(paperChanges[k],{"data-split":"",visibility:"hidden"}));
    if(k==="mix")particle.append(paperParticle(paperChanges.mix,{"data-liquid":"",visibility:"hidden"}));
-   const coating=k==="bite"?paperParticle(paperFlow.saliva,{"data-coating":"saliva",opacity:0}):k==="mix"?paperParticle(paperFlow.gastric,{"data-coating":"acid",opacity:0}):null;
+   const defs=node("defs");
+   const wrap=k==="bite"?mouthCoating(particle,defs):null;
+   if(wrap)g.append(defs);
+   const coating=k==="mix"?paperParticle(paperFlow.gastric,{"data-coating":"acid",opacity:0}):null;
    if(coating)particle.append(coating);
-   const arrows=Array.from({length:k==="bolus"?1:3},()=>cutPaperArrow(color));
+   const arrows=Array.from({length:k==="bolus"||k==="saliva"?1:3},()=>cutPaperArrow(color));
    g.append(path,...arrows,particle);fx.append(g);
-   return {k,g,path,particle,arrows,coating,base,start,end,all:path.getTotalLength()};
+   return {k,g,path,particle,arrows,wrap,coating,base,start,end,all:path.getTotalLength()};
  });
  drawKey();
 }
@@ -410,9 +436,9 @@ function paintFlows(p){
    if(t.k==="bolus"&&!quiet)deformOesophagus(xy.y);
    t.arrows.forEach((arrow,i)=>{
      const gap=Math.min(25,t.all*.46);
-     const distance=quiet?t.all*(i===0?.55:.77):t.k==="bolus"?Math.min(t.all-6,head+30):i===2?Math.min(t.all-5,head+gap):head-gap-i*28;
+     const distance=quiet?t.all*(i===0?.55:.77):t.k==="bolus"?Math.min(t.all-6,head+30):t.k==="saliva"?Math.max(0,head-7):i===2?Math.min(t.all-5,head+gap):head-gap-i*28;
      const alpha=quiet?(i===0||i===1&&t.all>125?1:0):
-       t.k==="bolus"?Math.max(0,Math.min(1,(t.all-head-23)/10)):i===2?Math.max(0,Math.min(1,(gap+15-head)/15))*.82:Math.max(0,Math.min(1,(distance-3)/10))*(i===0?1:.83);
+       t.k==="bolus"?Math.max(0,Math.min(1,(t.all-head-23)/10)):t.k==="saliva"?Math.sin(Math.PI*q)*.65:i===2?Math.max(0,Math.min(1,(gap+15-head)/15))*.82:Math.max(0,Math.min(1,(distance-3)/10))*(i===0?1:.83);
      arrow.setAttribute("visibility",alpha>.07?"visible":"hidden");
      if(alpha<=.07)return;
      arrow.setAttribute("opacity",alpha);
@@ -426,7 +452,12 @@ function paintFlows(p){
    let scale=t.k==="residue"?1.22-.52*q:1;
    if(t.k==="fat")scale=.85+.24*q;
    if(t.k==="bite")scale=1.25-.28*q;
-   const gentle=t.k==="bolus"&&!quiet?.075*Math.sin(Math.PI*q):0;
+   if(t.k==="saliva"){
+     scale=.62+.07*q;
+     t.particle.setAttribute("opacity",quiet?0:Math.min(1,q*6,Math.max(0,(1-q)*6)));
+   }
+   const gentle=t.k==="bolus"&&!quiet?.075*Math.sin(Math.PI*q):
+     t.k==="bite"&&!quiet?.045*Math.sin(Math.PI*q)*Math.sin(18*Math.PI*q):0;
    t.particle.setAttribute("transform","translate("+xy.x+" "+xy.y+") scale("+(scale*(1-gentle))+" "+(scale*(1+gentle))+")");
    if(t.k==="fat"||t.k==="bite"){
      const split=t.particle.querySelector("[data-split]"),breakUp=q>.46;
@@ -434,10 +465,22 @@ function paintFlows(p){
      t.base.setAttribute("opacity",breakUp?"0":"1");
    }
    if(t.k==="mix"){const liquid=t.particle.querySelector("[data-liquid]");liquid.setAttribute("visibility",q>.7?"visible":"hidden");t.particle.firstElementChild.setAttribute("opacity",q>.7?"0":"1");}
+   if(t.wrap){
+     const w=t.wrap, a=Math.max(0,Math.min(1,(q-.33)/.43)), covered=a*a*(3-2*a);
+     const left=25-54*covered;
+     w.edge.setAttribute("x",left);w.edge.setAttribute("width",29-left);
+     w.back.setAttribute("opacity",Math.min(.97,covered*1.7));
+     w.front.setAttribute("opacity",.29*covered);
+     // Follow the exact silhouette when the food breaks into pieces.
+     for(const m of [w.outer,w.inner]){
+       m.firstElementChild.setAttribute("opacity",q>.46?0:1);
+       m.lastElementChild.setAttribute("opacity",q>.46?1:0);
+     }
+   }
    if(t.coating){
-     const f=t.k==="bite"?Math.max(0,Math.min(.7,(q-.31)*3.1)):q<.70?Math.max(0,Math.min(.74,(q-.52)*5.6)):0;
+     const f=q<.70?Math.max(0,Math.min(.74,(q-.52)*5.6)):0;
      t.coating.setAttribute("opacity",f);
-     t.coating.setAttribute("transform",t.k==="bite"?"translate(0 3) scale(.88 .62)":"translate(0 3) scale(.90 .62)");
+     t.coating.setAttribute("transform","translate(0 3) scale(.90 .62)");
    }
  }
 }
