@@ -15,6 +15,16 @@ dialog{width:min(93vw,440px);max-height:85svh;overflow:auto;border:1px solid #c7
 dialog::backdrop{background:#10241dd3;backdrop-filter:blur(9px)}dialog h1{font:500 clamp(1.95rem,6vw,3rem)/1.08 Georgia,serif;margin:7px 0 10px}dialog p{margin-bottom:10px}#gateLang{display:block;width:100%;color:var(--gold);margin:10px 0}#choice{display:flex;gap:7px;flex-wrap:wrap}#choice button{flex:1;min-width:120px}#chapterOptions{display:grid;gap:6px;margin:12px 0}#chapterOptions button{text-align:left}.current{color:var(--gold)}
 @media(max-width:620px){header{display:grid;gap:7px;padding:calc(9px + env(safe-area-inset-top)) 12px 5px}#tools{justify-content:flex-end}#tools button{padding-inline:8px;font-size:.73rem}#sound{padding:0;font-size:1.05rem}#stage{width:calc(100% - 12px);margin-top:3px}#caption,#fact{padding-top:9px}#controls button{font-size:.79rem;padding-inline:9px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important}}
+
+@media (max-width:620px) {
+ header { grid-template-columns:minmax(0,1fr); }
+ #tools { display:grid; grid-template-columns:minmax(0,1fr) auto 44px; width:100%; gap:6px; }
+ #tools[hidden] { display:none; }
+ #tools button { min-height:44px; }
+ #tools #lang { min-width:0; white-space:normal; line-height:1.15; }
+ #tools #chapterBtn { white-space:nowrap; }
+ #tools #sound { width:44px; }
+}
 </style></head><body>
 <main id="story">
 <header><div><p class="kicker" id="chapterMeta">BIOLOGI SPM · BAB 9</p><h2 id="sceneTitle">Jejak Satu Suapan</h2></div><div id="tools" hidden><button id="lang" type="button" lang="ms">Tukar ke Bahasa Inggeris</button><button id="chapterBtn" type="button" aria-haspopup="dialog">Babak 1 / 5</button><button id="sound" type="button" aria-label="Hidupkan suara">♪</button></div></header>

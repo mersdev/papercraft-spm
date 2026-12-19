@@ -209,6 +209,13 @@ main.inspecting.exploring:not(.chapter-hold):not(.detail-from-playback) #returnS
  main.is-playing .filmHead{display:grid;grid-template-columns:1fr;gap:7px;padding-top:calc(9px + env(safe-area-inset-top));padding-bottom:4px}
  main.is-playing .filmHead .filmTools{width:100%;justify-content:flex-end}
 }
+
+@media (max-width:620px) and (orientation:portrait) {
+ main.is-playing .filmHead { display:grid; grid-template-columns:minmax(0,1fr); gap:8px; }
+ main.is-playing .filmHead .filmTools { display:grid; grid-template-columns:minmax(0,1fr) auto 44px; gap:6px; width:100%; }
+ main.is-playing .filmHead #languageToggle { width:100%; min-width:0; white-space:normal; line-height:1.15; }
+ main.is-playing .filmHead .filmTools button { min-height:44px; }
+}
 </style>
 </head><body><main id="theatre">
 <header class="filmHead"><div class="scene-heading"><p class="eyeline" id="sceneCount">Babak 01 / 05</p><h2 id="sceneName">Kembali ke jantung</h2></div><div class="filmTools"><button id="languageToggle" class="languageSwitch" type="button" lang="ms">Tukar ke Bahasa Inggeris</button><button type="button" id="chapterMenu" aria-haspopup="dialog"><span id="chapterWord">Babak</span> <span id="chapterTotal">1 / 5</span></button><button id="sound" type="button" aria-pressed="false" aria-label="Hidupkan suara"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="speaker" d="M3 8h4l5-4v16l-5-4H3z"/><path class="sound-wave" d="M15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/><path class="sound-x" d="m16 9 6 6m0-6-6 6"/></svg></button></div></header>
