@@ -30,6 +30,23 @@ dialog::backdrop{background:#10241dd3;backdrop-filter:blur(9px)}dialog h1{font:5
 #gateLang{display:inline-flex;align-items:center;justify-content:center;width:100%;min-height:44px;padding:7px 12px;border-radius:8px;border:1px solid #bca881;background:#344b40;color:var(--ink);box-shadow:none;font:750 .84rem system-ui,sans-serif;line-height:1.25;text-align:center}
 #gateLang:hover{border-color:var(--gold);color:var(--gold)}
 #choice{margin-top:14px}
+
+/* Shared language button palette from A Bite's Journey. */
+:is(#opening #gateLang, #tools #lang) {
+  background: #344b40;
+  border-color: #bca881;
+  color: #eaf3dd;
+  box-shadow: none;
+}
+:is(#opening #gateLang, #tools #lang):hover {
+  background: #405b4b;
+  border-color: #ffda8b;
+  color: #eaf3dd;
+}
+:is(#opening #gateLang, #tools #lang):focus-visible {
+  outline: 3px solid #ffda8b;
+  outline-offset: 2px;
+}
 </style></head><body>
 <main id="story">
 <header><div><p class="kicker" id="chapterMeta">BIOLOGI SPM · BAB 9</p><h2 id="sceneTitle">Jejak Satu Suapan</h2></div><div id="tools" hidden><button id="lang" aria-label="Tukar ke Bahasa Inggeris" type="button" lang="ms"><span class="lang-full">Tukar ke Bahasa Inggeris</span><span class="lang-code" aria-hidden="true">EN</span></button><button id="chapterBtn" type="button" aria-haspopup="dialog">Babak 1 / 5</button><button id="sound" type="button" aria-label="Hidupkan suara">♪</button></div></header>

@@ -218,6 +218,23 @@ main.inspecting.exploring:not(.chapter-hold):not(.detail-from-playback) #returnS
 }
 .lang-code{display:none}
 @media(max-width:620px){.lang-full{display:none}.lang-code{display:inline}}
+
+/* Shared language button palette from A Bite's Journey. */
+:is(#opening #gateLanguage, .filmTools #languageToggle) {
+  background: #344b40;
+  border-color: #bca881;
+  color: #eaf3dd;
+  box-shadow: none;
+}
+:is(#opening #gateLanguage, .filmTools #languageToggle):hover {
+  background: #405b4b;
+  border-color: #ffda8b;
+  color: #eaf3dd;
+}
+:is(#opening #gateLanguage, .filmTools #languageToggle):focus-visible {
+  outline: 3px solid #ffda8b;
+  outline-offset: 2px;
+}
 </style>
 </head><body><main id="theatre">
 <header class="filmHead"><div class="scene-heading"><p class="eyeline" id="sceneCount">Babak 01 / 05</p><h2 id="sceneName">Kembali ke jantung</h2></div><div class="filmTools"><button id="languageToggle" aria-label="Tukar ke Bahasa Inggeris" class="languageSwitch" type="button" lang="ms"><span class="lang-full">Tukar ke Bahasa Inggeris</span><span class="lang-code" aria-hidden="true">EN</span></button><button type="button" id="chapterMenu" aria-haspopup="dialog"><span id="chapterWord">Babak</span> <span id="chapterTotal">1 / 5</span></button><button id="sound" type="button" aria-pressed="false" aria-label="Hidupkan suara"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="speaker" d="M3 8h4l5-4v16l-5-4H3z"/><path class="sound-wave" d="M15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/><path class="sound-x" d="m16 9 6 6m0-6-6 6"/></svg></button></div></header>

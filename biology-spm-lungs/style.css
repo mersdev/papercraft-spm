@@ -31,3 +31,20 @@ dialog{background:#29423d;border:1px solid #bed9bf77;border-radius:9px 21px 7px 
 #gateLanguage:hover{border-color:var(--gold);color:var(--gold)}
 #gateLanguage{margin-top:10px}
 #opening .gate-controls{margin-top:14px}
+
+/* Shared language button palette from A Bite's Journey. */
+:is(#opening #gateLanguage, .toolbar #language) {
+  background: #344b40;
+  border-color: #bca881;
+  color: #eaf3dd;
+  box-shadow: none;
+}
+:is(#opening #gateLanguage, .toolbar #language):hover {
+  background: #405b4b;
+  border-color: #ffda8b;
+  color: #eaf3dd;
+}
+:is(#opening #gateLanguage, .toolbar #language):focus-visible {
+  outline: 3px solid #ffda8b;
+  outline-offset: 2px;
+}
