@@ -55,15 +55,15 @@ function gasToken(type){
   print(0,6,sym,{ink,size:21,ls:-.55})+'</g>';
 }
 function airCircle(i=0){
- const radius=[5.8,4.5,6.3,4.9,5.5,4.1,6.1,4.7][i%8];
- const lane=[-2.8,3.8,0,-4.4,2.9,-.7,3.7,-3.1][i%8];
- const face=['#f2d49f','#ffeac0','#ebc78b'][i%3];
+ const radius=[6.2,5.1,6.6,5.4,6.0,5.3,6.4][i%7];
+ const lane=[-2.1,2.5,0,-2.7,2.2,-.8,1.6][i%7];
+ const face=['#c2d8d1','#d2e4dd','#b9d0ca'][i%3];
  const paper='M-.15-5.75C3.03-5.9 5.7-3.29 5.82-.19C5.94 3.10 3.26 5.67.21 5.74C-2.99 5.92-5.80 3.35-5.81.21C-5.99-2.97-3.48-5.56-.15-5.75Z';
  return '<g class="air-circle" transform="translate(0 '+lane+') scale('+(radius/5.8)+')">'+
-   '<path d="'+paper+'" transform="translate(.3 1.35)" fill="#68482e"/>'+
-   path(paper,face,'#9d784f',.58)+
+   '<path d="'+paper+'" transform="translate(.3 1.35)" fill="#294743"/>'+
+   path(paper,face,'#4d6b63',.78)+
    '<image href="'+wispAsset+'" x="-72" y="-16.5" width="112" height="36" clip-path="url(#air-paper-face)" opacity=".42" style="mix-blend-mode:multiply"/>'+
-   line('M-5.15-.37Q-4.22-4.45-.86-5.10','#fff0ce',.67,'opacity=".85"')+'</g>';
+   line('M-5.15-.37Q-4.22-4.45-.86-5.10','#f4f6e8',.67,'opacity=".83"')+'</g>';
 }
 function particle(d,dur,begin,travel,contents,klass,rotate='0'){
  return '<g class="'+klass+'" opacity="0">'+
@@ -95,9 +95,9 @@ function flow(d,type='air',quiet=false,dur=2.65,route='',opts={}){
  if(isGas(type)){
   draw+=quiet?'<g data-wisp-at=".65">'+gasToken(type)+'</g>':movingGas(d,type,dur,delay,travel);
  }else if(type==='air'){
-  const n=12;
+  const n=7;
   if(quiet){
-   [.08,.24,.40,.56,.72,.88].forEach((t,i)=>draw+='<g data-wisp-at="'+t+'">'+airCircle(i)+'</g>');
+   [.13,.36,.63,.86].forEach((t,i)=>draw+='<g data-wisp-at="'+t+'">'+airCircle(i)+'</g>');
   }else{
    for(let i=0;i<n;i++)draw+=particle(d,dur,streamStart(delay+i*dur/n,dur),travel,airCircle(i),'air-particle','auto');
   }

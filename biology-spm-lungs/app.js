@@ -1,5 +1,5 @@
 import {story,ui,labels,animals} from './story.js?v=breath-paper-stream-1';
-import {markup,drawBreathing,placeStillWisps} from './scene.js?v=breath-paper-stream-2';
+import {markup,drawBreathing,placeStillWisps} from './scene.js?v=breath-paper-sage-1';
 import {voicePlayer} from './sound.js?v=breath-1';
 const $=s=>document.getElementById(s),app=$('app'),stage=$('stage'),art=$('art'),gate=$('opening'),menu=$('menu'),note=$('note');
 const narrow=matchMedia('(max-width:640px)'),reduce=matchMedia('(prefers-reduced-motion:reduce)');
