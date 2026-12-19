@@ -123,7 +123,7 @@ header{padding-inline:clamp(13px,3vw,28px)}
 <!-- 01 Mouth and oesophagus: profile cutaway, food travels posteriorly. -->
 <g class="scene on" id="s0"><image href="mouth-cutout.webp?v=forest-cutout-1" x="120" y="12" width="400" height="449" preserveAspectRatio="none" aria-hidden="true"/></g>
 <!-- 02 Stomach and outlet. -->
-<g class="scene" id="s1"><image href="stomach-cutout.webp?v=forest-cutout-1" x="120" y="12" width="400" height="449" preserveAspectRatio="none" aria-hidden="true"/></g>
+<g class="scene" id="s1"><image href="stomach-cutout.webp?v=forest-cutout-1" x="120" y="12" width="400" height="449" preserveAspectRatio="none" aria-hidden="true"/><g id="gastricZoom" aria-hidden="true"><rect x="127" y="57" width="130" height="117" rx="10" fill="#1b3c32" stroke="#86a68e" stroke-width="1.4"/><image href="gastric-glands-paper.webp?v=1" x="137" y="65" width="110" height="79" preserveAspectRatio="xMidYMid meet"/><text id="gastricZoomLabel" x="192" y="156" text-anchor="middle" fill="#f9edcd" font-family="system-ui,sans-serif" font-size="12" font-weight="760">Gastric glands</text><text id="gastricZoomSub" x="192" y="166" text-anchor="middle" fill="#c9decf" font-family="system-ui,sans-serif" font-size="8.1" font-weight="680">Magnified</text></g></g>
 <!-- 03 Duodenum and accessory organs. -->
 <g class="scene" id="s2">
  <image href="bile-pancreas-cutout.webp?v=forest-cutout-1" x="120" y="14" width="400" height="435" preserveAspectRatio="none" aria-hidden="true"/>
@@ -154,7 +154,7 @@ const parts={
  "saliva":[297,239,155,275,"Salivary glands","Kelenjar air liur","Saliva moistens food. Its amylase begins starch digestion.","Air liur melembapkan makanan. Amilase di dalamnya memulakan pencernaan kanji."],
  "oesophagus":[400,359,487,363,"Oesophagus","Esofagus","Muscle waves move the bolus to the stomach.","Gelombang pengecutan otot menggerakkan bolus ke perut."],
  "stomach":[415,223,160,202,"Stomach","Perut","The muscular wall churns food and mixes it with gastric juice.","Dinding berotot menggaul makanan dengan jus gaster."],
- "gastric":[432,272,486,146,"Gastric glands","Kelenjar gaster","Gastric glands release acid, mucus and pepsinogen. Acid activates pepsin; mucus protects the wall.","Kelenjar gaster merembeskan asid, mukus dan pepsinogen. Asid mengaktifkan pepsin; mukus melindungi dinding perut."],
+ "gastric":[475,212,486,146,"Gastric glands","Kelenjar gaster","Gastric glands release acid, mucus and pepsinogen. Acid activates pepsin; mucus protects the wall.","Kelenjar gaster merembeskan asid, mukus dan pepsinogen. Asid mengaktifkan pepsin; mukus melindungi dinding perut."],
  "pylorus":[189,323,155,382,"Pyloric sphincter","Sfinkter pilorus","This muscular ring controls the release of chyme into the duodenum.","Gelang otot ini mengawal aliran kim ke dalam duodenum."],
  "liver":[321,108,159,96,"Liver","Hati","The liver makes bile. Bile emulsifies fat: it splits large droplets into smaller ones without digesting them.","Hati menghasilkan hempedu. Hempedu mengemulsikan lemak: titisan besar menjadi titisan kecil tanpa dicerna."],
  "gall":[224,190,151,155,"Gallbladder","Pundi hempedu","It stores bile and releases it into the duodenum.","Pundi hempedu menyimpan hempedu dan melepaskannya ke dalam duodenum."],
@@ -184,6 +184,8 @@ const language=()=>words[state.lang];
 const labelButton=new Map(), leaderPaths=new Map(), leaderTips=new Map();
 function syncText(){
  const l=language();document.documentElement.lang=state.lang;document.title=l.title+" | "+l.kicker;
+ $("gastricZoomLabel").textContent=state.lang==="en"?"Gastric glands":"Kelenjar gaster";
+ $("gastricZoomSub").textContent=state.lang==="en"?"Magnified":"Dibesarkan";
  for(const [id,k] of Object.entries({lessonTitle:"title",gateKicker:"kicker",chapterMeta:"kicker",openingDescription:"intro",gateLang:"switch",withSound:"with",withoutSound:"without",next:"next",return:"return",chaptersTitle:"menu",closeChapter:"close",coverage:"coverage",reference:"source",home:"home"}))$(id).textContent=l[k];
  const nav=$("lang");
  nav.lang=$("gateLang").lang=state.lang;
@@ -296,11 +298,11 @@ function layoutDiorama(){
    }
  }
 }
-const FLOWS=[[[["bite","M209 242Q245 225 270 229T329 231"],["saliva","M274 217Q278 228 304 236",0.07,0.6]],[["bolus","M329 231Q374 211 396 252Q412 277 398 333L399 432"]]],[[["mix","M326 61C324 110 324 147 352 167Q374 193 404 171Q449 167 452 219Q451 280 417 320Q377 359 324 339"],["gastric","M456 191Q453 232 430 259",0.24,0.72]],[["chyme","M324 339C297 340 271 324 242 317Q214 315 189 323Q166 330 146 339"]]],[[["chyme","M308 244Q253 235 231 271Q213 303 222 335Q235 369 274 379Q322 387 361 369"],["bile","M222 197C227 187 246 185 255 202Q270 233 250 257Q226 286 233 317Q229 329 226 337",0.09,0.84],["fat","M226 337Q233 366 273 380Q309 387 326 379",0.64,1]],[["enzyme","M477 252Q438 266 398 277Q341 295 292 303Q246 309 239 332Q238 341 237 344",0,0.66],["solute","M237 344Q251 375 285 379Q332 388 367 369Q429 342 453 360Q476 373 463 398",0.58,1]]],[[["solute","M337 177Q313 178 296 179L279 181"]],[["blood","M318 181L284 183Q273 192 276 222C275 245 263 266 274 288Q283 317 278 344Q276 378 319 380"],["lymph","M147 242Q178 235 210 239L241 243L244 298Q242 330 239 347L242 384",0.12,1]],[["blood","M319 380C364 376 349 258 382 213Q403 184 421 154",0,0.57],["solute","M421 154Q426 204 450 226Q471 247 449 285",0.59,1]]],[[["residue","M173 322C155 290 164 250 167 213L176 118Q177 57 213 62Q266 93 318 100Q385 99 445 72Q476 65 468 112C455 151 473 190 469 231Q472 251 461 275"],["water","M284 95Q282 76 282 61L280 42",0.39,0.66],["water","M468 216Q488 210 504 202L517 198",0.68,0.95]],[["stool","M461 275Q451 300 427 311Q407 326 376 316Q339 298 320 322Q302 338 314 381L315 430"]]]], KINDS={"bite":["Food pieces","Cebisan makanan","#ffc776","chunk"],"saliva":["Saliva","Air liur","#9cddde","drop"],"bolus":["Bolus","Bolus","#ffc776","chunk"],"mix":["Bolus becomes chyme","Bolus menjadi kim","#ffc776","chunk"],"gastric":["Gastric juice","Jus gaster","#9cddde","drop"],"chyme":["Chyme","Kim","#f9ad75","drop"],"bile":["Bile","Hempedu","#d4f29b","drop"],"fat":["Fat droplets","Titisan lemak","#ffdf96","cluster"],"enzyme":["Pancreatic juice","Jus pankreas","#ffdf81","square"],"solute":["Digested nutrients","Nutrien tercerna","#fff0b1","cluster"],"blood":["To blood: sugars & amino acids","Ke darah: gula & asid amino","#ff9fa7","square"],"lymph":["To lymph: most fats","Ke limfa: kebanyakan lemak","#c6e989","drop"],"residue":["Residue becomes faeces","Sisa menjadi tinja","#f2b582","chunk"],"water":["Water absorbed","Air diserap","#a6e4f0","drop"],"stool":["Faeces","Tinja","#f2b582","chunk"]};
+const FLOWS=[[[["bite","M209 242Q245 225 270 229T329 231"],["saliva","M274 217Q278 232 301 234Q309 233 320 232",0.07,0.71]],[["bolus","M329 231Q374 211 396 252Q412 277 398 333L399 432"]]],[[["mix","M326 61C324 110 324 147 352 167Q374 193 404 171Q449 167 452 219Q451 280 417 320Q377 359 324 339"],["gastric","M455 189Q456 215 439 240Q433 252 427 266",0.29,0.72]],[["chyme","M324 339C297 340 271 324 242 317Q214 315 189 323Q166 330 146 339"]]],[[["chyme","M308 244Q253 235 231 271Q213 303 222 335Q235 369 274 379Q322 387 361 369"],["bile","M222 197C227 187 246 185 255 202Q270 233 250 257Q226 286 233 317Q229 329 226 337",0.09,0.84],["fat","M226 337Q233 366 273 380Q309 387 326 379",0.64,1]],[["enzyme","M477 252Q438 266 398 277Q341 295 292 303Q246 309 239 332Q238 341 237 344",0,0.66],["solute","M237 344Q251 375 285 379Q332 388 367 369Q429 342 453 360Q476 373 463 398",0.58,1]]],[[["solute","M337 177Q313 178 296 179L279 181"]],[["blood","M318 181L284 183Q273 192 276 222C275 245 263 266 274 288Q283 317 278 344Q276 378 319 380"],["lymph","M147 242Q178 235 210 239L241 243L244 298Q242 330 239 347L242 384",0.12,1]],[["blood","M319 380C364 376 349 258 382 213Q403 184 421 154",0,0.57],["solute","M421 154Q426 204 450 226Q471 247 449 285",0.59,1]]],[[["residue","M173 322C155 290 164 250 167 213L176 118Q177 57 213 62Q266 93 318 100Q385 99 445 72Q476 65 468 112C455 151 473 190 469 231Q472 251 461 275"],["water","M284 95Q282 76 282 61L280 42",0.39,0.66],["water","M468 216Q488 210 504 202L517 198",0.68,0.95]],[["stool","M461 275Q451 300 427 311Q407 326 376 316Q339 298 320 322Q302 338 314 381L315 430"]]]], KINDS={"bite":["Food pieces","Cebisan makanan","#ffc776","chunk"],"saliva":["Saliva","Air liur","#9cddde","drop"],"bolus":["Bolus","Bolus","#ffc776","chunk"],"mix":["Bolus becomes chyme","Bolus menjadi kim","#ffc776","chunk"],"gastric":["Acidic gastric juice","Jus gaster berasid","#ffcb7b","drop"],"chyme":["Chyme","Kim","#f9ad75","drop"],"bile":["Bile","Hempedu","#d4f29b","drop"],"fat":["Fat droplets","Titisan lemak","#ffdf96","cluster"],"enzyme":["Pancreatic juice","Jus pankreas","#ffdf81","square"],"solute":["Digested nutrients","Nutrien tercerna","#fff0b1","cluster"],"blood":["To blood: sugars & amino acids","Ke darah: gula & asid amino","#ff9fa7","square"],"lymph":["To lymph: most fats","Ke limfa: kebanyakan lemak","#c6e989","drop"],"residue":["Residue becomes faeces","Sisa menjadi tinja","#f2b582","chunk"],"water":["Water absorbed","Air diserap","#a6e4f0","drop"],"stool":["Faeces","Tinja","#f2b582","chunk"]};
 // Each moving teaching symbol is a separate cut-paper sprite.
 const paperFlow={
- bite:["food-piece",35,28],saliva:["saliva",30,27],bolus:["bolus",40,28],
- mix:["bolus",40,28],gastric:["gastric",30,28],chyme:["chyme",40,28],
+ bite:["food-piece",35,28],saliva:["saliva-film",35,20],bolus:["bolus",40,28],
+ mix:["bolus",40,28],gastric:["gastric-acid",38,24],chyme:["chyme",40,28],
  bile:["bile",29,27],fat:["fat",29,26],enzyme:["enzyme",29,26],
  solute:["nutrients",32,27],blood:["blood-nutrients",31,25],lymph:["lymph-fats",30,26],
  residue:["residue",38,29],water:["water",26,26],stool:["stool",39,29]
@@ -341,14 +343,19 @@ function mountFlows(){
  const fx=$("motion");fx.replaceChildren();
  tubes=FLOWS[state.chapter][state.step].map(([k,d,start=0,end=1])=>{
    const [, ,color]=KINDS[k];
-   const g=node("g",{"data-flow":k}),path=node("path",{d,stroke:color,class:"flow-trail"}),particle=node("g",{class:"flow-particle"});
+   const g=node("g",{"data-flow":k}),path=node("path",{d,fill:"none",stroke:"none","aria-hidden":"true"}),particle=node("g",{class:"flow-particle"});
    const base=paperParticle(paperFlow[k]);particle.append(base);
    if(k==="fat"||k==="bite")particle.append(paperParticle(paperChanges[k],{"data-split":"",visibility:"hidden"}));
    if(k==="mix")particle.append(paperParticle(paperChanges.mix,{"data-liquid":"",visibility:"hidden"}));
-   const contraction=(k==="bolus")?node("path",{d:"M-14-7q14 13 28 0m-13 7q13 10 26 0",class:"flow-contraction"}):null;
+   const coating=k==="bite"?paperParticle(paperFlow.saliva,{"data-coating":"saliva",opacity:0}):k==="mix"?paperParticle(paperFlow.gastric,{"data-coating":"acid",opacity:0}):null;
+   if(coating)particle.append(coating);
+   const contraction=k==="bolus"?node("g",{class:"paper-swallow-wave","aria-hidden":"true"}):null;
+   if(contraction)for(let i=0;i<2;i++){
+     const fold=node("g");fold.append(paperParticle(["swallow-fold",22,24]));contraction.append(fold);
+   }
    const arrows=[cutPaperArrow(color),cutPaperArrow(color),cutPaperArrow(color)];
    g.append(path);if(contraction)g.append(contraction);g.append(...arrows,particle);fx.append(g);
-   return {k,g,path,particle,arrows,contraction,start,end,all:path.getTotalLength()};
+   return {k,g,path,particle,arrows,contraction,coating,base,start,end,all:path.getTotalLength()};
  });
  drawKey();
 }
@@ -361,9 +368,9 @@ function paintFlows(p){
    const quiet=reduce.matches;
    t.g.setAttribute("visibility",active||quiet?"visible":"hidden");
    if(!active&&!quiet)continue;
-   const head=t.all*q,xy=t.path.getPointAtLength(head),trail=Math.min(46,head);
-   t.path.setAttribute("visibility",quiet?"hidden":"visible");
-   t.path.setAttribute("stroke-dasharray","0 "+(head-trail)+" "+trail+" "+Math.max(1,t.all));
+   // Compute the route without painting it. Only the paper arrows carry direction.
+   const travel=t.k==="bolus"&&!quiet?q-.036*Math.sin(4*Math.PI*q):q;
+   const head=t.all*travel,xy=t.path.getPointAtLength(head);
    t.arrows.forEach((arrow,i)=>{
      const gap=Math.min(25,t.all*.46);
      const distance=quiet?t.all*(i===0?.55:.77):i===2?Math.min(t.all-5,head+gap):head-gap-i*28;
@@ -388,10 +395,23 @@ function paintFlows(p){
    if(t.k==="fat"||t.k==="bite"){
      const split=t.particle.querySelector("[data-split]"),breakUp=q>.46;
      split.setAttribute("visibility",breakUp?"visible":"hidden");
-     for(const piece of [...t.particle.children].slice(0,-1))piece.setAttribute("opacity",breakUp?"0":"1");
+     t.base.setAttribute("opacity",breakUp?"0":"1");
    }
    if(t.k==="mix"){const liquid=t.particle.querySelector("[data-liquid]");liquid.setAttribute("visibility",q>.7?"visible":"hidden");t.particle.firstElementChild.setAttribute("opacity",q>.7?"0":"1");}
-   if(t.contraction){const back=t.path.getPointAtLength(Math.max(0,head-24)),rise=reduce.matches?1:1+.15*Math.sin(q*32);t.contraction.setAttribute("transform","translate("+back.x+" "+back.y+") scale("+rise+" 1)");}
+   if(t.coating){
+     const f=t.k==="bite"?Math.max(0,Math.min(.7,(q-.31)*3.1)):q<.70?Math.max(0,Math.min(.74,(q-.52)*5.6)):0;
+     t.coating.setAttribute("opacity",f);
+     t.coating.setAttribute("transform",t.k==="bite"?"translate(0 3) scale(.88 .62)":"translate(0 3) scale(.90 .62)");
+   }
+   if(t.contraction&&!quiet){
+     const at=Math.max(0,head-26),a=t.path.getPointAtLength(Math.max(0,at-2)),b=t.path.getPointAtLength(Math.min(t.all,at+2)),p=t.path.getPointAtLength(at);
+     const angle=Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI;
+     const openness=4+6*(.5+.5*Math.cos(q*4*Math.PI));
+     t.contraction.setAttribute("opacity",Math.min(1,Math.max(0,(head-14)/22),(1-q)*10));
+     t.contraction.setAttribute("transform",`translate(${p.x} ${p.y}) rotate(${angle})`);
+     t.contraction.children[0].setAttribute("transform",`translate(0 ${-openness}) rotate(90)`);
+     t.contraction.children[1].setAttribute("transform",`translate(0 ${openness}) rotate(-90)`);
+   }
  }
 }
 function frame(p,reveal=true){
