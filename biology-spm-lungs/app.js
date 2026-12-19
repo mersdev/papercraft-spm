@@ -1,5 +1,5 @@
 import {story,ui,labels,animals} from './story.js?v=breath-paper-arrows-1';
-import {markup,drawBreathing,drawBreathAir,breathSeconds,placeStillWisps} from './scene.js?v=all-air-paper-arrows-1';
+import {markup,drawBreathing,drawBreathAir,breathSeconds,placeStillWisps} from './scene.js?v=fish-water-arrows-1';
 import {voicePlayer} from './sound.js?v=breath-1';
 const $=s=>document.getElementById(s),app=$('app'),stage=$('stage'),art=$('art'),gate=$('opening'),menu=$('menu'),note=$('note');
 const narrow=matchMedia('(max-width:640px)'),reduce=matchMedia('(prefers-reduced-motion:reduce)');
@@ -66,7 +66,9 @@ function syncUI(){
  $('next').hidden=!finished;$('notes').hidden=!finished;
  set('pause',paused?U().resume:U().pause);set('skip',payoff?U().finish:U().skip);
  set('next',index===story.length-1?U().end:U().next+' →');set('notes',U().notes);
- $('prompt').hidden=!action&&!(index===4&&animal);
+ const animalPicked=index===4&&animal;
+ $('prompt').hidden=!action&&!(animalPicked&&!finished);
+ if(finished&&animalPicked)set('caption',animals[animal][lang][1]);
  set('prompt',index===4&&animal?animals[animal][lang][1]:U().how);
  const compare=$('breathing-options');
  compare.hidden=index!==1||!finished;

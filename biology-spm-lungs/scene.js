@@ -2,21 +2,7 @@ import {labels,animals,ui} from './story.js?v=breath-paper-arrows-1';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const strings={ms:{airspace:'UDARA ALVEOLUS',blood:'KAPILARI DARAH',lower:'TEKANAN TURUN',higher:'TEKANAN NAIK',volumeUp:'RUANG MEMBESAR',volumeDown:'RUANG MENGECIL',cells:'TISU BADAN',plasma:'PLASMA',thin:'DINDING NIPIS',outside:'UDARA LUAR'},en:{airspace:'ALVEOLAR AIR',blood:'BLOOD CAPILLARY',lower:'PRESSURE FALLS',higher:'PRESSURE RISES',volumeUp:'CHEST EXPANDS',volumeDown:'CHEST SHRINKS',cells:'BODY TISSUE',plasma:'PLASMA',thin:'THIN WALL',outside:'OUTSIDE AIR'}};
 // The guides share colours, but each route is registered to that chapter's own paper art.
-const pigment={
- air:['#f5e8bc','#fff7d2','#594a30'],
- water:['#a8def1','#d5f5ff','#214752'],
- o:['#8bdabe','#dafbed','#193e34'],
- c:['#ec9d73','#ffe5c1','#6b3024']
-};
-// One photographed paper cutout, tinted without losing its folds or paper grain.
-const paperTints={
- o:'0 .57 0 0 .028 0 .96 0 0 .055 0 .84 0 0 .028 0 0 0 1 0',
- c:'0 1.12 0 0 .023 0 .61 0 0 .035 0 .38 0 0 .047 0 0 0 1 0',
- water:'0 .57 0 0 .055 0 .84 0 0 .068 0 1.02 0 0 .040 0 0 0 1 0'
-};
-const defs=()=>'<defs>'+Object.entries(paperTints).map(([type,matrix])=>
- '<filter id="wisp-'+type+'" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="'+matrix+'"/></filter>'
- ).join('')+'<clipPath id="gas-paper-face"><circle r="20"/></clipPath></defs>';
+const defs=()=>'<defs><clipPath id="gas-paper-face"><circle r="20"/></clipPath></defs>';
 const path=(p,fill,edge='#e1ccaa',w=1.7)=>'<path d="'+p+'" fill="'+fill+'" stroke="'+edge+'" stroke-width="'+w+'" stroke-linejoin="round" stroke-linecap="round"/>';
 const line=(p,ink,w=2,extra='')=>'<path d="'+p+'" fill="none" stroke="'+ink+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round" '+extra+'/>';
 const E=(x,y,rx,ry,col,edge='none',sw=1)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+rx+'" ry="'+ry+'" fill="'+col+'" stroke="'+edge+'" stroke-width="'+sw+'"/>';
@@ -26,7 +12,7 @@ function numbered(x,y,n){
  return E(x,y,14,14,'#1d3d3e','#ffe5b0',1.4)+print(x,y+5,String(n),{size:13,ls:0});
 }
 function tag(id,lang,x,y,ax,ay,tone='cream',large=false){
- const [label,desc]=labels[id][lang],w=Math.max(87,Math.min(205,label.length*(large?10:8.5)+28)),h=large?40:34;
+ const [label,desc]=labels[id][lang],w=id==='lamella'?Math.ceil(label.length*11+30):Math.max(87,Math.min(205,label.length*(large?10:8.5)+28)),h=large?40:34;
  const fill=tone==='cool'?'#bde6da':tone==='red'?'#f8d2a0':'#f9e7be';
  const d='M'+(x-w/2+6)+' '+y+'H'+(x+w/2-5)+'l5 5v'+(h-10)+'l-5 5H'+(x-w/2+5)+'l-5 -5v-'+(h-10)+'Z';
  const ex=large?x:ax<x?x-w/2+9:x+w/2-9,ey=large?y+(ay<y?1:h-1):ay<y?y+1:y+h-1;
@@ -37,12 +23,6 @@ function hot(x,y,lang){
  +'<circle r="42" fill="#e6d9a2" fill-opacity=".075" stroke="#ffe5ac" stroke-width="2.3"/><circle class="action-pulse" r="33" fill="none" stroke="#fdf0bd" stroke-width="2" stroke-dasharray="4 7"/><circle r="15" fill="#213d3f" stroke="#ffdfa5" stroke-width="1.4"/><path d="m-5-6 11 6-11 6z" fill="#ffdda8"/></g>';
 }
 const wispAsset='./assets/airflow-paper-imagegen.webp?v=paper-wisps-1';
-function paperWisp(type,width){
- const h=width*.40;
- return '<image class="wisp-sprite" href="'+wispAsset+'" x="'+(-width*.53)+'" y="'+(-h/2)+
-  '" width="'+width+'" height="'+h+'" preserveAspectRatio="none"'+
-  (type==='air'?'':' filter="url(#wisp-'+type+')"')+'/>';
-}
 const isGas=type=>type==='o'||type==='c';
 function gasToken(type){
  const mint=type==='o',face=mint?'#b3e6d3':'#ffd2ac',edge=mint?'#40735f':'#975239';
@@ -68,32 +48,20 @@ function movingGas(d,type,dur,delay,travel){
   '<animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;'+(travel*.12)+';'+(travel*.88)+';'+travel+';1" dur="'+dur+'s" begin="'+delay+'s" repeatCount="indefinite"/>'+
   gasToken(type)+'</g>';
 }
-function motionWisp(d,type,dur,delay,travel,scale){
- const w=(type==='air'?41:type==='water'?44:42)*scale;
- return '<g class="paper-wisp" opacity="0">'+
-  '<animateMotion path="'+d+'" dur="'+dur+'s" begin="'+delay+'s" rotate="auto" calcMode="linear" keyPoints="0;1;1" keyTimes="0;'+travel+';1" repeatCount="indefinite"/>'+
-  '<animate attributeName="opacity" values="0;.94;.94;0;0" keyTimes="0;'+(travel*.15)+';'+(travel*.77)+';'+travel+';1" dur="'+dur+'s" begin="'+delay+'s" repeatCount="indefinite"/>'+
-  '<g><animateTransform attributeName="transform" type="scale" values=".69;1;.83;.54;.54" keyTimes="0;'+(travel*.27)+';'+(travel*.78)+';'+travel+';1" dur="'+dur+'s" begin="'+delay+'s" repeatCount="indefinite"/>'+
-  paperWisp(type,w)+'</g></g>';
-}
 function flow(d,type='air',quiet=false,dur=2.65,route='',opts={}){
- const {delay=0,travel=.80,count=2,once=false,beats=[0,.19,.47,1.08,1.34],tone='sage'}=opts;
+ const {delay=0,travel=.80,once=false,beats=[0,.19,.47,1.08,1.34],tone='sage'}=opts;
  // The trajectory exists for placement only. No inked path or arrow is rendered.
  let draw='<g class="flow-trace" data-route="'+route+'" pointer-events="none" aria-hidden="true">'+
   '<path d="'+d+'" fill="none" stroke="none" data-direction="'+type+'"/>';
  if(isGas(type)){
   draw+=quiet?'<g data-wisp-at=".65">'+gasToken(type)+'</g>':movingGas(d,type,dur,delay,travel);
- }else if(type==='air'){
-  if(quiet){
-   [.13,.36,.63,.86].forEach((t,i)=>draw+='<g data-wisp-at="'+t+'">'+breathArrow(i,tone)+'</g>');
-  }else{
-   beats.forEach((beat,i)=>draw+=particle(d,dur,once?delay+beat:streamStart(delay+beat,dur),Math.min(.94,travel+[0,-.045,.025,-.02,.035][i%5]),breathArrow(i,tone),'air-particle','auto',once));
-  }
- }else if(quiet){
-  draw+='<g data-wisp-at=".29" opacity=".60">'+paperWisp(type,25)+'</g>'+
-   '<g data-wisp-at=".78" opacity=".97">'+paperWisp(type,36)+'</g>';
  }else{
-  for(let i=0;i<count;i++)draw+=motionWisp(d,type,dur,delay+i*dur/count,travel,i===0?1:.82);
+  const water=type==='water',kind=water?'water':tone;
+  if(quiet){
+   (water?[.14,.45,.79]:[.13,.36,.63,.86]).forEach((t,i)=>draw+='<g data-wisp-at="'+t+'">'+breathArrow(i,kind)+'</g>');
+  }else{
+   beats.forEach((beat,i)=>draw+=particle(d,dur,once?delay+beat:streamStart(delay+beat,dur),Math.min(.94,travel+[0,-.045,.025,-.02,.035][i%5]),breathArrow(i,kind),water?'water-particle':'air-particle','auto',once));
+  }
  }
  return draw+'</g>';
 }
@@ -158,7 +126,8 @@ function breathArrow(i,tone){
  const palette={
   in:['#a7d4eb','#315f7d','#e5f5ff','#6fa8c5'],
   out:['#e49287','#873735','#ffe1d9','#bc6257'],
-  sage:['#c2d8d1','#4d6b63','#f4f6e8','#8ba9a0']
+  sage:['#c2d8d1','#4d6b63','#f4f6e8','#8ba9a0'],
+  water:['#8fdad5','#2c6266','#e2fbf5','#50a6a6']
  };
  const [face,edge,edgeLight,crease]=palette[tone];
  const scale=[1,.84,.91,.96][i%4],lane=[-.7,1.0,-.35,.5][i%4];
@@ -297,8 +266,8 @@ function compare(lang,phase,selected,quiet){
   s+=tag('spiracle',lang,310,419,367,329,'cool',true)+tag('tracheole',lang,576,192,420,282,'cool',true);
  }
  if(selected==='fish'){
-  s+=flow('M638 303C611 304 590 303 566 301Q553 300 541 293','water',quiet,2.5,'water-mouth-to-gills')+ print(444,472,lang==='ms'?'AIR MENGALIR KE INSANG':'WATER FLOWS OVER THE GILLS',{ink:'#bde7f3',size:16,ls:.35});
-  s+=tag('gill',lang,566,394,542,316,'cool',true)+tag('lamella',lang,534,165,530,280,'red',true);
+  s+=flow('M655 304C632 299 612 306 594 306C575 306 553 297 537 303Q519 310 507 328','water',quiet,2.7,'water-mouth-to-gills',{beats:[0,.44,.89,1.32],travel:.82})+ print(444,472,lang==='ms'?'AIR MENGALIR KE INSANG':'WATER FLOWS OVER THE GILLS',{ink:'#bde7f3',size:16,ls:.35});
+  s+=tag('gill',lang,566,394,542,316,'cool',true)+tag('lamella',lang,526,165,530,280,'red',true);
  }
  if(selected==='frog'){
   s+=flow('M358 236Q388 242 415 265','o',quiet,2.65,'oxygen-through-moist-skin');
