@@ -10,7 +10,7 @@ const pigment={
 };
 const defs=()=>'<defs>'+Object.entries(pigment).map(([key,[color]])=>
  '<marker id="arr-'+key+'" markerWidth="24" markerHeight="20" refX="16" refY="9" orient="auto" markerUnits="userSpaceOnUse" overflow="visible">'+
- '<path d="M0 2 Q-1 0.5 1.7 1.5 L18 7.7 Q21 9 18 10.3 L1.7 16.5 Q-1 17.5 0 16 L3.5 10.4 Q5 9 3.5 7.6Z" fill="'+color+'"/></marker>'
+ '<path d="M3 4 L15 8 Q17 9 15 10 L3 14 Q2 14.2 2.8 13 L6 9 2.8 5 Q2 3.8 3 4Z" fill="'+color+'"/></marker>'
  ).join('')+'<filter id="flow-depth" x="-40%" y="-40%" width="180%" height="180%">'+
  '<feDropShadow dx="0" dy="1.1" stdDeviation=".9" flood-color="#291e17" flood-opacity=".66"/>'+
  '</filter></defs>';
@@ -33,19 +33,31 @@ function hot(x,y,lang){
  return '<g transform="translate('+x+' '+y+')" class="svg-action" tabindex="0" role="button" data-action="" aria-label="'+esc(ui[lang].target)+'">'
  +'<circle r="42" fill="#e6d9a2" fill-opacity=".075" stroke="#ffe5ac" stroke-width="2.3"/><circle class="action-pulse" r="33" fill="none" stroke="#fdf0bd" stroke-width="2" stroke-dasharray="4 7"/><circle r="15" fill="#213d3f" stroke="#ffdfa5" stroke-width="1.4"/><path d="m-5-6 11 6-11 6z" fill="#ffdda8"/></g>';
 }
+// Flat cut-paper pieces: a pigmented face, a scored fold and an offset cut edge.
+const pieces={
+ air:['M-9 1Q-4-5 2-4L9-1 5 3-5 5Z','M-6 1L2-1 6-1'],
+ water:['M-9 2Q-5-3 0-3Q4-7 9-5L7 0Q2 4-6 5Z','M-6 2Q0 2 5-3'],
+ o:['M-6-1L-2-5 5-3 7 1 2 5-5 4Z','M-4 1L0-2 5-1'],
+ c:['M-7 0L-3-5 4-4 7 1 3 5-5 4Z','M-5 1L-1-2 5-1']
+};
+function piece(d,type,dur,delay,travel,scale){
+ const [col,fold,edge]=pigment[type], [cut,score]=pieces[type];
+ return '<g class="paper-particle" opacity="0">'+
+  '<animateMotion path="'+d+'" dur="'+dur+'s" begin="'+delay+'s" rotate="auto" calcMode="linear" keyPoints="0;1;1" keyTimes="0;'+travel+';1" repeatCount="indefinite"/>'+
+  '<animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;'+(travel*.13)+';'+(travel*.82)+';'+travel+';1" dur="'+dur+'s" begin="'+delay+'s" repeatCount="indefinite"/>'+
+  '<g transform="scale('+scale+')">'+path(cut,edge,edge,1.5).replace('<path ','<path transform="translate(-.6 1.4)" ')+
+  path(cut,col,edge,.95)+line(score,fold,1.2,'opacity=".96"')+'</g></g>';
+}
 function flow(d,type='air',quiet=false,dur=2.2,route='',opts={}){
- const [col,glint,under]=pigment[type];
- const {tip=true,delay=0}=opts;
- const w=['o','c'].includes(type)?6.3:5.1;
- // Paper-like bevel is kept thin; the timed highlights follow exactly the same path.
+ const [col,,under]=pigment[type];
+ const {tip=true,delay=0,travel=.78,count=2}=opts;
+ const w=quiet?4.6:3.2;
  let draw='<g class="flow-trace" data-route="'+route+'" pointer-events="none" aria-hidden="true">';
- draw+='<g filter="url(#flow-depth)">'+line(d,under,w+2.0,'opacity=".62"')+
-  line(d,col,w,'opacity=".98" data-direction="'+type+'"'+(tip?' marker-end="url(#arr-'+type+')"':''))+'</g>';
- if(!quiet){
-  draw+='<path class="flow-glint" d="'+d+'" fill="none" pathLength="100" stroke="'+glint+'" stroke-width="'+Math.max(1.75,w*.40)+'" stroke-linecap="round" stroke-dasharray="10 40" stroke-dashoffset="10" opacity="0">'+
-   '<animate attributeName="stroke-dashoffset" values="10;-90" dur="'+dur+'s" begin="'+delay+'s" repeatCount="indefinite"/>'+
-   '<animate attributeName="opacity" values="0;.95;.95;0" keyTimes="0;.11;.88;1" dur="'+dur+'s" begin="'+delay+'s" repeatCount="indefinite"/>'+
-   '</path>';
+ // A scored line sits beneath the scraps; a small paper tip also works without motion.
+ draw+='<g filter="url(#flow-depth)">'+line(d,under,w+1.3,'opacity=".52"')+
+  line(d,col,w,'opacity="'+(quiet?'.94':'.66')+'" data-direction="'+type+'"'+(tip?' marker-end="url(#arr-'+type+')"':''))+'</g>';
+ if(!quiet)for(let i=0;i<count;i++){
+  draw+=piece(d,type,dur,delay+i*dur/count,travel,i===0?1.19:.98);
  }
  return draw+'</g>';
 }
@@ -91,11 +103,14 @@ export function drawBreathing(svg,t){
  [['shadow',16,35],['lift',12,31],['face',0,20],['fold',0,7]].forEach(([k,a,b])=>attr(k,'d',membrane(t,a,b)));
  attr('lung-mask','d','M236 123H664V436H635 C588 423 541 '+num(344+86*t)+' 450 '+num(355+83*t)+' C359 '+num(344+86*t)+' 312 423 265 436H236Z');
  attr('rim','d',diaphragmTop(t));attr('crease','d',diaphragmTop(t,10));
- attr('dome-reference','opacity',num(.67*t));
+ const inhale=model.dataset.breath==='in';
+ const active=model.hasAttribute('data-breath');
+ attr('dome-reference','d',diaphragmTop(inhale?0:1));
+ attr('dome-reference','opacity',num(active?.55*(inhale?t:1-t):0));
  const y=num(362+83*t);
  attr('diaphragm-point','cy',y);
  attr('diaphragm-leader','d','M465 503 Q450 483 450 '+y);
- attr('move-arrow','opacity',num(.94*t));
+
 }
 function thorax(lang,phase,breath,quiet){
  const active=breath==='in'||breath==='out',on=breath==='in',u=lang==='ms';
@@ -107,7 +122,7 @@ function thorax(lang,phase,breath,quiet){
    '</g></g><g data-motion="right-ribs"><g clip-path="url(#ribs-r)">'+ribs+'</g></g></g>';
  s+='<path data-motion="dome-reference" d="'+diaphragmTop(0)+'" fill="none" stroke="#ffdf99" stroke-width="2.1" stroke-dasharray="5 7" opacity="0" pointer-events="none"/>';
  s+=diaphragm(0);
- s+='<path data-motion="move-arrow" d="M450 377L450 422" stroke="#ffeab1" stroke-width="3.5" stroke-linecap="round" marker-end="url(#arr-air)" opacity="0" pointer-events="none"/>';
+
  if(active){
   s+=flow(on?'M450 151L450 224Q463 242 485 256':'M485 256Q463 242 450 224L450 151','air',quiet,2.2,on?'inhale':'exhale');
   s+=print(450,141,u?(on?'UDARA MASUK':'UDARA KELUAR'):(on?'AIR IN':'AIR OUT'),{ink:'#e8f3d5',size:17,ls:1.65});
@@ -123,9 +138,9 @@ function airway(lang,phase,quiet){
  const on=phase==='after'||phase==='done';
  let s=edition('airway',308,64,284,426);
  if(on){
-  s+=flow('M374 147Q400 140 431 148Q449 158 449 186L449 294','air',quiet,2.5,'nose-to-trachea',{tip:false});
-  s+=flow('M449 294Q467 302 489 317Q514 331 520 362Q531 388 548 405','air',quiet,2.5,'trachea-to-right-of-screen',{delay:.48});
-  s+=flow('M449 294Q432 306 413 315Q390 329 387 355Q376 380 359 396','air',quiet,2.5,'trachea-to-left-of-screen',{delay:.48});
+  s+=flow('M374 147Q400 140 431 148Q449 158 449 186L449 294','air',quiet,3.2,'nose-to-trachea',{tip:false,travel:.51});
+  s+=flow('M449 294Q467 302 489 317Q514 331 520 362Q531 388 548 405','air',quiet,3.2,'trachea-to-right-of-screen',{delay:1.55,travel:.40});
+  s+=flow('M449 294Q432 306 413 315Q390 329 387 355Q376 380 359 396','air',quiet,3.2,'trachea-to-left-of-screen',{delay:1.55,travel:.40});
  }
  s+=tag('nose',lang,336,100,416,141);
  if(phase!=='before')s+=tag('trachea',lang,550,215,449,249,'cool');

@@ -118,5 +118,5 @@ header{border-bottom:0}
 .specimen:focus-visible .specimen-target,.specimen:hover .specimen-target{stroke:#ffe7aa;stroke-width:3}
 [data-chapter="2"] .rib-paper{opacity:.64}
 
-/* Only the labelled guide moves. ImageGen pixels remain intact beneath it. */
+/* Paper scraps and registered guides do not intercept anatomy taps. */
 .flow-trace{isolation:isolate}
