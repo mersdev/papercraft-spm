@@ -27,9 +27,15 @@ export const labels={
  frogLung:{ms:['Peparu katak','Peparu juga digunakan di darat; dasar rongga mulut membantu menolak udara ke dalam peparu.'],en:['Frog lungs','Lungs are also used on land. The floor of the mouth helps push air into the lungs.']}
 };
 export const animals={
- insect:{ms:['Serangga','Spirakel → trakea → trakeol → sel. Udara sampai hampir terus ke tisu.'],en:['Insect','Spiracles → tracheae → tracheoles → cells. Air reaches the tissues directly.']},
+ insect:{ms:['Serangga','Udara masuk melalui spirakel dan bergerak melalui trakea serta trakeol untuk sampai ke tisu.'],en:['Insect','Air enters through spiracles and travels through tracheae and tracheoles to reach the tissues.']},
  fish:{ms:['Ikan','Air mengalir di atas insang. Filamen dan lamela yang nipis bertukar gas dengan darah.'],en:['Fish','Water flows across the gills. Thin filaments and lamellae exchange gases with the blood.']},
  frog:{ms:['Katak','Katak bertukar gas melalui kulit lembap dan juga melalui peparu.'],en:['Frog','A frog exchanges gases through moist skin and also uses its lungs.']}
+};
+// Verbatim sentences in the Chapter 5 narration clips, separate from the fuller notes.
+export const animalCaptions={
+ insect:{en:'Insects use tracheoles.',ms:'Serangga menggunakan trakeol.'},
+ fish:{en:'Fish use gills.',ms:'Ikan menggunakan insang.'},
+ frog:{en:'A frog exchanges gases through its moist skin and also uses its lungs.',ms:'Katak bertukar gas melalui kulit lembap dan juga menggunakan peparu.'}
 };
 export const story=[
  {ms:{title:'Ikut laluan udara',sub:'8.1 · Struktur respirasi',action:'Jejaki udara',

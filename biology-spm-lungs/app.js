@@ -1,4 +1,4 @@
-import {story,ui,labels,animals} from './story.js?v=breath-paper-arrows-1';
+import {story,ui,labels,animals,animalCaptions} from './story.js?v=verbatim-animal-captions-1';
 import {markup,drawBreathing,drawBreathAir,breathSeconds,placeStillWisps} from './scene.js?v=fish-water-arrows-1';
 import {voicePlayer} from './sound.js?v=animal-voice-cues-1';
 const $=s=>document.getElementById(s),app=$('app'),stage=$('stage'),art=$('art'),gate=$('opening'),menu=$('menu'),note=$('note');
@@ -68,7 +68,7 @@ function syncUI(){
  set('next',index===story.length-1?U().end:U().next+' →');set('notes',U().notes);
  const animalPicked=index===4&&animal;
  $('prompt').hidden=!action;
- if(animalPicked&&(payoff||finished))set('caption',animals[animal][lang][1]);
+ if(animalPicked&&(payoff||finished))set('caption',animalCaptions[animal][lang]);
  set('prompt',U().how);
  const compare=$('breathing-options');
  compare.hidden=index!==1||!finished;
@@ -143,7 +143,9 @@ function showMenu(){
 function showNote(label=null){
  sound.stop(true);
  const info=label?labels[label]?.[lang]:null;
- set('noteTag',U().notes);set('noteTitle',info?.[0]||C().title);set('noteBody',info?.[1]||C().note);
+ const animalNotes=index===4&&animal?animals[animal][lang]:null;
+ set('noteTag',U().notes);set('noteTitle',info?.[0]||animalNotes?.[0]||C().title);
+ set('noteBody',info?.[1]||(animalNotes?animalNotes[1]+' '+C().note:C().note));
  note.showModal()
 }
 function startAudio(on){chooseSound(on);gate.close();last=-1;$('replay').focus({preventScroll:true})}
