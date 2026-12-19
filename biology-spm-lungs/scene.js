@@ -16,7 +16,7 @@ const paperTints={
 };
 const defs=()=>'<defs>'+Object.entries(paperTints).map(([type,matrix])=>
  '<filter id="wisp-'+type+'" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="'+matrix+'"/></filter>'
- ).join('')+'</defs>';
+ ).join('')+'<clipPath id="gas-paper-face"><circle r="20"/></clipPath></defs>';
 const path=(p,fill,edge='#e1ccaa',w=1.7)=>'<path d="'+p+'" fill="'+fill+'" stroke="'+edge+'" stroke-width="'+w+'" stroke-linejoin="round" stroke-linecap="round"/>';
 const line=(p,ink,w=2,extra='')=>'<path d="'+p+'" fill="none" stroke="'+ink+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round" '+extra+'/>';
 const E=(x,y,rx,ry,col,edge='none',sw=1)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+rx+'" ry="'+ry+'" fill="'+col+'" stroke="'+edge+'" stroke-width="'+sw+'"/>';
@@ -43,6 +43,23 @@ function paperWisp(type,width){
   '" width="'+width+'" height="'+h+'" preserveAspectRatio="none"'+
   (type==='air'?'':' filter="url(#wisp-'+type+')"')+'/>';
 }
+const isGas=type=>type==='o'||type==='c';
+function gasToken(type){
+ const mint=type==='o',face=mint?'#b3e6d3':'#ffd2ac',edge=mint?'#40735f':'#975239';
+ const ink=mint?'#15362c':'#522619',sym=mint?'O₂':'CO₂';
+ return '<g class="gas-token" data-gas="'+sym+'">'+
+  '<circle cy="2.6" r="22" fill="'+edge+'"/>'+
+  '<circle r="21.5" fill="'+face+'" stroke="'+edge+'" stroke-width="1.35"/>'+
+  '<image class="gas-paper-grain" href="'+wispAsset+'" x="-288" y="-66" width="448" height="144" clip-path="url(#gas-paper-face)" opacity=".24" style="mix-blend-mode:multiply"/>'+
+  '<circle r="19.6" fill="none" stroke="#fff4d8" stroke-opacity=".72" stroke-width=".85"/>'+
+  print(0,6,sym,{ink,size:21,ls:-.55})+'</g>';
+}
+function movingGas(d,type,dur,delay,travel){
+ return '<g class="paper-wisp gas-particle" opacity="0">'+
+  '<animateMotion path="'+d+'" dur="'+dur+'s" begin="'+delay+'s" rotate="0" calcMode="linear" keyPoints="0;1;1" keyTimes="0;'+travel+';1" repeatCount="indefinite"/>'+
+  '<animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;'+(travel*.12)+';'+(travel*.88)+';'+travel+';1" dur="'+dur+'s" begin="'+delay+'s" repeatCount="indefinite"/>'+
+  gasToken(type)+'</g>';
+}
 function motionWisp(d,type,dur,delay,travel,scale){
  const w=(type==='air'?41:type==='water'?44:42)*scale;
  return '<g class="paper-wisp" opacity="0">'+
@@ -56,7 +73,9 @@ function flow(d,type='air',quiet=false,dur=2.65,route='',opts={}){
  // The trajectory exists for placement only. No inked path or arrow is rendered.
  let draw='<g class="flow-trace" data-route="'+route+'" pointer-events="none" aria-hidden="true">'+
   '<path d="'+d+'" fill="none" stroke="none" data-direction="'+type+'"/>';
- if(quiet){
+ if(isGas(type)){
+  draw+=quiet?'<g data-wisp-at=".65">'+gasToken(type)+'</g>':movingGas(d,type,dur,delay,travel);
+ }else if(quiet){
   draw+='<g data-wisp-at=".29" opacity=".60">'+paperWisp(type,25)+'</g>'+
    '<g data-wisp-at=".78" opacity=".97">'+paperWisp(type,36)+'</g>';
  }else{
@@ -68,14 +87,9 @@ export function placeStillWisps(svg){
  for(const g of svg.querySelectorAll('[data-wisp-at]')){
   const curve=g.parentNode.querySelector('[data-direction]'),len=curve.getTotalLength(),at=len*Number(g.dataset.wispAt);
   const p=curve.getPointAtLength(at),q=curve.getPointAtLength(Math.min(len,at+2));
-  g.setAttribute('transform','translate('+p.x+' '+p.y+') rotate('+Math.atan2(q.y-p.y,q.x-p.x)*180/Math.PI+')');
+  const angle=g.querySelector('.gas-token')?0:Math.atan2(q.y-p.y,q.x-p.x)*180/Math.PI;
+  g.setAttribute('transform','translate('+p.x+' '+p.y+') rotate('+angle+')');
  }
-}
-function gasStamp(x,y,type){
- const [col,,under]=pigment[type],sym=type==='o'?'O₂':'CO₂';
- return '<g pointer-events="none" aria-hidden="true">'+
-   '<rect x="'+(x-21)+'" y="'+(y-16)+'" width="42" height="25" rx="11" fill="'+under+'" fill-opacity=".94" stroke="'+col+'" stroke-width="1.1"/>'+
-   print(x,y+2,sym,{ink:col,size:14,ls:.15})+'</g>';
 }
 const num=x=>Math.round(x*100)/100;
 const diaphragmTop=(t,offset=0)=>{
@@ -188,7 +202,6 @@ function tissue(lang,phase,quiet){
  if(on){
   s+=flow('M358 405C363 382 367 365 362 345Q357 326 365 309','o',quiet,2.65,'red-cell-to-body-cell');
   s+=flow('M505 286C495 312 503 341 512 362Q520 377 528 385','c',quiet,2.65,'body-cell-to-plasma',{delay:.25});
-  s+=gasStamp(409,318,'o')+gasStamp(468,326,'c');
   s+=tag('bicarbonate',lang,573,464,551,389,'red',true)+tag('tissues',lang,566,168,574,229,'cool',true);
  }
  s+=tag('hb',lang,332,436,309,411,'cool',true);
@@ -217,7 +230,7 @@ function compare(lang,phase,selected,quiet){
   s+=tag('gill',lang,566,394,542,316,'cool',true)+tag('lamella',lang,534,165,530,280,'red',true);
  }
  if(selected==='frog'){
-  s+=flow('M358 236Q388 242 415 265','o',quiet,2.65,'oxygen-through-moist-skin')+gasStamp(365,272,'o');
+  s+=flow('M358 236Q388 242 415 265','o',quiet,2.65,'oxygen-through-moist-skin');
   s+=tag('skin',lang,352,197,420,274,'cool',true)+tag('frogLung',lang,574,391,492,299,'red',true);
  }
  return s;
