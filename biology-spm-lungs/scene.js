@@ -1,4 +1,4 @@
-import {labels,animals,ui} from './story.js?v=breath-colored-flow-1';
+import {labels,animals,ui} from './story.js?v=breath-paper-arrows-1';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const strings={ms:{airspace:'UDARA ALVEOLUS',blood:'KAPILARI DARAH',lower:'TEKANAN TURUN',higher:'TEKANAN NAIK',volumeUp:'RUANG MEMBESAR',volumeDown:'RUANG MENGECIL',cells:'TISU BADAN',plasma:'PLASMA',thin:'DINDING NIPIS',outside:'UDARA LUAR'},en:{airspace:'ALVEOLAR AIR',blood:'BLOOD CAPILLARY',lower:'PRESSURE FALLS',higher:'PRESSURE RISES',volumeUp:'CHEST EXPANDS',volumeDown:'CHEST SHRINKS',cells:'BODY TISSUE',plasma:'PLASMA',thin:'THIN WALL',outside:'OUTSIDE AIR'}};
 // The guides share colours, but each route is registered to that chapter's own paper art.
@@ -169,6 +169,18 @@ export function drawBreathing(svg,t){
 // The thorax and the airflow share one clock for each breath.
 export const breathSeconds=mode=>mode==='out'?3.05:2.72;
 const colorFlows=new WeakMap();
+const breathArrowShape='M-10 -3.2H-2V-6.5L10.7 0L-2 6.5V3.2H-10L-7.9 0Z';
+function breathArrow(i,tone){
+ const blue=tone==='in',face=blue?'#a7d4eb':'#e49287',edge=blue?'#315f7d':'#873735';
+ const edgeLight=blue?'#e5f5ff':'#ffe1d9',crease=blue?'#6fa8c5':'#bc6257';
+ const scale=[1,.84,.91,.96][i%4],lane=[-.7,1.0,-.35,.5][i%4];
+ return '<g class="breath-paper-arrow" transform="translate(0 '+lane+') scale('+scale+')">'+
+  '<path d="'+breathArrowShape+'" transform="translate(.25 1.35)" fill="'+edge+'"/>'+
+  path(breathArrowShape,face,edge,.72)+
+  '<path d="M-1.65-5.8L8.8 0H-1.65Z" fill="'+edgeLight+'" opacity=".37"/>'+
+  '<path d="M-1.6 0H8.8L-1.6 5.75Z" fill="'+crease+'" opacity=".24"/>'+
+  line('M-7.7-2.5H-2.1M-1.4-5.5L8.2-.3',edgeLight,.65,'opacity=".77"')+'</g>';
+}
 function phaseFlow(on,quiet){
  const tone=on?'in':'out';
  const left=on?'M445 149C446 173 446 199 447 215C447 231 430 241 411 252Q402 261 395 278':'M395 278Q402 261 411 252C430 241 447 231 447 215C446 199 446 173 445 149';
@@ -178,11 +190,11 @@ function phaseFlow(on,quiet){
   const side=i===0?'left':'right';
   s+='<g data-breath-rail="'+side+'"><path d="'+d+'" fill="none" stroke="none"/>';
   if(quiet){
-   for(const [j,t] of (on?[.30,.63,.86]:[.16,.46,.77]).entries())s+='<g data-wisp-at="'+t+'" opacity="'+(.68+j*.15)+'">'+airCircle(j+i,tone)+'</g>';
+   for(const [j,t] of (on?[.30,.63,.86]:[.16,.46,.77]).entries())s+='<g data-wisp-at="'+t+'" opacity="'+(.68+j*.15)+'">'+breathArrow(j+i,tone)+'</g>';
   }else{
    // Offsetting the packets keeps them from colliding at the fork.
    const times=i===0?[[.03,.69],[.23,.83],[.48,.96]]:[[.12,.73],[.34,.89],[.53,.99]];
-   for(const [j,[start,end]] of times.entries())s+='<g class="air-particle breath-disc" data-flight="'+start+' '+end+'" opacity="0">'+airCircle(j+2*i,tone)+'</g>';
+   for(const [j,[start,end]] of times.entries())s+='<g class="air-particle breath-disc" data-flight="'+start+' '+end+'" opacity="0">'+breathArrow(j+2*i,tone)+'</g>';
   }
   s+='</g>';
  }
