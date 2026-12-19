@@ -16,7 +16,7 @@ const paperTints={
 };
 const defs=()=>'<defs>'+Object.entries(paperTints).map(([type,matrix])=>
  '<filter id="wisp-'+type+'" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="'+matrix+'"/></filter>'
- ).join('')+'<clipPath id="gas-paper-face"><circle r="20"/></clipPath></defs>';
+ ).join('')+'<clipPath id="gas-paper-face"><circle r="20"/></clipPath><clipPath id="air-paper-face"><circle r="5.5"/></clipPath></defs>';
 const path=(p,fill,edge='#e1ccaa',w=1.7)=>'<path d="'+p+'" fill="'+fill+'" stroke="'+edge+'" stroke-width="'+w+'" stroke-linejoin="round" stroke-linecap="round"/>';
 const line=(p,ink,w=2,extra='')=>'<path d="'+p+'" fill="none" stroke="'+ink+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round" '+extra+'/>';
 const E=(x,y,rx,ry,col,edge='none',sw=1)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+rx+'" ry="'+ry+'" fill="'+col+'" stroke="'+edge+'" stroke-width="'+sw+'"/>';
@@ -57,11 +57,13 @@ function gasToken(type){
 function airCircle(i=0){
  const radius=[5.8,4.5,6.3,4.9,5.5,4.1,6.1,4.7][i%8];
  const lane=[-2.8,3.8,0,-4.4,2.9,-.7,3.7,-3.1][i%8];
- const face=['#f4dfae','#fff0c8','#e9cd94'][i%3];
- return '<g class="air-circle" transform="translate(0 '+lane+')">'+
-   '<circle cy="1" r="'+radius+'" fill="#694829" fill-opacity=".71"/>'+
-   '<circle r="'+radius+'" fill="'+face+'" stroke="#947044" stroke-width=".65"/>'+
-   '<circle cx="-1" cy="-1.1" r="'+(radius*.63)+'" fill="none" stroke="#fffae5" stroke-opacity=".75" stroke-width=".7"/></g>';
+ const face=['#f2d49f','#ffeac0','#ebc78b'][i%3];
+ const paper='M-.15-5.75C3.03-5.9 5.7-3.29 5.82-.19C5.94 3.10 3.26 5.67.21 5.74C-2.99 5.92-5.80 3.35-5.81.21C-5.99-2.97-3.48-5.56-.15-5.75Z';
+ return '<g class="air-circle" transform="translate(0 '+lane+') scale('+(radius/5.8)+')">'+
+   '<path d="'+paper+'" transform="translate(.3 1.35)" fill="#68482e"/>'+
+   path(paper,face,'#9d784f',.58)+
+   '<image href="'+wispAsset+'" x="-72" y="-16.5" width="112" height="36" clip-path="url(#air-paper-face)" opacity=".42" style="mix-blend-mode:multiply"/>'+
+   line('M-5.15-.37Q-4.22-4.45-.86-5.10','#fff0ce',.67,'opacity=".85"')+'</g>';
 }
 function particle(d,dur,begin,travel,contents,klass,rotate='0'){
  return '<g class="'+klass+'" opacity="0">'+
