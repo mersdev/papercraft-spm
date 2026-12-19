@@ -1,5 +1,5 @@
-import {story,ui,labels,animals} from './story.js?v=breath-1';
-import {markup,drawBreathing} from './scene.js?v=breath-paper-motion-1';
+import {story,ui,labels,animals} from './story.js?v=breath-paper-wisps-1';
+import {markup,drawBreathing,placeStillWisps} from './scene.js?v=breath-paper-wisps-1';
 import {voicePlayer} from './sound.js?v=breath-1';
 const $=s=>document.getElementById(s),app=$('app'),stage=$('stage'),art=$('art'),gate=$('opening'),menu=$('menu'),note=$('note');
 const narrow=matchMedia('(max-width:640px)'),reduce=matchMedia('(prefers-reduced-motion:reduce)');
@@ -50,8 +50,10 @@ function toggleLanguage(){
 }
 function paint(){
  art.innerHTML=markup({index,language:lang,phase:state,animal,breath,quiet:reduce.matches,narrow:narrow.matches});
- if(index===1)drawBreathing(art.querySelector('svg'),chest);
- if(freeze)art.querySelector('svg')?.pauseAnimations?.()
+ const svg=art.querySelector('svg');
+ if(reduce.matches)placeStillWisps(svg);
+ if(index===1)drawBreathing(svg,chest);
+ if(freeze)svg.pauseAnimations?.()
 }
 function syncUI(){
  app.dataset.phase=state;

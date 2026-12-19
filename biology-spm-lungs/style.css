@@ -118,5 +118,7 @@ header{border-bottom:0}
 .specimen:focus-visible .specimen-target,.specimen:hover .specimen-target{stroke:#ffe7aa;stroke-width:3}
 [data-chapter="2"] .rib-paper{opacity:.64}
 
-/* Paper scraps and registered guides do not intercept anatomy taps. */
+/* Moving paper sprites sit beneath the tappable anatomy labels. */
 .flow-trace{isolation:isolate}
+
+.flow-trace > g{filter:drop-shadow(0 1.4px .95px #2c181889)}

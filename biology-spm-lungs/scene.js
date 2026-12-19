@@ -1,4 +1,4 @@
-import {labels,animals,ui} from './story.js?v=breath-1';
+import {labels,animals,ui} from './story.js?v=breath-paper-wisps-1';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const strings={ms:{airspace:'UDARA ALVEOLUS',blood:'KAPILARI DARAH',lower:'TEKANAN TURUN',higher:'TEKANAN NAIK',volumeUp:'RUANG MEMBESAR',volumeDown:'RUANG MENGECIL',cells:'TISU BADAN',plasma:'PLASMA',thin:'DINDING NIPIS',outside:'UDARA LUAR'},en:{airspace:'ALVEOLAR AIR',blood:'BLOOD CAPILLARY',lower:'PRESSURE FALLS',higher:'PRESSURE RISES',volumeUp:'CHEST EXPANDS',volumeDown:'CHEST SHRINKS',cells:'BODY TISSUE',plasma:'PLASMA',thin:'THIN WALL',outside:'OUTSIDE AIR'}};
 // The guides share colours, but each route is registered to that chapter's own paper art.
@@ -8,12 +8,15 @@ const pigment={
  o:['#8bdabe','#dafbed','#193e34'],
  c:['#ec9d73','#ffe5c1','#6b3024']
 };
-const defs=()=>'<defs>'+Object.entries(pigment).map(([key,[color]])=>
- '<marker id="arr-'+key+'" markerWidth="24" markerHeight="20" refX="16" refY="9" orient="auto" markerUnits="userSpaceOnUse" overflow="visible">'+
- '<path d="M3 4 L15 8 Q17 9 15 10 L3 14 Q2 14.2 2.8 13 L6 9 2.8 5 Q2 3.8 3 4Z" fill="'+color+'"/></marker>'
- ).join('')+'<filter id="flow-depth" x="-40%" y="-40%" width="180%" height="180%">'+
- '<feDropShadow dx="0" dy="1.1" stdDeviation=".9" flood-color="#291e17" flood-opacity=".66"/>'+
- '</filter></defs>';
+// One photographed paper cutout, tinted without losing its folds or paper grain.
+const paperTints={
+ o:'0 .57 0 0 .028 0 .96 0 0 .055 0 .84 0 0 .028 0 0 0 1 0',
+ c:'0 1.12 0 0 .023 0 .61 0 0 .035 0 .38 0 0 .047 0 0 0 1 0',
+ water:'0 .57 0 0 .055 0 .84 0 0 .068 0 1.02 0 0 .040 0 0 0 1 0'
+};
+const defs=()=>'<defs>'+Object.entries(paperTints).map(([type,matrix])=>
+ '<filter id="wisp-'+type+'" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="'+matrix+'"/></filter>'
+ ).join('')+'</defs>';
 const path=(p,fill,edge='#e1ccaa',w=1.7)=>'<path d="'+p+'" fill="'+fill+'" stroke="'+edge+'" stroke-width="'+w+'" stroke-linejoin="round" stroke-linecap="round"/>';
 const line=(p,ink,w=2,extra='')=>'<path d="'+p+'" fill="none" stroke="'+ink+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round" '+extra+'/>';
 const E=(x,y,rx,ry,col,edge='none',sw=1)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+rx+'" ry="'+ry+'" fill="'+col+'" stroke="'+edge+'" stroke-width="'+sw+'"/>';
@@ -33,33 +36,40 @@ function hot(x,y,lang){
  return '<g transform="translate('+x+' '+y+')" class="svg-action" tabindex="0" role="button" data-action="" aria-label="'+esc(ui[lang].target)+'">'
  +'<circle r="42" fill="#e6d9a2" fill-opacity=".075" stroke="#ffe5ac" stroke-width="2.3"/><circle class="action-pulse" r="33" fill="none" stroke="#fdf0bd" stroke-width="2" stroke-dasharray="4 7"/><circle r="15" fill="#213d3f" stroke="#ffdfa5" stroke-width="1.4"/><path d="m-5-6 11 6-11 6z" fill="#ffdda8"/></g>';
 }
-// Flat cut-paper pieces: a pigmented face, a scored fold and an offset cut edge.
-const pieces={
- air:['M-9 1Q-4-5 2-4L9-1 5 3-5 5Z','M-6 1L2-1 6-1'],
- water:['M-9 2Q-5-3 0-3Q4-7 9-5L7 0Q2 4-6 5Z','M-6 2Q0 2 5-3'],
- o:['M-6-1L-2-5 5-3 7 1 2 5-5 4Z','M-4 1L0-2 5-1'],
- c:['M-7 0L-3-5 4-4 7 1 3 5-5 4Z','M-5 1L-1-2 5-1']
-};
-function piece(d,type,dur,delay,travel,scale){
- const [col,fold,edge]=pigment[type], [cut,score]=pieces[type];
- return '<g class="paper-particle" opacity="0">'+
-  '<animateMotion path="'+d+'" dur="'+dur+'s" begin="'+delay+'s" rotate="auto" calcMode="linear" keyPoints="0;1;1" keyTimes="0;'+travel+';1" repeatCount="indefinite"/>'+
-  '<animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;'+(travel*.13)+';'+(travel*.82)+';'+travel+';1" dur="'+dur+'s" begin="'+delay+'s" repeatCount="indefinite"/>'+
-  '<g transform="scale('+scale+')">'+path(cut,edge,edge,1.5).replace('<path ','<path transform="translate(-.6 1.4)" ')+
-  path(cut,col,edge,.95)+line(score,fold,1.2,'opacity=".96"')+'</g></g>';
+const wispAsset='./assets/airflow-paper-imagegen.webp?v=paper-wisps-1';
+function paperWisp(type,width){
+ const h=width*.40;
+ return '<image class="wisp-sprite" href="'+wispAsset+'" x="'+(-width*.53)+'" y="'+(-h/2)+
+  '" width="'+width+'" height="'+h+'" preserveAspectRatio="none"'+
+  (type==='air'?'':' filter="url(#wisp-'+type+')"')+'/>';
 }
-function flow(d,type='air',quiet=false,dur=2.2,route='',opts={}){
- const [col,,under]=pigment[type];
- const {tip=true,delay=0,travel=.78,count=2}=opts;
- const w=quiet?4.6:3.2;
- let draw='<g class="flow-trace" data-route="'+route+'" pointer-events="none" aria-hidden="true">';
- // A scored line sits beneath the scraps; a small paper tip also works without motion.
- draw+='<g filter="url(#flow-depth)">'+line(d,under,w+1.3,'opacity=".52"')+
-  line(d,col,w,'opacity="'+(quiet?'.94':'.66')+'" data-direction="'+type+'"'+(tip?' marker-end="url(#arr-'+type+')"':''))+'</g>';
- if(!quiet)for(let i=0;i<count;i++){
-  draw+=piece(d,type,dur,delay+i*dur/count,travel,i===0?1.19:.98);
+function motionWisp(d,type,dur,delay,travel,scale){
+ const w=(type==='air'?41:type==='water'?44:42)*scale;
+ return '<g class="paper-wisp" opacity="0">'+
+  '<animateMotion path="'+d+'" dur="'+dur+'s" begin="'+delay+'s" rotate="auto" calcMode="linear" keyPoints="0;1;1" keyTimes="0;'+travel+';1" repeatCount="indefinite"/>'+
+  '<animate attributeName="opacity" values="0;.94;.94;0;0" keyTimes="0;'+(travel*.15)+';'+(travel*.77)+';'+travel+';1" dur="'+dur+'s" begin="'+delay+'s" repeatCount="indefinite"/>'+
+  '<g><animateTransform attributeName="transform" type="scale" values=".69;1;.83;.54;.54" keyTimes="0;'+(travel*.27)+';'+(travel*.78)+';'+travel+';1" dur="'+dur+'s" begin="'+delay+'s" repeatCount="indefinite"/>'+
+  paperWisp(type,w)+'</g></g>';
+}
+function flow(d,type='air',quiet=false,dur=2.65,route='',opts={}){
+ const {delay=0,travel=.80,count=2}=opts;
+ // The trajectory exists for placement only. No inked path or arrow is rendered.
+ let draw='<g class="flow-trace" data-route="'+route+'" pointer-events="none" aria-hidden="true">'+
+  '<path d="'+d+'" fill="none" stroke="none" data-direction="'+type+'"/>';
+ if(quiet){
+  draw+='<g data-wisp-at=".29" opacity=".60">'+paperWisp(type,25)+'</g>'+
+   '<g data-wisp-at=".78" opacity=".97">'+paperWisp(type,36)+'</g>';
+ }else{
+  for(let i=0;i<count;i++)draw+=motionWisp(d,type,dur,delay+i*dur/count,travel,i===0?1:.82);
  }
  return draw+'</g>';
+}
+export function placeStillWisps(svg){
+ for(const g of svg.querySelectorAll('[data-wisp-at]')){
+  const curve=g.parentNode.querySelector('[data-direction]'),len=curve.getTotalLength(),at=len*Number(g.dataset.wispAt);
+  const p=curve.getPointAtLength(at),q=curve.getPointAtLength(Math.min(len,at+2));
+  g.setAttribute('transform','translate('+p.x+' '+p.y+') rotate('+Math.atan2(q.y-p.y,q.x-p.x)*180/Math.PI+')');
+ }
 }
 function gasStamp(x,y,type){
  const [col,,under]=pigment[type],sym=type==='o'?'O₂':'CO₂';
@@ -124,7 +134,10 @@ function thorax(lang,phase,breath,quiet){
  s+=diaphragm(0);
 
  if(active){
-  s+=flow(on?'M450 151L450 224Q463 242 485 256':'M485 256Q463 242 450 224L450 151','air',quiet,2.2,on?'inhale':'exhale');
+  const cycle=2.75;
+  s+=flow(on?'M450 152L450 221':'M450 221L450 152','air',quiet,cycle,on?'inhale':'exhale',{delay:on?0:1.10,travel:.46});
+  s+=flow(on?'M450 221Q449 243 406 265':'M406 265Q449 243 450 221','air',quiet,cycle,on?'inhale-left':'exhale-left',{delay:on?1.18:0,travel:.46});
+  s+=flow(on?'M450 221Q453 244 491 265':'M491 265Q453 244 450 221','air',quiet,cycle,on?'inhale-right':'exhale-right',{delay:on?1.18:0,travel:.46});
   s+=print(450,141,u?(on?'UDARA MASUK':'UDARA KELUAR'):(on?'AIR IN':'AIR OUT'),{ink:'#e8f3d5',size:17,ls:1.65});
   s+=print(450,477,u?(on?'MENGECUT · MENDATAR':'MENGENDUR · MELENGKUNG'):(on?'CONTRACTS · FLATTENS':'RELAXES · DOMES UP'),{ink:'#ffe5ac',size:20,ls:.4});
  }
@@ -138,7 +151,7 @@ function airway(lang,phase,quiet){
  const on=phase==='after'||phase==='done';
  let s=edition('airway',308,64,284,426);
  if(on){
-  s+=flow('M374 147Q400 140 431 148Q449 158 449 186L449 294','air',quiet,3.2,'nose-to-trachea',{tip:false,travel:.51});
+  s+=flow('M374 147Q400 140 431 148Q449 158 449 186L449 294','air',quiet,3.2,'nose-to-trachea',{travel:.51});
   s+=flow('M449 294Q467 302 489 317Q514 331 520 362Q531 388 548 405','air',quiet,3.2,'trachea-to-right-of-screen',{delay:1.55,travel:.40});
   s+=flow('M449 294Q432 306 413 315Q390 329 387 355Q376 380 359 396','air',quiet,3.2,'trachea-to-left-of-screen',{delay:1.55,travel:.40});
  }
