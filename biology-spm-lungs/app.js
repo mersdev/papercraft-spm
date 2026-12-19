@@ -1,10 +1,10 @@
-import {story,ui,labels,animals} from './story.js?v=breath-paper-stream-1';
-import {markup,drawBreathing,placeStillWisps} from './scene.js?v=breath-natural-flow-1';
+import {story,ui,labels,animals} from './story.js?v=breath-colored-flow-1';
+import {markup,drawBreathing,drawBreathAir,breathSeconds,placeStillWisps} from './scene.js?v=breath-colored-flow-1';
 import {voicePlayer} from './sound.js?v=breath-1';
 const $=s=>document.getElementById(s),app=$('app'),stage=$('stage'),art=$('art'),gate=$('opening'),menu=$('menu'),note=$('note');
 const narrow=matchMedia('(max-width:640px)'),reduce=matchMedia('(prefers-reduced-motion:reduce)');
 const cues={},done=new Set(),key='spm-lungs-v1';
-let lang='ms',index=0,state='before',elapsed=0,last=-1,spoken=false,paused=false,animal=null,breath=null,freeze=false,chest=0;
+let lang='ms',index=0,state='before',elapsed=0,last=-1,spoken=false,paused=false,animal=null,breath=null,freeze=false,chest=0,breathAge=0,breathStart=0;
 try{
  if(localStorage.getItem(key+'-lang')==='en')lang='en';
  const a=JSON.parse(localStorage.getItem(key+'-done')||'[]');if(Array.isArray(a))a.filter(x=>Number.isInteger(x)&&x>=0&&x<story.length).forEach(x=>done.add(x));
@@ -35,7 +35,7 @@ function chooseSound(v){
 }
 function begin(i,focus=true){
  sound.stop();set('tip','');
- index=i;elapsed=0;last=-1;state='before';paused=false;animal=null;breath=null;freeze=false;chest=0;
+ index=i;elapsed=0;last=-1;state='before';paused=false;animal=null;breath=null;freeze=false;chest=0;breathAge=0;breathStart=0;
  sound.prepare(lang);
  progress();set('title',C().title);set('sub',(lang==='ms'?'Babak ':'Chapter ')+String(i+1).padStart(2,'0')+' / 05 · '+C().sub);
  set('caption',C().before[0]);
@@ -52,7 +52,7 @@ function paint(){
  art.innerHTML=markup({index,language:lang,phase:state,animal,breath,quiet:reduce.matches,narrow:narrow.matches});
  const svg=art.querySelector('svg');
  if(reduce.matches)placeStillWisps(svg);
- if(index===1)drawBreathing(svg,chest);
+ if(index===1){drawBreathing(svg,chest);if(breath&&!reduce.matches)drawBreathAir(svg,breathAge/breathSeconds(breath));}
  if(freeze)svg.pauseAnimations?.()
 }
 function syncUI(){
@@ -93,14 +93,20 @@ function phase(s,focus){
  if(focus&&s==='action')$('action').focus({preventScroll:true});
  if(focus&&s==='done')$('next').focus({preventScroll:true});
 }
+function startBreath(mode,replay=false){
+ if(breath===mode&&!replay)return;
+ if(replay&&mode==='in'&&chest>.94)chest=0;
+ if(replay&&mode==='out'&&chest<.06)chest=1;
+ breath=mode;breathAge=0;breathStart=chest;
+}
 function perform(sel=null){
  if(state!=='action')return;
- if(index===1)breath='in';
+ if(index===1)startBreath('in');
  if(index===4)animal=typeof sel==='string'?sel:'insect';
  set('caption',C().after[0]);phase('after',false)
 }
 function finish(){
- if(index===1)breath='out';
+ if(index===1)startBreath('out');
  set('caption',C().after[1]);done.add(index);
  try{localStorage.setItem(key+'-done',JSON.stringify([...done]))}catch{}
  progress();phase('done',true);
@@ -111,9 +117,7 @@ function skip(){
 }
 function compareBreathing(mode){
  if(index!==1||state!=='done')return;
- if(mode==='in'&&chest>.94)chest=0;
- if(mode==='out'&&chest<.06)chest=1;
- breath=mode;
+ startBreath(mode,true);
  set('caption',C().after[mode==='in'?0:1]);syncUI();paint();
 }
 $('compareIn').onclick=()=>compareBreathing('in');
@@ -160,19 +164,22 @@ function tick(ms){
  }
  const delta=last<0?0:Math.max(0,Math.min(.15,(ms-last)/1000));last=ms;
  if(held)return;
- if(index===1){
-  const target=breath==='in'?1:0;
-  if(chest!==target){
-   const next=reduce.matches?target:chest+(target-chest)*(1-Math.exp(-delta*2.6));
-   chest=Math.abs(next-target)<.009?target:next;
-   drawBreathing(art.querySelector('svg'),chest);
+ if(index===1&&breath){
+  const duration=breathSeconds(breath),target=breath==='in'?1:0;
+  if(breathAge<duration){
+   const svg=art.querySelector('svg');
+   breathAge=reduce.matches?duration:Math.min(duration,breathAge+delta);
+   const t=breathAge/duration, ease=t*t*(3-2*t);
+   chest=breathStart+(target-breathStart)*ease;
+   drawBreathing(svg,chest);
+   if(!reduce.matches)drawBreathAir(svg,t);
   }
  }
  if(!(state==='before'||state==='after'))return;
  const cue=sound.timing(lang,index,state);elapsed=sound.advance(lang,index,state,elapsed,delta);
  if(elapsed>=cue.mark){
   set('caption',C()[state][1]);
-  if(index===1&&state==='after'&&breath==='in'){breath='out';paint()}
+  if(index===1&&state==='after'&&breath==='in'){startBreath('out');paint()}
  }
  if(elapsed>=cue.end){if(state==='before')phase('action',true);else finish()}
 }
