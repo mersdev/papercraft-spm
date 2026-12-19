@@ -14,3 +14,13 @@ dialog{background:#29423d;border:1px solid #bed9bf77;border-radius:9px 21px 7px 
 .lang{width:auto;padding-inline:8px;max-width:143px;white-space:normal}
 @media(max-width:480px){.toolbar .lang{width:auto;max-width:103px;text-wrap:balance}.toolbar .lang:focus-visible{outline-offset:2px}.toolbar .icon:not(.lang){width:34px}.brand h1{font-size:19px;white-space:nowrap}}
 @media(max-width:365px){header{display:grid;gap:7px}.brand p{max-width:none}.toolbar{justify-content:flex-start}.toolbar .lang{max-width:none;white-space:nowrap}.toolbar #chapters{margin-left:auto}}
+/* On phones the title and the toolbar must not compete for the same row. */
+@media (max-width: 620px) {
+  header { display:grid; grid-template-columns:minmax(0,1fr); gap:8px; align-items:start; }
+  .brand h1 { white-space:normal; }
+  .brand p { max-width:none; }
+  .toolbar { display:grid; grid-template-columns:minmax(0,1fr) auto auto; width:100%; gap:6px; }
+  .toolbar .lang { width:100%; min-width:0; max-width:none; min-height:44px; white-space:normal; line-height:1.15; }
+  .toolbar .icon:not(.lang) { width:44px; min-height:44px; }
+  .toolbar #chapters { min-height:44px; margin:0; }
+}
